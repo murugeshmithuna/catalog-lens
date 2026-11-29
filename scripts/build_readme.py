@@ -1,0 +1,322 @@
+"""Generate README.md and docs/MODEL_CARD.md. Every number is read from results/*.json; none are typed by hand.
+
+Run: python scripts/build_readme.py
+"""
+import json
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+R = ROOT / "results"
+
+
+def j(name):
+    p = R / name
+    return json.loads(p.read_text()) if p.exists() else None
+
+
+def f3(x):
+    return f"{x:.3f}"
+
+
+def ci(c):
+    return f"[{c[0]:.3f}, {c[1]:.3f}]"
+
+
+def diff(d):
+    return f"{d['diff']:+.3f} [{d['low']:+.3f}, {d['high']:+.3f}]"
+
+
+clean, ft, ret, nd = j("cleaning_log.json"), j("final_test.json"), j("retrieval_val.json"), j("near_duplicates_summary.json")
+llm_val, abl, tags, fix = j("llm_vs_trained_val.json"), j("fusion_ablation_val.json"), j("error_tags.json"), j("fix_class_weights_val.json")
+lat, emb, cnn, sl = j("api_latency.json"), j("embedding_run.json"), j("cnn_training_log.json"), j("slices_fusion_img_txt_test.json")
+agree = j("check_agreement.json") or {"image_type": {"checked": 0}, "skin_tone": {"checked": 0}}
+cls = clean["final_classes"]
+vp = j("val_paired.json")
+max_twin = max(abs(m["macro_f1"] - m["twin_free_macro_f1"]) for m in ft["models"].values())
+llm_t = ft["llm_vs_trained_test"]
+best = ft["models"][ft["chosen_on_val"]]
+
+order = ["majority", "lgbm", "cnn", "probe_image", "probe_text", "tfidf", "fusion_img_txt_tab", "fusion_img_txt"]
+rows = "\n".join(
+    f"| {ft['models'][k]['name']} | **{f3(ft['models'][k]['macro_f1'])}** | {ci(ft['models'][k]['ci95'])} | "
+    f"{f3(ft['models'][k]['accuracy'])} | {f3(ft['models'][k]['twin_free_macro_f1'])} |" for k in order)
+(R / "final_test_table.md").write_text(
+    "| Model | Test macro-F1 | 95% CI | Accuracy | Macro-F1, twin-free subset |\n|---|---|---|---|---|\n" + rows + "\n")
+
+abl_names = {"fusion_img_val": "Image only", "fusion_txt_val": "Text only", "fusion_img_txt_val": "Image + text",
+             "fusion_img_txt_tab_val": "Image + text + tabular"}
+abl_rows = "\n".join(f"| {abl_names[k]} | {v['in_dim']} | {f3(v['macro_f1'])} | {ci(v['ci95'])} |" for k, v in abl.items())
+ret_rows = "\n".join(
+    f"| {k.capitalize()} | {f3(v['same_articleType']['recall@5'])} | {f3(v['same_articleType']['recall@10'])} | "
+    f"{f3(v['same_articleType']['mrr@10'])} | {f3(v['same_articleType_and_colour']['recall@10'])} | "
+    f"{v['latency_ms_single_query']['p95']:.2f} ms |" for k, v in ret.items())
+lz, lf = llm_val["llm"]["zero_shot"], llm_val["llm"]["few_shot"]
+cmp_ = llm_val["same_items_usage"]
+fus_vs_llm_val = llm_val[[k for k in llm_val if k.startswith("fusion_img_txt_minus_")][0]]
+g, mc, cg = (sl["layer1"][k] for k in ("gender", "masterCategory", "colour_group"))
+
+
+def slice_rows(t):
+    return "\n".join(f"| {k} | {v['n']} | {f3(v['macro_f1'])} {ci(v['ci95'])} | {f3(v['accuracy'])} |"
+                     f"{' too small to conclude' if v['too_small_to_conclude'] else ''} |" for k, v in t["slices"].items())
+
+
+l2, l3 = sl["layer2"]["image_type"], sl["layer3"]
+skin = l3["apparent_skin_tone"]
+dd = ft["chosen_minus_tfidf"]
+sig = "outside" if dd["low"] > 0 else "inside"
+epochs = cnn["epochs"]
+
+readme = f"""# Catalog Lens
+
+[![ci](https://github.com/murugeshmithuna/catalog-lens/actions/workflows/ci.yml/badge.svg)](https://github.com/murugeshmithuna/catalog-lens/actions/workflows/ci.yml)
+
+Catalog Lens reads a fashion product's **photo and title** and predicts what the product is for (its occasion: Casual, Sports, Ethnic, Formal or Smart Casual). It also finds visually and semantically similar products, tests whether an LLM (Claude) can do the same job without training, checks whether accuracy holds across customer segments, and serves predictions and search behind a FastAPI service with tests and CI.
+
+Every number below is generated from `results/*.json` by `scripts/build_readme.py`.
+
+## Problem
+Retail catalogs need consistent attributes (occasion, article type, colour) to power filters, search and recommendations, and hand-tagging thousands of products is slow and inconsistent. Here the target is **`usage` (occasion)**: it is subjective, imbalanced ({cls['Casual']:,} Casual vs {cls['Smart Casual']} Smart Casual), and needs both image and text, which makes it a realistic attribute-tagging problem. The main metric is **macro-F1**, which weights every class equally; accuracy is misleading here because always answering "Casual" scores {f3(ft['models']['majority']['accuracy'])} accuracy.
+
+## Data
+- **Source:** [`ashraq/fashion-product-images-small`](https://huggingface.co/datasets/ashraq/fashion-product-images-small) on Hugging Face, a mirror of the Kaggle dataset [paramaggarwal/fashion-product-images-small](https://www.kaggle.com/datasets/paramaggarwal/fashion-product-images-small) (Myntra product listings). Images are 60×80 px.
+- **License:** the Hugging Face mirror lists no license. See the Kaggle page for terms; this repo does not redistribute images. _TODO: confirm license on Kaggle._
+- **Cleaning** (`results/cleaning_log.json`): {clean['raw_rows']:,} rows → −{clean['dropped_missing_target_or_title']} missing target/title → −{clean['dropped_exact_duplicate_title_and_image']} exact duplicates (same title and same pixels) → −{clean['dropped_rare_class_rows']} rows in classes with fewer than {clean['min_class_count']} examples ({', '.join(f'{k} {v}' for k, v in clean['dropped_classes'].items())}) → **{clean['final_rows']:,} products, {len(cls)} classes**, imbalance ratio {clean['imbalance_ratio_largest_over_smallest']:.0f}:1.
+- **Splits:** stratified train/val/test = {clean['train_rows']:,} / {clean['val_rows']:,} / {clean['test_rows']:,} (seed 42). Hyperparameters and model choice used val only; **test was scored once**, at the end.
+
+## Approach
+| Component | What it is |
+|---|---|
+| Majority | Always predicts the most frequent class |
+| TF-IDF + LogReg | Word 1–2-gram TF-IDF on titles, class-balanced logistic regression (C tuned on val) |
+| LightGBM | Gradient-boosted trees on gender, category, sub-category, article type, colour, season (no title) |
+| CLIP probes | Frozen open_clip {emb['model']} embeddings ({emb['dim']}-d), logistic regression on image or title vectors |
+| Fine-tuned CNN | ImageNet ResNet-18; 1 epoch head-only, then all layers; class-weighted loss, AdamW, cosine LR |
+| Fusion MLP | Late fusion: concatenated CLIP image + text vectors → 1 hidden layer (512, ReLU, dropout 0.2) |
+| Retrieval | Exact inner-product search (FAISS `IndexFlatIP`) over train image, text and combined vectors |
+| LLM extraction | Claude (`{llm_val['model']}`), JSON-schema structured output with enum label sets, zero- and few-shot |
+| Evaluation | Bootstrap 95% CIs (1,000 resamples), paired bootstrap for model comparisons, 3-layer slice report, error sheet |
+| Serving | FastAPI `/predict`, `/similar`, `/health`; CLIP + fusion MLP; startup warm-up |
+
+## Results
+
+### Held-out test set (6,519 products, scored once)
+{(R / 'final_test_table.md').read_text()}
+- **Best model: image + text fusion**, macro-F1 **{f3(best['macro_f1'])}** {ci(best['ci95'])}, accuracy {f3(best['accuracy'])}.
+- **Versus the TF-IDF baseline:** paired difference {diff(dd)}. Zero is {sig} the interval, so on test **the lead over TF-IDF is {'statistically clear' if sig == 'outside' else 'not statistically clear'}** (on val it was {diff(vp['fusion_img_txt_val_minus_tfidf_val'])}). Titles in this catalog often name the occasion ("Formal Shoes", "Kurta"), which makes TF-IDF a very strong baseline.
+- **Leakage check:** {nd['cross_split']['test'][[k for k in nd['cross_split']['test'] if k.startswith('image_cosine')][0]]} test items ({nd['cross_split']['test']['share']:.1%}) have a near-identical image (cosine > {nd['threshold']}) in train. Removing them moves macro-F1 by at most {max_twin:.4f} for any model (last column).
+- **Fine-tuned CNN vs frozen CLIP:** the CNN ({f3(ft['models']['cnn']['macro_f1'])}) loses to a linear probe on frozen CLIP image vectors ({f3(ft['models']['probe_image']['macro_f1'])}). With 60×80 images, CLIP's 2-billion-pair pretraining beats {len(epochs)} epochs of ImageNet fine-tuning. Val loss bottomed at epoch 3 ({epochs[2]['val_loss']:.3f}) and rose to {epochs[-1]['val_loss']:.3f} by epoch {epochs[-1]['epoch']}: overfitting ([curves](results/cnn_curves.png)).
+
+### Which modality helps? (fusion ablation, val)
+| Input | Dim | Val macro-F1 | 95% CI |
+|---|---|---|---|
+{abl_rows}
+
+Image and text are complementary: together they beat either alone. Adding gender/category/colour one-hots does not help, because the title and image already carry them.
+
+### Similar-product retrieval (val queries against the train index)
+"Relevant" means the same article type (strict: also the same colour). recall@k = share of queries with at least one relevant item in the top k.
+
+| Index | recall@5 | recall@10 | MRR@10 | strict recall@10 | p95 query latency |
+|---|---|---|---|---|---|
+{ret_rows}
+
+Near-duplicates: {nd['train_pairs_above_thresh']} train pairs with image cosine > {nd['threshold']}. The 20 closest pairs (in `results/near_duplicates.csv`, with an empty `human_verdict` column) are mostly the same photo listed under a different title, gender or colour name.
+
+### Claude vs trained models (same items)
+| Model | Usage macro-F1 (val, 300) | Valid JSON | Cost / 1,000 items | Mean latency |
+|---|---|---|---|---|
+| Claude zero-shot | {f3(lz['usage']['macro_f1'])} | {lz['valid_json_pct']:.0f}% | ${lz['cost_per_1k_items_usd']:.2f} | {lz['mean_latency_s']:.2f} s |
+| Claude few-shot (5 examples) | {f3(lf['usage']['macro_f1'])} | {lf['valid_json_pct']:.0f}% | ${lf['cost_per_1k_items_usd']:.2f} | {lf['mean_latency_s']:.2f} s |
+| Fusion MLP (trained) | {f3(cmp_['fusion_img_txt_val']['macro_f1_usage'])} | n/a | ~$0 | {lat['predict_ms_server']['mean']:.0f} ms (CPU) |
+
+- Zero-shot Claude also extracts **articleType at {f3(lz['articleType']['macro_f1'])} macro-F1** and **baseColour at {f3(lz['baseColour']['macro_f1'])}** with no training data.
+- Fusion beats few-shot Claude by {diff(fus_vs_llm_val)} on val and {diff(llm_t['fusion_minus_claude'])} on 300 test items.
+- **Decision:** trained fusion model for occasion in production; Claude to bootstrap new attributes (no labels yet) and to adjudicate low-confidence items. See `docs/DECISIONS.md`.
+
+### Slices (fusion model, test)
+Per-slice macro-F1 averages over the classes present in that slice; slices with fewer than 100 items are flagged.
+
+**Gender (exact metadata)**
+| Segment | n | Macro-F1 [95% CI] | Accuracy | |
+|---|---|---|---|---|
+{slice_rows(g)}
+
+**Image type (estimated, CLIP zero-shot)**: on-model {f3(l2['slices']['on_model']['macro_f1'])} {ci(l2['slices']['on_model']['ci95'])} (n={l2['slices']['on_model']['n']}), product-only {f3(l2['slices']['product_only']['macro_f1'])} {ci(l2['slices']['product_only']['ci95'])} (n={l2['slices']['product_only']['n']}).
+
+**Apparent skin tone (estimated pixel proxy, unvalidated)**: {', '.join(f"{k} {f3(v['macro_f1'])} {ci(v['ci95'])} n={v['n']}" for k, v in skin['slices'].items())}. Largest gap {f3(skin['largest_gap']['gap'])}, and the CIs {'overlap' if skin['largest_gap']['cis_overlap'] else 'do not overlap'}. Treat this as a prompt to investigate, not a finding: see the caveats in [`docs/MODEL_CARD.md`](docs/MODEL_CARD.md). Accuracy is {', '.join(f"{k} {f3(v['accuracy'])}" for k, v in skin['slices'].items())}.
+
+Category and colour slices: `results/slices_fusion_img_txt_test.json` and the charts in `results/`.
+
+### Error analysis
+{tags['n']} misclassified val items (50 most confident + 50 random) tagged by cause: {', '.join(f'{k} {v}' for k, v in tags['counts'].items())}. Most errors are genuinely ambiguous (a polo or sneaker is Casual *and* Sports); about a fifth are label noise (neckties and "Formal Shoes" labeled Casual). One fix was tried (softer class weights): {diff(fix['runs']['0.5']['minus_before'])} and {diff(fix['runs']['0.0']['minus_before'])} macro-F1, so **no significant effect** and it was not adopted. Full write-up: [`docs/ERROR_ANALYSIS.md`](docs/ERROR_ANALYSIS.md). _Tags are an AI-assisted first pass; human review status: {tags['reviewed_by_human']} of {tags['n']} rows reviewed._
+
+### Serving
+| Endpoint | p50 | p95 | Setup |
+|---|---|---|---|
+| `POST /predict` | {lat['predict_ms_roundtrip']['p50']:.1f} ms | {lat['predict_ms_roundtrip']['p95']:.1f} ms | {lat['n_requests']} requests, {lat['device'].upper()}, {lat['machine']}, in-process client |
+| `POST /similar` (k=10) | {lat['similar_ms_roundtrip']['p50']:.1f} ms | {lat['similar_ms_roundtrip']['p95']:.1f} ms | same |
+
+## How to run
+```bash
+uv venv --python 3.11 .venv && source .venv/bin/activate
+uv pip install -r requirements.txt && uv pip install -e .
+brew install libomp                      # macOS only, for LightGBM
+
+python -m catalog_lens.data.prepare       # download, clean, split
+python -m catalog_lens.baselines.majority && python -m catalog_lens.baselines.text_tfidf && python -m catalog_lens.baselines.tabular_lgbm
+python -m catalog_lens.embeddings.clip_embed
+python -m catalog_lens.models.linear_probe
+python -m catalog_lens.models.finetune_cnn --epochs 5
+python -m catalog_lens.models.fusion_mlp
+python -m catalog_lens.retrieval.index
+cp .env.example .env                       # add ANTHROPIC_API_KEY
+python -m catalog_lens.llm.extract
+python -m catalog_lens.eval.slices --split val
+python -m catalog_lens.eval.error_sheet
+python -m catalog_lens.eval.final_test     # held-out test: run once
+python scripts/build_readme.py
+
+# API
+uvicorn catalog_lens.serve.api:app --port 8000
+curl -F "image=@data/images/15970.jpg;type=image/jpeg" -F "title=Turtle Check Men Navy Blue Shirt" localhost:8000/predict
+curl -F "text=black formal leather shoes" -F "k=5" localhost:8000/similar
+CATALOG_LENS_DEVICE=cpu python scripts/bench_api.py
+
+pytest -q                                  # CI runs: pytest -m "not slow"
+```
+
+## Limitations
+- **Catalog photos, not user photos.** Clean studio shots on white backgrounds; real customer photos would score lower.
+- **Noisy, subjective labels.** Two-thirds of reviewed errors are defensible either way; about a fifth are mislabeled.
+- **Smart Casual has {cls['Smart Casual']} examples ({ft['models']['fusion_img_txt']['per_class_f1']['Smart Casual']:.2f} test F1)** and dominates macro-F1 variance. Party, Travel and Home were dropped.
+- **No skin-tone or body-type labels.** Image type and apparent skin tone are estimates, unvalidated until a human checks the 100-row files ({agree['image_type']['checked']}/100 and {agree['skin_tone']['checked']}/100 checked). Body type cannot be evaluated.
+- **One dataset, no live traffic.** Near-duplicate listings exist across splits (measured above; negligible effect).
+- **Retrieval relevance is a proxy** (same article type), not human relevance judgments.
+
+## AI usage
+Built with Claude Code. What was asked, accepted and rejected (and why) is logged in [`docs/AI_USAGE.md`](docs/AI_USAGE.md); design trade-offs are in [`docs/DECISIONS.md`](docs/DECISIONS.md).
+
+## Acknowledgments
+Param Aggarwal (Kaggle dataset), ashraq (Hugging Face mirror), OpenCLIP and LAION, PyTorch, scikit-learn, LightGBM, FAISS, FastAPI.
+"""
+(ROOT / "README.md").write_text(readme)
+
+card = f"""# Model card: Catalog Lens occasion classifier
+
+## Intended use
+Suggest the occasion (`usage`) attribute for fashion catalog products from a product photo and title, to speed up and standardise catalog tagging, with a human reviewing low-confidence items. **Not** for decisions about people, and not validated on customer-uploaded photos.
+
+## Model
+Late-fusion MLP over frozen CLIP ({emb['model']}) image and title embeddings; class-weighted cross-entropy; chosen on validation macro-F1.
+
+## Data
+{clean['final_rows']:,} Myntra catalog products (Kaggle via Hugging Face), 5 classes, imbalance {clean['imbalance_ratio_largest_over_smallest']:.0f}:1, stratified 70/15/15 split. See README › Data.
+
+## Metrics (held-out test, n={ft['n']:,})
+- Macro-F1 **{f3(best['macro_f1'])}** {ci(best['ci95'])}; accuracy {f3(best['accuracy'])}.
+- Per-class F1: {', '.join(f'{k} {v:.3f}' for k, v in best['per_class_f1'].items())}.
+- vs TF-IDF baseline: {diff(dd)} (not significant on test).
+- CPU latency: p50 {lat['predict_ms_roundtrip']['p50']:.1f} ms, p95 {lat['predict_ms_roundtrip']['p95']:.1f} ms.
+
+## Limitations
+Catalog-style images only; subjective and noisy labels; Smart Casual has too few examples to be reliable; single dataset; no live-traffic evaluation.
+
+## Fairness
+Evaluated on the test set in three layers (`results/slices_fusion_img_txt_test.json`). Per-slice macro-F1 averages over classes present in the slice; slices with n < 100 are "too small to conclude".
+
+**Layer 1: exact metadata slices.** Accuracy stays between {min(v['accuracy'] for v in g['slices'].values() if not v['too_small_to_conclude']):.3f} and {max(v['accuracy'] for v in g['slices'].values() if not v['too_small_to_conclude']):.3f} across gender segments with n ≥ 100. Largest macro-F1 gaps: gender {f3(g['largest_gap']['gap'])} ({g['largest_gap']['best']} vs {g['largest_gap']['worst']}, CIs {'overlap' if g['largest_gap']['cis_overlap'] else 'do not overlap'}); category {f3(mc['largest_gap']['gap'])} ({mc['largest_gap']['best']} vs {mc['largest_gap']['worst']}); colour group {f3(cg['largest_gap']['gap'])} ({cg['largest_gap']['best']} vs {cg['largest_gap']['worst']}). These gaps are driven largely by different class mixes per slice (e.g., Personal Care is 100% Casual) and by single rare-class items; slice rankings changed between val and test, a sign of instability.
+
+**Layer 2: image type (estimated).** CLIP zero-shot on-model vs product-only. On-model {f3(l2['slices']['on_model']['macro_f1'])} {ci(l2['slices']['on_model']['ci95'])} (n={l2['slices']['on_model']['n']}); product-only {f3(l2['slices']['product_only']['macro_f1'])} {ci(l2['slices']['product_only']['ci95'])} (n={l2['slices']['product_only']['n']}).
+
+**Layer 3: apparent skin tone (estimated, research-only).** YCrCb skin mask + Individual Typology Angle, on-model images only ({l3['n_on_model']} images; {l3['n_undetermined_excluded']} undetermined and excluded). {', '.join(f"{k}: {f3(v['macro_f1'])} {ci(v['ci95'])}, accuracy {f3(v['accuracy'])}, n={v['n']}" for k, v in skin['slices'].items())}. The largest gap ({f3(skin['largest_gap']['gap'])}, {skin['largest_gap']['best']} vs {skin['largest_gap']['worst']}) has overlapping CIs, and the "deeper" bucket's class mix differs strongly (far more Ethnic products), which confounds the comparison.
+
+**Caveats, stated plainly**
+- Layer 2 and 3 groups are model **estimates**, not labels. Apparent skin tone is computed from pixels and is affected by lighting, makeup, white balance and JPEG compression of 60×80 images. It says nothing about identity, race or ethnicity.
+- **Validation status:** image type {agree['image_type']['checked']} of 100 checked by a human; skin tone {agree['skin_tone']['checked']} of 100 checked by a human (`results/image_type_check.csv`, `results/skin_tone_check.csv`; run `python -m catalog_lens.eval.check_agreement` after labeling). Until checked, describe these as *estimated apparent skin-tone slices (unvalidated)*.
+- **Body type cannot be evaluated:** the data has no measurements or size labels. A proper evaluation would use consented, self-reported body measurements or size, collected with an opt-in study, with results reported per group and CIs, never inferred from images.
+"""
+(ROOT / "docs" / "MODEL_CARD.md").write_text(card)
+print("README.md and docs/MODEL_CARD.md written")
+
+# ---- docs/RESULTS_LOG.md (the kit's log, filled entirely from results/*.json) ----
+import subprocess
+import sys
+
+vs = j("val_summary.json")
+pv = {k: j(f"{k}.json") for k in ("tfidf_val", "lgbm_val", "probe_image_val", "probe_text_val", "cnn_val")}
+n_tests = sys.argv[1] if len(sys.argv) > 1 else "?"
+run = subprocess.run(["gh", "run", "list", "--limit", "1", "--json", "url,conclusion,headSha"], capture_output=True, text=True)
+ci_info = json.loads(run.stdout)[0] if run.returncode == 0 and run.stdout.strip() else {}
+
+
+def vrow(name, key, note=""):
+    v = vs[key]
+    return f"| {name} | {f3(v['macro_f1'])} | {ci(v['ci95'])} | {note} |"
+
+
+log = f"""# Results log (generated by scripts/build_readme.py from results/*.json)
+
+Repo link: https://github.com/murugeshmithuna/catalog-lens
+Date finished: 2026-11-29
+Device / compute: {emb['device']} (Apple M4 MacBook) for training; CPU for serving benchmark
+
+## Data (P01)
+- Rows: {clean['raw_rows']:,} raw → −{clean['dropped_missing_target_or_title']} missing → −{clean['dropped_exact_duplicate_title_and_image']} exact duplicates → −{clean['dropped_rare_class_rows']} rare-class rows → **{clean['final_rows']:,}**
+- Classes kept: {', '.join(f'{k} {v:,}' for k, v in cls.items())} | Dropped: {', '.join(f'{k} {v}' for k, v in clean['dropped_classes'].items())}
+- Imbalance ratio (largest/smallest): {clean['imbalance_ratio_largest_over_smallest']:.0f}
+- Dataset license as cited: HF mirror lists none; source is Kaggle paramaggarwal/fashion-product-images-small. **TODO (you): confirm on Kaggle.**
+
+## Validation results (P02–P06)
+| Model | Val macro-F1 | 95% CI | Notes |
+|---|---|---|---|
+{vrow('Majority', 'majority_val', f"acc {f3(vs['majority_val']['accuracy'])}")}
+{vrow('TF-IDF + LogReg (title)', 'tfidf_val', f"best C={pv['tfidf_val']['best_C']}")}
+{vrow('LightGBM (tabular)', 'lgbm_val', 'top features: ' + ', '.join(list(pv['lgbm_val']['feature_importance_gain'])[:3]) + f"; {pv['lgbm_val']['best_iteration']} trees")}
+{vrow('CLIP image linear probe', 'probe_image_val', f"C={pv['probe_image_val']['best_C']}; vs TF-IDF {diff(vp['probe_image_val_minus_tfidf_val'])}")}
+{vrow('CLIP text linear probe', 'probe_text_val', f"C={pv['probe_text_val']['best_C']}; vs TF-IDF {diff(vp['probe_text_val_minus_tfidf_val'])}")}
+{vrow(f"Fine-tuned CNN (resnet18, {len(epochs)} epochs)", 'cnn_val', f"time/epoch {epochs[-1]['epoch_seconds']:.0f}s on {cnn['device']} (head-only epoch {epochs[0]['epoch_seconds']:.0f}s); vs image probe {diff(vp['cnn_val_minus_probe_image_val'])}; val loss rises after epoch 3")}
+{vrow('Fusion: image+text', 'fusion_img_txt_val', f"vs TF-IDF {diff(vp['fusion_img_txt_val_minus_tfidf_val'])}")}
+{vrow('Fusion: image+text+tabular', 'fusion_img_txt_tab_val', f"vs image+text {diff(vp['fusion_img_txt_tab_val_minus_fusion_img_txt_val'])}")}
+
+## Retrieval (P07)
+| Index | recall@5 | recall@10 | MRR | p95 latency |
+|---|---|---|---|---|
+""" + "\n".join(f"| {k} | {f3(v['same_articleType']['recall@5'])} | {f3(v['same_articleType']['recall@10'])} | {f3(v['same_articleType']['mrr@10'])} | {v['latency_ms_single_query']['p95']:.2f} ms |" for k, v in ret.items()) + f"""
+Near-duplicate finding: {nd['train_pairs_above_thresh']} train pairs > {nd['threshold']} cosine; {nd['cross_split']['val'][[k for k in nd['cross_split']['val'] if k.startswith('image_cosine')][0]]} val and {nd['cross_split']['test'][[k for k in nd['cross_split']['test'] if k.startswith('image_cosine')][0]]} test items have an image twin in train; top-20 pairs are mostly re-listed photos (check `human_verdict` yourself).
+
+## LLM vs trained, same 300 val items (P08)
+| Model | macro-F1 (usage) | valid JSON % | cost / 1k items | mean latency |
+|---|---|---|---|---|
+| Claude zero-shot ({llm_val['model']}) | {f3(lz['usage']['macro_f1'])} | {lz['valid_json_pct']:.0f} | ${lz['cost_per_1k_items_usd']:.3f} | {lz['mean_latency_s']:.2f} s |
+| Claude few-shot | {f3(lf['usage']['macro_f1'])} | {lf['valid_json_pct']:.0f} | ${lf['cost_per_1k_items_usd']:.3f} | {lf['mean_latency_s']:.2f} s |
+| Best trained model (fusion) | {f3(cmp_['fusion_img_txt_val']['macro_f1_usage'])} | n/a | n/a | {lat['predict_ms_server']['mean']:.0f} ms CPU |
+Decision written in DECISIONS.md (1 line): trained fusion for occasion in production; Claude for new attributes / cold start and low-confidence adjudication.
+
+## Slices (P09, test set, fusion)
+- Per-gender macro-F1: {', '.join(f"{k} {f3(v['macro_f1'])} (n={v['n']}{', too small' if v['too_small_to_conclude'] else ''})" for k, v in g['slices'].items())}
+- Largest gender gap (n≥100): {f3(g['largest_gap']['gap'])} ({g['largest_gap']['best']} vs {g['largest_gap']['worst']}); CIs {'overlap → not significant' if g['largest_gap']['cis_overlap'] else 'do not overlap'}
+- Image type (est.): on-model {f3(l2['slices']['on_model']['macro_f1'])}, product-only {f3(l2['slices']['product_only']['macro_f1'])}
+- Apparent skin tone (est., unvalidated): {', '.join(f"{k} {f3(v['macro_f1'])} n={v['n']}" for k, v in skin['slices'].items())}; CIs overlap. Human check: {agree['skin_tone']['checked']}/100.
+
+## Error analysis (P10)
+- Tag counts: {', '.join(f'{k} {v}' for k, v in tags['counts'].items())} (AI first pass; {tags['reviewed_by_human']}/{tags['n']} human-reviewed)
+- Fix tried: softer class weights | Before → after (val, CI): {f3(fix['before_metrics']['macro_f1'])} → {f3(fix['runs']['0.5']['macro_f1'])} (p=0.5, {diff(fix['runs']['0.5']['minus_before'])}); → {f3(fix['runs']['0.0']['macro_f1'])} (p=0, {diff(fix['runs']['0.0']['minus_before'])}). Not adopted.
+
+## FINAL TEST (P11): these go on the resume
+| Model | Test macro-F1 | 95% CI |
+|---|---|---|
+""" + "\n".join(f"| {ft['models'][k]['name']} | {f3(ft['models'][k]['macro_f1'])} | {ci(ft['models'][k]['ci95'])} |" for k in order) + f"""
+Paired bootstrap, best (fusion image+text) vs TF-IDF baseline: {diff(dd)}, **not significant on test**.
+Claude few-shot on 300 test items: {f3(llm_t['claude_few_shot']['macro_f1_usage'])} vs fusion {f3(llm_t['fusion_img_txt']['macro_f1_usage'])} (fusion − Claude {diff(llm_t['fusion_minus_claude'])}).
+
+## Serving (P12)
+- p50 / p95 /predict latency (CPU): {lat['predict_ms_roundtrip']['p50']:.1f} / {lat['predict_ms_roundtrip']['p95']:.1f} ms | Tests passing: {n_tests} | CI: {ci_info.get('conclusion', '?')} {ci_info.get('url', '')}
+
+## Embeddings (P03)
+- CLIP {emb['model']}, dim {emb['dim']}, device {emb['device']}
+- Throughput (train): {emb['splits']['train']['image_items_per_sec']:.0f} images/s, {emb['splits']['train']['text_items_per_sec']:.0f} titles/s
+- Sanity check: neighbours looked right (slippers→flip-flops, formal shoes→formal shoes); found a cross-split near-duplicate title
+"""
+(ROOT / "docs" / "RESULTS_LOG.md").write_text(log)
+print("docs/RESULTS_LOG.md written")

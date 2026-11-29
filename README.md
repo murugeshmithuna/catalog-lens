@@ -1,16 +1,151 @@
 # Catalog Lens
 
+[![ci](https://github.com/murugeshmithuna/catalog-lens/actions/workflows/ci.yml/badge.svg)](https://github.com/murugeshmithuna/catalog-lens/actions/workflows/ci.yml)
+
+Catalog Lens reads a fashion product's **photo and title** and predicts what the product is for (its occasion: Casual, Sports, Ethnic, Formal or Smart Casual). It also finds visually and semantically similar products, tests whether an LLM (Claude) can do the same job without training, checks whether accuracy holds across customer segments, and serves predictions and search behind a FastAPI service with tests and CI.
+
+Every number below is generated from `results/*.json` by `scripts/build_readme.py`.
+
 ## Problem
+Retail catalogs need consistent attributes (occasion, article type, colour) to power filters, search and recommendations, and hand-tagging thousands of products is slow and inconsistent. Here the target is **`usage` (occasion)**: it is subjective, imbalanced (33,901 Casual vs 67 Smart Casual), and needs both image and text, which makes it a realistic attribute-tagging problem. The main metric is **macro-F1**, which weights every class equally; accuracy is misleading here because always answering "Casual" scores 0.780 accuracy.
 
 ## Data
-License: Source is the Kaggle dataset [paramaggarwal/fashion-product-images-small](https://www.kaggle.com/datasets/paramaggarwal/fashion-product-images-small) (Myntra listings), mirrored on Hugging Face as `ashraq/fashion-product-images-small`. The HF mirror lists no license. _TODO: confirm license on Kaggle._ This repo does not redistribute images.
+- **Source:** [`ashraq/fashion-product-images-small`](https://huggingface.co/datasets/ashraq/fashion-product-images-small) on Hugging Face, a mirror of the Kaggle dataset [paramaggarwal/fashion-product-images-small](https://www.kaggle.com/datasets/paramaggarwal/fashion-product-images-small) (Myntra product listings). Images are 60×80 px.
+- **License:** the Hugging Face mirror lists no license. See the Kaggle page for terms; this repo does not redistribute images. _TODO: confirm license on Kaggle._
+- **Cleaning** (`results/cleaning_log.json`): 44,072 rows → −0 missing target/title → −557 exact duplicates (same title and same pixels) → −56 rows in classes with fewer than 50 examples (Party 29, Travel 26, Home 1) → **43,459 products, 5 classes**, imbalance ratio 506:1.
+- **Splits:** stratified train/val/test = 30,421 / 6,519 / 6,519 (seed 42). Hyperparameters and model choice used val only; **test was scored once**, at the end.
 
 ## Approach
+| Component | What it is |
+|---|---|
+| Majority | Always predicts the most frequent class |
+| TF-IDF + LogReg | Word 1–2-gram TF-IDF on titles, class-balanced logistic regression (C tuned on val) |
+| LightGBM | Gradient-boosted trees on gender, category, sub-category, article type, colour, season (no title) |
+| CLIP probes | Frozen open_clip ViT-B-32/laion2b_s34b_b79k embeddings (512-d), logistic regression on image or title vectors |
+| Fine-tuned CNN | ImageNet ResNet-18; 1 epoch head-only, then all layers; class-weighted loss, AdamW, cosine LR |
+| Fusion MLP | Late fusion: concatenated CLIP image + text vectors → 1 hidden layer (512, ReLU, dropout 0.2) |
+| Retrieval | Exact inner-product search (FAISS `IndexFlatIP`) over train image, text and combined vectors |
+| LLM extraction | Claude (`claude-haiku-5-5`), JSON-schema structured output with enum label sets, zero- and few-shot |
+| Evaluation | Bootstrap 95% CIs (1,000 resamples), paired bootstrap for model comparisons, 3-layer slice report, error sheet |
+| Serving | FastAPI `/predict`, `/similar`, `/health`; CLIP + fusion MLP; startup warm-up |
 
 ## Results
 
+### Held-out test set (6,519 products, scored once)
+| Model | Test macro-F1 | 95% CI | Accuracy | Macro-F1, twin-free subset |
+|---|---|---|---|---|
+| Majority class | **0.175** | [0.174, 0.177] | 0.780 | 0.175 |
+| LightGBM (tabular attributes) | **0.574** | [0.563, 0.586] | 0.739 | 0.574 |
+| Fine-tuned ResNet-18 (image) | **0.564** | [0.551, 0.579] | 0.761 | 0.564 |
+| CLIP image linear probe | **0.628** | [0.610, 0.650] | 0.844 | 0.628 |
+| CLIP text linear probe | **0.713** | [0.689, 0.739] | 0.902 | 0.713 |
+| TF-IDF + LogReg (title) | **0.747** | [0.715, 0.777] | 0.920 | 0.747 |
+| Fusion MLP: CLIP image + text + tabular | **0.747** | [0.718, 0.776] | 0.926 | 0.747 |
+| Fusion MLP: CLIP image + text | **0.767** | [0.731, 0.804] | 0.940 | 0.766 |
+
+- **Best model: image + text fusion**, macro-F1 **0.767** [0.731, 0.804], accuracy 0.940.
+- **Versus the TF-IDF baseline:** paired difference +0.020 [-0.017, +0.058]. Zero is inside the interval, so on test **the lead over TF-IDF is not statistically clear** (on val it was +0.043 [+0.010, +0.077]). Titles in this catalog often name the occasion ("Formal Shoes", "Kurta"), which makes TF-IDF a very strong baseline.
+- **Leakage check:** 111 test items (1.7%) have a near-identical image (cosine > 0.98) in train. Removing them moves macro-F1 by at most 0.0007 for any model (last column).
+- **Fine-tuned CNN vs frozen CLIP:** the CNN (0.564) loses to a linear probe on frozen CLIP image vectors (0.628). With 60×80 images, CLIP's 2-billion-pair pretraining beats 5 epochs of ImageNet fine-tuning. Val loss bottomed at epoch 3 (0.494) and rose to 0.555 by epoch 5: overfitting ([curves](results/cnn_curves.png)).
+
+### Which modality helps? (fusion ablation, val)
+| Input | Dim | Val macro-F1 | 95% CI |
+|---|---|---|---|
+| Image only | 512 | 0.654 | [0.634, 0.673] |
+| Text only | 512 | 0.705 | [0.687, 0.722] |
+| Image + text | 1024 | 0.769 | [0.725, 0.812] |
+| Image + text + tabular | 1085 | 0.760 | [0.723, 0.802] |
+
+Image and text are complementary: together they beat either alone. Adding gender/category/colour one-hots does not help, because the title and image already carry them.
+
+### Similar-product retrieval (val queries against the train index)
+"Relevant" means the same article type (strict: also the same colour). recall@k = share of queries with at least one relevant item in the top k.
+
+| Index | recall@5 | recall@10 | MRR@10 | strict recall@10 | p95 query latency |
+|---|---|---|---|---|---|
+| Image | 0.965 | 0.981 | 0.917 | 0.824 | 1.45 ms |
+| Text | 0.976 | 0.986 | 0.943 | 0.901 | 1.48 ms |
+| Combined | 0.982 | 0.992 | 0.954 | 0.927 | 1.66 ms |
+
+Near-duplicates: 222 train pairs with image cosine > 0.98. The 20 closest pairs (in `results/near_duplicates.csv`, with an empty `human_verdict` column) are mostly the same photo listed under a different title, gender or colour name.
+
+### Claude vs trained models (same items)
+| Model | Usage macro-F1 (val, 300) | Valid JSON | Cost / 1,000 items | Mean latency |
+|---|---|---|---|---|
+| Claude zero-shot | 0.663 | 100% | $0.23 | 1.24 s |
+| Claude few-shot (5 examples) | 0.717 | 100% | $0.26 | 1.38 s |
+| Fusion MLP (trained) | 0.814 | n/a | ~$0 | 29 ms (CPU) |
+
+- Zero-shot Claude also extracts **articleType at 0.910 macro-F1** and **baseColour at 0.769** with no training data.
+- Fusion beats few-shot Claude by +0.097 [+0.022, +0.169] on val and +0.130 [+0.012, +0.237] on 300 test items.
+- **Decision:** trained fusion model for occasion in production; Claude to bootstrap new attributes (no labels yet) and to adjudicate low-confidence items. See `docs/DECISIONS.md`.
+
+### Slices (fusion model, test)
+Per-slice macro-F1 averages over the classes present in that slice; slices with fewer than 100 items are flagged.
+
+**Gender (exact metadata)**
+| Segment | n | Macro-F1 [95% CI] | Accuracy | |
+|---|---|---|---|---|
+| Boys | 89 | 0.663 [0.326, 0.667] | 0.978 | too small to conclude |
+| Girls | 63 | 1.000 [0.500, 1.000] | 1.000 | too small to conclude |
+| Men | 3287 | 0.760 [0.720, 0.796] | 0.923 | |
+| Unisex | 326 | 0.806 [0.743, 0.865] | 0.896 | |
+| Women | 2754 | 0.732 [0.632, 0.811] | 0.963 | |
+
+**Image type (estimated, CLIP zero-shot)**: on-model 0.804 [0.681, 0.890] (n=2169), product-only 0.709 [0.668, 0.751] (n=4350).
+
+**Apparent skin tone (estimated pixel proxy, unvalidated)**: deeper 0.620 [0.527, 0.707] n=218, lighter 0.843 [0.666, 0.902] n=1504, medium 0.698 [0.641, 0.738] n=417. Largest gap 0.223, and the CIs overlap. Treat this as a prompt to investigate, not a finding: see the caveats in [`docs/MODEL_CARD.md`](docs/MODEL_CARD.md). Accuracy is deeper 0.927, lighter 0.951, medium 0.952.
+
+Category and colour slices: `results/slices_fusion_img_txt_test.json` and the charts in `results/`.
+
+### Error analysis
+100 misclassified val items (50 most confident + 50 random) tagged by cause: ambiguous_classes 65, label_noise 20, model_error 14, image_unclear 1. Most errors are genuinely ambiguous (a polo or sneaker is Casual *and* Sports); about a fifth are label noise (neckties and "Formal Shoes" labeled Casual). One fix was tried (softer class weights): -0.015 [-0.066, +0.037] and +0.003 [-0.051, +0.064] macro-F1, so **no significant effect** and it was not adopted. Full write-up: [`docs/ERROR_ANALYSIS.md`](docs/ERROR_ANALYSIS.md). _Tags are an AI-assisted first pass; human review status: 0 of 100 rows reviewed._
+
+### Serving
+| Endpoint | p50 | p95 | Setup |
+|---|---|---|---|
+| `POST /predict` | 30.5 ms | 32.6 ms | 200 requests, CPU, Darwin arm64, in-process client |
+| `POST /similar` (k=10) | 31.5 ms | 33.1 ms | same |
+
 ## How to run
+```bash
+uv venv --python 3.11 .venv && source .venv/bin/activate
+uv pip install -r requirements.txt && uv pip install -e .
+brew install libomp                      # macOS only, for LightGBM
+
+python -m catalog_lens.data.prepare       # download, clean, split
+python -m catalog_lens.baselines.majority && python -m catalog_lens.baselines.text_tfidf && python -m catalog_lens.baselines.tabular_lgbm
+python -m catalog_lens.embeddings.clip_embed
+python -m catalog_lens.models.linear_probe
+python -m catalog_lens.models.finetune_cnn --epochs 5
+python -m catalog_lens.models.fusion_mlp
+python -m catalog_lens.retrieval.index
+cp .env.example .env                       # add ANTHROPIC_API_KEY
+python -m catalog_lens.llm.extract
+python -m catalog_lens.eval.slices --split val
+python -m catalog_lens.eval.error_sheet
+python -m catalog_lens.eval.final_test     # held-out test: run once
+python scripts/build_readme.py
+
+# API
+uvicorn catalog_lens.serve.api:app --port 8000
+curl -F "image=@data/images/15970.jpg;type=image/jpeg" -F "title=Turtle Check Men Navy Blue Shirt" localhost:8000/predict
+curl -F "text=black formal leather shoes" -F "k=5" localhost:8000/similar
+CATALOG_LENS_DEVICE=cpu python scripts/bench_api.py
+
+pytest -q                                  # CI runs: pytest -m "not slow"
+```
 
 ## Limitations
+- **Catalog photos, not user photos.** Clean studio shots on white backgrounds; real customer photos would score lower.
+- **Noisy, subjective labels.** Two-thirds of reviewed errors are defensible either way; about a fifth are mislabeled.
+- **Smart Casual has 67 examples (0.22 test F1)** and dominates macro-F1 variance. Party, Travel and Home were dropped.
+- **No skin-tone or body-type labels.** Image type and apparent skin tone are estimates, unvalidated until a human checks the 100-row files (0/100 and 0/100 checked). Body type cannot be evaluated.
+- **One dataset, no live traffic.** Near-duplicate listings exist across splits (measured above; negligible effect).
+- **Retrieval relevance is a proxy** (same article type), not human relevance judgments.
+
+## AI usage
+Built with Claude Code. What was asked, accepted and rejected (and why) is logged in [`docs/AI_USAGE.md`](docs/AI_USAGE.md); design trade-offs are in [`docs/DECISIONS.md`](docs/DECISIONS.md).
 
 ## Acknowledgments
+Param Aggarwal (Kaggle dataset), ashraq (Hugging Face mirror), OpenCLIP and LAION, PyTorch, scikit-learn, LightGBM, FAISS, FastAPI.

@@ -24,7 +24,7 @@
 
 - **Fine-tuned ResNet-18 (0.572) loses to the frozen CLIP image probe (0.641)**: paired diff −0.069, 95% CI [−0.090, −0.050]. Images are 60×80 and upsampled to 128; ImageNet features plus 5 epochs on 30k images can't match CLIP's 2B image–text pretraining. Val loss bottoms at epoch 3 (0.494) and rises to 0.555 by epoch 5 while train loss keeps falling: overfitting in the loss, although macro-F1 still creeps up because class-weighted argmax decisions keep improving on rare classes. Checkpoint chosen by val macro-F1 (epoch 5).
 - **Freeze-then-unfreeze**: epoch 1 trains only the new head (lr 1e-3) so random head gradients don't wreck pretrained features; epochs 2–5 unfreeze everything at lr 1e-4 with cosine decay.
-- **Late-fusion MLP on CLIP image+text is the best model on val (0.769)**: beats TF-IDF by +0.043 [+0.010, +0.078] and the text probe by +0.060 [+0.015, +0.109]. Image-only 0.654, text-only 0.705: the two modalities carry complementary signal (titles name the occasion; images show silhouette/fabric).
+- **Late-fusion MLP on CLIP image+text is the best model on val (0.769)**: beats TF-IDF by +0.043 [+0.010, +0.077] and the text probe by +0.060 [+0.015, +0.109]. Image-only 0.654, text-only 0.705: the two modalities carry complementary signal (titles name the occasion; images show silhouette/fabric).
 - **Tabular one-hots don't help fusion** (0.760; diff vs img+txt −0.009 [−0.048, +0.036]). Gender/category are already readable from the title and image.
 
 ## Retrieval
@@ -46,4 +46,17 @@
 - **Accuracy is reported next to macro-F1** because per-slice macro-F1 swings on 1–8 rare-class items (e.g., Smart Casual).
 - **Image type (on-model vs product-only) is a CLIP zero-shot estimate; skin tone is an ITA pixel proxy.** Both unvalidated until the 100-row check files are labeled by a human.
 
+## Error analysis
+- **One fix, chosen from the most common tag:** softer class weights (1/freq^0.5 and unweighted). Neither changed val macro-F1 significantly, so the fully balanced model was kept (decision rule set before running: adopt only if the paired CI excludes 0).
+
+## Final test (run once)
+- **Fusion image+text is the best model on test too (0.767), but its lead over TF-IDF is not significant on test**: +0.020 [−0.017, +0.058], versus +0.043 [+0.010, +0.077] on val. Reported as-is; the val→test shrink is what a winner's-curse effect looks like after picking the best of 8 models on val.
+- **LightGBM runs in a subprocess during the final test**: LightGBM (Homebrew libomp) and PyTorch (bundled libomp) crash (exit 139) or hang in one process on macOS. Same root cause as faiss+torch.
+- **Twin-free subset reported** for every model; max change 0.0007 macro-F1, so cross-split near-duplicates don't inflate results.
+
 ## Serving
+- **Engine object behind the API** (embed image, embed text, classifier, indexes), so tests use a tiny fixture engine and CI never downloads the 600 MB CLIP weights.
+- **Validation returns 422 with a plain message** for wrong file type, >5 MB, undecodable image, missing or >300-char title, bad k.
+- **Startup warm-up**: the first real request took 1.4 s (first CLIP forward pass); a dummy prediction at startup moves that cost out of the request path. Steady state on CPU: p50 30.5 ms, p95 32.6 ms.
+- **Metric-regression test uses the real model**: the shipped fusion weights (2 MB) + 50 stratified VAL items' cached embeddings are committed; CI fails if macro-F1 drops below the stored value or >2% of predictions change.
+- **CI installs CPU-only torch** from the PyTorch CPU index (the default Linux wheel pulls ~2 GB of CUDA), and runs `pytest -m "not slow"`.
