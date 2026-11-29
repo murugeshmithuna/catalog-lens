@@ -1,0 +1,21 @@
+{
+  "device": "cpu",
+  "machine": "Darwin arm64",
+  "n_requests": 200,
+  "client": "FastAPI TestClient (in-process, no network)",
+  "predict_ms_roundtrip": {
+    "p50": 30.494000006001443,
+    "p95": 32.61059376673074,
+    "mean": 30.828141599777155
+  },
+  "predict_ms_server": {
+    "p50": 28.759999999999998,
+    "p95": 30.76599999999999,
+    "mean": 29.10385
+  },
+  "similar_ms_roundtrip": {
+    "p50": 31.466374988667667,
+    "p95": 33.145508353482,
+    "mean": 31.69017557942425
+  }
+}

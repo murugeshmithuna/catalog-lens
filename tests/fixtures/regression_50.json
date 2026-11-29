@@ -1,0 +1,18 @@
+{
+  "macro_f1": 0.8696778711484594,
+  "accuracy": 0.9,
+  "labels": [
+    "Casual",
+    "Ethnic",
+    "Formal",
+    "Smart Casual",
+    "Sports"
+  ],
+  "class_counts": {
+    "Casual": 25,
+    "Sports": 7,
+    "Ethnic": 7,
+    "Formal": 6,
+    "Smart Casual": 5
+  }
+}

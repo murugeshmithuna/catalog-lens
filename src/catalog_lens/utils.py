@@ -16,7 +16,9 @@ def set_seed(seed: int = 42) -> None:
 
 
 def get_device() -> torch.device:
-    """cuda, then mps (Apple Silicon), then cpu."""
+    """cuda, then mps (Apple Silicon), then cpu. CATALOG_LENS_DEVICE=cpu forces a device (used for CPU benchmarks)."""
+    if os.environ.get("CATALOG_LENS_DEVICE"):
+        return torch.device(os.environ["CATALOG_LENS_DEVICE"])
     if torch.cuda.is_available():
         return torch.device("cuda")
     if torch.backends.mps.is_available():
