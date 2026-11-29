@@ -1,0 +1,90 @@
+{
+  "n": 6519,
+  "accuracy": 0.9326583831876054,
+  "macro_f1": 0.7602206448756689,
+  "per_class": {
+    "Casual": {
+      "precision": 0.9864073609368466,
+      "recall": 0.9276302851524091,
+      "f1": 0.9561163474206953,
+      "support": 5085
+    },
+    "Ethnic": {
+      "precision": 0.9575757575757575,
+      "recall": 0.9854469854469855,
+      "f1": 0.9713114754098361,
+      "support": 481
+    },
+    "Formal": {
+      "precision": 0.69593147751606,
+      "recall": 0.9502923976608187,
+      "f1": 0.8034610630407911,
+      "support": 342
+    },
+    "Smart Casual": {
+      "precision": 0.17391304347826086,
+      "recall": 0.4,
+      "f1": 0.24242424242424243,
+      "support": 10
+    },
+    "Sports": {
+      "precision": 0.7446808510638298,
+      "recall": 0.9317803660565723,
+      "f1": 0.827790096082779,
+      "support": 601
+    }
+  },
+  "labels": [
+    "Casual",
+    "Ethnic",
+    "Formal",
+    "Smart Casual",
+    "Sports"
+  ],
+  "confusion_matrix": [
+    [
+      4717,
+      21,
+      138,
+      17,
+      192
+    ],
+    [
+      6,
+      474,
+      1,
+      0,
+      0
+    ],
+    [
+      15,
+      0,
+      325,
+      2,
+      0
+    ],
+    [
+      3,
+      0,
+      3,
+      4,
+      0
+    ],
+    [
+      41,
+      0,
+      0,
+      0,
+      560
+    ]
+  ],
+  "model": "fusion_img_txt_tab_val",
+  "flags": {
+    "image": true,
+    "text": true,
+    "tabular": true
+  },
+  "in_dim": 1085,
+  "best_epoch": 23,
+  "epochs_run": 31
+}

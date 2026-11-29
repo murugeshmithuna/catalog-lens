@@ -1,0 +1,145 @@
+{
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "sample": {
+    "n": 300,
+    "class_counts": {
+      "Casual": 206,
+      "Sports": 33,
+      "Ethnic": 28,
+      "Formal": 23,
+      "Smart Casual": 10
+    },
+    "method": "proportional stratified with floor of 10 per class"
+  },
+  "few_shot_examples": [
+    {
+      "title": "Park Avenue Men Blue Printed Tie",
+      "usage": "Casual",
+      "articleType": "Free Gifts",
+      "baseColour": "Blue"
+    },
+    {
+      "title": "Fabindia Women Silk Cream Kurta",
+      "usage": "Ethnic",
+      "articleType": "Kurtas",
+      "baseColour": "Cream"
+    },
+    {
+      "title": "Peter England Men Stripes Purple Shirt",
+      "usage": "Formal",
+      "articleType": "Shirts",
+      "baseColour": "Purple"
+    },
+    {
+      "title": "Timex Men Black Dial Watch",
+      "usage": "Smart Casual",
+      "articleType": "Watches",
+      "baseColour": "Black"
+    },
+    {
+      "title": "ADIDAS Men Printed Olive Tshirts",
+      "usage": "Sports",
+      "articleType": "Tshirts",
+      "baseColour": "Olive"
+    }
+  ],
+  "llm": {
+    "zero_shot": {
+      "n": 300,
+      "valid_json_pct": 100.0,
+      "outside_label_set_pct": 0.0,
+      "errors": 0,
+      "usage": {
+        "accuracy": 0.8433333333333334,
+        "macro_f1": 0.6633717398489312
+      },
+      "articleType": {
+        "accuracy": 0.94,
+        "macro_f1": 0.9101015125322833
+      },
+      "baseColour": {
+        "accuracy": 0.9,
+        "macro_f1": 0.7690971238312985
+      },
+      "mean_latency_s": 1.2421273233433021,
+      "p95_latency_s": 2.2728712204989283,
+      "total_input_tokens": 635685,
+      "total_output_tokens": 10116,
+      "total_cost_usd": 0.06862650000000001,
+      "cost_per_1k_items_usd": 0.22875500000000004
+    },
+    "few_shot": {
+      "n": 300,
+      "valid_json_pct": 100.0,
+      "outside_label_set_pct": 0.0,
+      "errors": 0,
+      "usage": {
+        "accuracy": 0.8,
+        "macro_f1": 0.7168845576203686
+      },
+      "articleType": {
+        "accuracy": 0.9333333333333333,
+        "macro_f1": 0.9021982133816262
+      },
+      "baseColour": {
+        "accuracy": 0.9,
+        "macro_f1": 0.7706348738602035
+      },
+      "mean_latency_s": 1.3796638796952903,
+      "p95_latency_s": 2.4961837517388643,
+      "total_input_tokens": 726585,
+      "total_output_tokens": 11208,
+      "total_cost_usd": 0.0782625,
+      "cost_per_1k_items_usd": 0.26087499999999997
+    }
+  },
+  "same_items_usage": {
+    "llm_zero_shot": {
+      "macro_f1_usage": 0.6633717398489312,
+      "ci95": [
+        0.615812972745417,
+        0.6977555496959544
+      ],
+      "accuracy_usage": 0.8433333333333334
+    },
+    "llm_few_shot": {
+      "macro_f1_usage": 0.7168845576203686,
+      "ci95": [
+        0.6354449691959992,
+        0.7747274799740904
+      ],
+      "accuracy_usage": 0.8
+    },
+    "tfidf_val": {
+      "macro_f1_usage": 0.7832230850532099,
+      "ci95": [
+        0.7048640416180588,
+        0.8470164069907943
+      ],
+      "accuracy_usage": 0.8866666666666667
+    },
+    "cnn_val": {
+      "macro_f1_usage": 0.7248393669812048,
+      "ci95": [
+        0.6352531394499537,
+        0.7935463301282504
+      ],
+      "accuracy_usage": 0.8033333333333333
+    },
+    "fusion_img_txt_val": {
+      "macro_f1_usage": 0.8137871665917114,
+      "ci95": [
+        0.7211814891274142,
+        0.8888653579143637
+      ],
+      "accuracy_usage": 0.9233333333333333
+    }
+  },
+  "fusion_img_txt_minus_llm_few_shot": {
+    "diff": 0.09690260897134273,
+    "low": 0.021709383691776486,
+    "high": 0.16868940759985307,
+    "p_not_better": 0.005
+  }
+}

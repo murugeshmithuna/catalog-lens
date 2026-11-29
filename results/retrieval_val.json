@@ -1,0 +1,65 @@
+{
+  "image": {
+    "same_articleType": {
+      "recall@5": 0.9654855039116429,
+      "recall@10": 0.9809786777113054,
+      "precision@10": 0.8295137290995551,
+      "mrr@10": 0.9169867323111686
+    },
+    "same_articleType_and_colour": {
+      "recall@5": 0.7320141125939561,
+      "recall@10": 0.8238993710691824,
+      "precision@10": 0.3344684767602393,
+      "mrr@10": 0.5438987258246346
+    },
+    "latency_ms_single_query": {
+      "p50": 0.8529164915671572,
+      "p95": 1.4543773824698292
+    },
+    "batch_search_ms_all_val": 258.9,
+    "n_queries": 6519,
+    "index_size": 30421
+  },
+  "text": {
+    "same_articleType": {
+      "recall@5": 0.976069949378739,
+      "recall@10": 0.985734008283479,
+      "precision@10": 0.8431661297745053,
+      "mrr@10": 0.9433178231153381
+    },
+    "same_articleType_and_colour": {
+      "recall@5": 0.8643963798128548,
+      "recall@10": 0.9007516490259242,
+      "precision@10": 0.563844147875441,
+      "mrr@10": 0.7907895601867069
+    },
+    "latency_ms_single_query": {
+      "p50": 0.8815835026325658,
+      "p95": 1.4846086589386687
+    },
+    "batch_search_ms_all_val": 299.0,
+    "n_queries": 6519,
+    "index_size": 30421
+  },
+  "combined": {
+    "same_articleType": {
+      "recall@5": 0.9820524620340543,
+      "recall@10": 0.9917165209387943,
+      "precision@10": 0.8843687682159841,
+      "mrr@10": 0.9537978120122621
+    },
+    "same_articleType_and_colour": {
+      "recall@5": 0.8936953520478601,
+      "recall@10": 0.9271360638134684,
+      "precision@10": 0.6014265991716521,
+      "mrr@10": 0.7954708093801512
+    },
+    "latency_ms_single_query": {
+      "p50": 0.8356659964192659,
+      "p95": 1.6566410165978593
+    },
+    "batch_search_ms_all_val": 278.5,
+    "n_queries": 6519,
+    "index_size": 30421
+  }
+}

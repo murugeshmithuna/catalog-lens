@@ -7,7 +7,7 @@ from sklearn.linear_model import LogisticRegression
 
 from catalog_lens.config import load_config
 from catalog_lens.data.load import load_splits
-from catalog_lens.embeddings.clip_embed import load_embeddings
+from catalog_lens.embeddings.store import load_embeddings
 from catalog_lens.eval.metrics import macro_f1, save_eval
 
 

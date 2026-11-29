@@ -12,3 +12,13 @@ paths:
   data: data/
   results: results/
   artifacts: artifacts/
+llm:
+  model: claude-haiku-5-5
+  effort: low
+  max_tokens: 1024
+  sample_size: 300
+  min_per_class: 10
+  max_workers: 8
+  # USD per 1M tokens (Anthropic first-party list price, prompts <=100K tokens; checked 2026-11-29)
+  price_input_per_mtok: 0.10
+  price_output_per_mtok: 0.50

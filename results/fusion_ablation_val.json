@@ -1,0 +1,66 @@
+{
+  "fusion_img_val": {
+    "flags": {
+      "image": true,
+      "text": false,
+      "tabular": false
+    },
+    "in_dim": 512,
+    "macro_f1": 0.6541967521255376,
+    "ci95": [
+      0.6342568423109525,
+      0.6734254565752228
+    ],
+    "accuracy": 0.8531983433041878,
+    "best_epoch": 23,
+    "epochs_run": 31
+  },
+  "fusion_txt_val": {
+    "flags": {
+      "image": false,
+      "text": true,
+      "tabular": false
+    },
+    "in_dim": 512,
+    "macro_f1": 0.7051327832060772,
+    "ci95": [
+      0.6870357190054434,
+      0.7224284921738402
+    ],
+    "accuracy": 0.8910875901211842,
+    "best_epoch": 26,
+    "epochs_run": 34
+  },
+  "fusion_img_txt_val": {
+    "flags": {
+      "image": true,
+      "text": true,
+      "tabular": false
+    },
+    "in_dim": 1024,
+    "macro_f1": 0.7686737167804816,
+    "ci95": [
+      0.7251306783761463,
+      0.8122949755375617
+    ],
+    "accuracy": 0.9444700107378432,
+    "best_epoch": 48,
+    "epochs_run": 56
+  },
+  "fusion_img_txt_tab_val": {
+    "flags": {
+      "image": true,
+      "text": true,
+      "tabular": true
+    },
+    "in_dim": 1085,
+    "macro_f1": 0.7602206448756689,
+    "ci95": [
+      0.7225150601359333,
+      0.80161237349427
+    ],
+    "accuracy": 0.9326583831876054,
+    "best_epoch": 23,
+    "epochs_run": 31
+  }
+}

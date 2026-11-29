@@ -17,6 +17,7 @@ from tqdm import tqdm
 
 from catalog_lens.config import ROOT, load_config
 from catalog_lens.data.load import load_splits
+from catalog_lens.embeddings.store import emb_dir, load_embeddings  # noqa: F401
 from catalog_lens.utils import get_device, set_seed
 
 MODEL_NAME, PRETRAINED = "ViT-B-32", "laion2b_s34b_b79k"
@@ -48,15 +49,6 @@ def embed_texts(texts: list[str], batch_size: int = 256) -> np.ndarray:
         tok = tokenizer(list(texts[i:i + batch_size])).to(device)
         out.append(torch.nn.functional.normalize(model.encode_text(tok).float(), dim=-1).cpu().numpy())
     return np.concatenate(out)
-
-
-def emb_dir(cfg) -> Path:
-    return cfg["paths"]["artifacts"] / "embeddings"
-
-
-def load_embeddings(split: str, kind: str, cfg=None) -> tuple[np.ndarray, np.ndarray]:
-    d = emb_dir(cfg or load_config())
-    return np.load(d / f"{split}_{kind}.npy"), np.load(d / f"{split}_ids.npy")
 
 
 def run(cfg) -> None:

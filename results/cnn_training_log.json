@@ -1,0 +1,53 @@
+{
+  "device": "mps",
+  "model": "resnet18",
+  "args": {
+    "epochs": 5,
+    "lr": 0.001,
+    "batch_size": 128,
+    "model": "resnet18",
+    "workers": 0
+  },
+  "epochs": [
+    {
+      "epoch": 1,
+      "stage": 1,
+      "train_loss": 1.0584488318542582,
+      "val_loss": 0.9412313958749685,
+      "val_macro_f1": 0.3918911371645847,
+      "epoch_seconds": 43.8
+    },
+    {
+      "epoch": 2,
+      "stage": 2,
+      "train_loss": 0.7121985578579308,
+      "val_loss": 0.6265600161522074,
+      "val_macro_f1": 0.48979108964751805,
+      "epoch_seconds": 90.0
+    },
+    {
+      "epoch": 3,
+      "stage": 2,
+      "train_loss": 0.4929565556389251,
+      "val_loss": 0.49362092773174465,
+      "val_macro_f1": 0.5188767748003933,
+      "epoch_seconds": 90.4
+    },
+    {
+      "epoch": 4,
+      "stage": 2,
+      "train_loss": 0.3505653743217465,
+      "val_loss": 0.5381978567227353,
+      "val_macro_f1": 0.5678703799374272,
+      "epoch_seconds": 102.1
+    },
+    {
+      "epoch": 5,
+      "stage": 2,
+      "train_loss": 0.30009195056995663,
+      "val_loss": 0.5550878172016598,
+      "val_macro_f1": 0.5722670822446216,
+      "epoch_seconds": 103.9
+    }
+  ]
+}
