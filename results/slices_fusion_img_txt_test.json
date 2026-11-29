@@ -1,0 +1,594 @@
+{
+  "model": "fusion_img_txt",
+  "split": "test",
+  "layer1": {
+    "gender": {
+      "slices": {
+        "Boys": {
+          "n": 89,
+          "macro_f1": 0.6628352490421455,
+          "ci95": [
+            0.3256704980842912,
+            0.6666666666666666
+          ],
+          "classes_present": [
+            "Casual",
+            "Ethnic",
+            "Sports"
+          ],
+          "class_counts": {
+            "Casual": 87,
+            "Sports": 1,
+            "Ethnic": 1
+          },
+          "accuracy": 0.9775280898876404,
+          "too_small_to_conclude": true
+        },
+        "Girls": {
+          "n": 63,
+          "macro_f1": 1.0,
+          "ci95": [
+            0.5,
+            1.0
+          ],
+          "classes_present": [
+            "Casual",
+            "Ethnic"
+          ],
+          "class_counts": {
+            "Casual": 62,
+            "Ethnic": 1
+          },
+          "accuracy": 1.0,
+          "too_small_to_conclude": true
+        },
+        "Men": {
+          "n": 3287,
+          "macro_f1": 0.7596767956320545,
+          "ci95": [
+            0.7198244290204865,
+            0.7964851967994312
+          ],
+          "classes_present": [
+            "Casual",
+            "Ethnic",
+            "Formal",
+            "Smart Casual",
+            "Sports"
+          ],
+          "class_counts": {
+            "Casual": 2487,
+            "Sports": 446,
+            "Formal": 330,
+            "Ethnic": 16,
+            "Smart Casual": 8
+          },
+          "accuracy": 0.9230301186492242,
+          "too_small_to_conclude": false
+        },
+        "Unisex": {
+          "n": 326,
+          "macro_f1": 0.8055165637282427,
+          "ci95": [
+            0.7430105037813332,
+            0.8650522766597746
+          ],
+          "classes_present": [
+            "Casual",
+            "Sports"
+          ],
+          "class_counts": {
+            "Casual": 286,
+            "Sports": 40
+          },
+          "accuracy": 0.8957055214723927,
+          "too_small_to_conclude": false
+        },
+        "Women": {
+          "n": 2754,
+          "macro_f1": 0.7322561119740664,
+          "ci95": [
+            0.6317734662236135,
+            0.8108323268847013
+          ],
+          "classes_present": [
+            "Casual",
+            "Ethnic",
+            "Formal",
+            "Smart Casual",
+            "Sports"
+          ],
+          "class_counts": {
+            "Casual": 2163,
+            "Ethnic": 463,
+            "Sports": 113,
+            "Formal": 13,
+            "Smart Casual": 2
+          },
+          "accuracy": 0.9629629629629629,
+          "too_small_to_conclude": false
+        }
+      },
+      "largest_gap": {
+        "best": "Unisex",
+        "worst": "Women",
+        "gap": 0.07326045175417628,
+        "cis_overlap": true,
+        "note": "only slices with n >= 100 are compared"
+      }
+    },
+    "masterCategory": {
+      "slices": {
+        "Accessories": {
+          "n": 1700,
+          "macro_f1": 0.6573562374165449,
+          "ci95": [
+            0.6110668548265507,
+            0.7025032299378529
+          ],
+          "classes_present": [
+            "Casual",
+            "Ethnic",
+            "Formal",
+            "Smart Casual",
+            "Sports"
+          ],
+          "class_counts": {
+            "Casual": 1532,
+            "Formal": 77,
+            "Sports": 53,
+            "Ethnic": 35,
+            "Smart Casual": 3
+          },
+          "accuracy": 0.9276470588235294,
+          "too_small_to_conclude": false
+        },
+        "Apparel": {
+          "n": 3061,
+          "macro_f1": 0.8050399442432059,
+          "ci95": [
+            0.7115848862001745,
+            0.8791628142979402
+          ],
+          "classes_present": [
+            "Casual",
+            "Ethnic",
+            "Formal",
+            "Smart Casual",
+            "Sports"
+          ],
+          "class_counts": {
+            "Casual": 2228,
+            "Ethnic": 439,
+            "Sports": 221,
+            "Formal": 169,
+            "Smart Casual": 4
+          },
+          "accuracy": 0.9389088533159098,
+          "too_small_to_conclude": false
+        },
+        "Footwear": {
+          "n": 1400,
+          "macro_f1": 0.6787140426892155,
+          "ci95": [
+            0.5506862962979671,
+            0.8174378048476852
+          ],
+          "classes_present": [
+            "Casual",
+            "Ethnic",
+            "Formal",
+            "Smart Casual",
+            "Sports"
+          ],
+          "class_counts": {
+            "Casual": 973,
+            "Sports": 323,
+            "Formal": 96,
+            "Ethnic": 5,
+            "Smart Casual": 3
+          },
+          "accuracy": 0.9435714285714286,
+          "too_small_to_conclude": false
+        },
+        "Free Items": {
+          "n": 26,
+          "macro_f1": 0.7444444444444445,
+          "ci95": [
+            0.24509803921568626,
+            0.75
+          ],
+          "classes_present": [
+            "Casual",
+            "Ethnic",
+            "Formal",
+            "Sports"
+          ],
+          "class_counts": {
+            "Casual": 22,
+            "Ethnic": 2,
+            "Formal": 1,
+            "Sports": 1
+          },
+          "accuracy": 0.9615384615384616,
+          "too_small_to_conclude": true
+        },
+        "Personal Care": {
+          "n": 329,
+          "macro_f1": 1.0,
+          "ci95": [
+            1.0,
+            1.0
+          ],
+          "classes_present": [
+            "Casual"
+          ],
+          "class_counts": {
+            "Casual": 329
+          },
+          "accuracy": 1.0,
+          "too_small_to_conclude": false
+        },
+        "Sporting Goods": {
+          "n": 3,
+          "macro_f1": 0.4,
+          "ci95": [
+            0.0,
+            0.5
+          ],
+          "classes_present": [
+            "Casual",
+            "Sports"
+          ],
+          "class_counts": {
+            "Sports": 2,
+            "Casual": 1
+          },
+          "accuracy": 0.6666666666666666,
+          "too_small_to_conclude": true
+        }
+      },
+      "largest_gap": {
+        "best": "Personal Care",
+        "worst": "Accessories",
+        "gap": 0.3426437625834551,
+        "cis_overlap": false,
+        "note": "only slices with n >= 100 are compared"
+      }
+    },
+    "colour_group": {
+      "slices": {
+        "blue_green": {
+          "n": 1118,
+          "macro_f1": 0.8913619361514487,
+          "ci95": [
+            0.8610105072946699,
+            0.9185033754977598
+          ],
+          "classes_present": [
+            "Casual",
+            "Ethnic",
+            "Formal",
+            "Sports"
+          ],
+          "class_counts": {
+            "Casual": 901,
+            "Ethnic": 123,
+            "Sports": 48,
+            "Formal": 46
+          },
+          "accuracy": 0.9543828264758497,
+          "too_small_to_conclude": false
+        },
+        "brown_tan": {
+          "n": 608,
+          "macro_f1": 0.7086030235649702,
+          "ci95": [
+            0.61130921651173,
+            0.7936994055248531
+          ],
+          "classes_present": [
+            "Casual",
+            "Ethnic",
+            "Formal",
+            "Smart Casual",
+            "Sports"
+          ],
+          "class_counts": {
+            "Casual": 504,
+            "Formal": 56,
+            "Ethnic": 37,
+            "Sports": 8,
+            "Smart Casual": 3
+          },
+          "accuracy": 0.9276315789473685,
+          "too_small_to_conclude": false
+        },
+        "multi_other": {
+          "n": 61,
+          "macro_f1": 0.9672043010752689,
+          "ci95": [
+            0.9022815913636597,
+            1.0
+          ],
+          "classes_present": [
+            "Casual",
+            "Ethnic"
+          ],
+          "class_counts": {
+            "Casual": 31,
+            "Ethnic": 30
+          },
+          "accuracy": 0.9672131147540983,
+          "too_small_to_conclude": true
+        },
+        "neutral_dark": {
+          "n": 2239,
+          "macro_f1": 0.739167640325243,
+          "ci95": [
+            0.7035244349148012,
+            0.782735240280762
+          ],
+          "classes_present": [
+            "Casual",
+            "Ethnic",
+            "Formal",
+            "Smart Casual",
+            "Sports"
+          ],
+          "class_counts": {
+            "Casual": 1751,
+            "Sports": 298,
+            "Formal": 151,
+            "Ethnic": 37,
+            "Smart Casual": 2
+          },
+          "accuracy": 0.9191603394372487,
+          "too_small_to_conclude": false
+        },
+        "neutral_light": {
+          "n": 1162,
+          "macro_f1": 0.8280175848485957,
+          "ci95": [
+            0.7300095866299708,
+            0.9096483544951675
+          ],
+          "classes_present": [
+            "Casual",
+            "Ethnic",
+            "Formal",
+            "Smart Casual",
+            "Sports"
+          ],
+          "class_counts": {
+            "Casual": 835,
+            "Sports": 181,
+            "Ethnic": 106,
+            "Formal": 36,
+            "Smart Casual": 4
+          },
+          "accuracy": 0.9535283993115319,
+          "too_small_to_conclude": false
+        },
+        "red_pink_purple": {
+          "n": 1045,
+          "macro_f1": 0.724893717180388,
+          "ci95": [
+            0.7007811858244043,
+            0.7440873487458576
+          ],
+          "classes_present": [
+            "Casual",
+            "Ethnic",
+            "Formal",
+            "Smart Casual",
+            "Sports"
+          ],
+          "class_counts": {
+            "Casual": 820,
+            "Ethnic": 117,
+            "Sports": 56,
+            "Formal": 51,
+            "Smart Casual": 1
+          },
+          "accuracy": 0.9550239234449761,
+          "too_small_to_conclude": false
+        },
+        "yellow_orange_gold": {
+          "n": 286,
+          "macro_f1": 0.8272659085473018,
+          "ci95": [
+            0.6500233685472171,
+            0.9188022116868692
+          ],
+          "classes_present": [
+            "Casual",
+            "Ethnic",
+            "Formal",
+            "Sports"
+          ],
+          "class_counts": {
+            "Casual": 243,
+            "Ethnic": 31,
+            "Sports": 9,
+            "Formal": 3
+          },
+          "accuracy": 0.958041958041958,
+          "too_small_to_conclude": false
+        }
+      },
+      "largest_gap": {
+        "best": "blue_green",
+        "worst": "brown_tan",
+        "gap": 0.18275891258647847,
+        "cis_overlap": false,
+        "note": "only slices with n >= 100 are compared"
+      }
+    }
+  },
+  "layer2": {
+    "image_type": {
+      "slices": {
+        "on_model": {
+          "n": 2169,
+          "macro_f1": 0.8041658665798834,
+          "ci95": [
+            0.6814320393151381,
+            0.8896337259815602
+          ],
+          "classes_present": [
+            "Casual",
+            "Ethnic",
+            "Formal",
+            "Smart Casual",
+            "Sports"
+          ],
+          "class_counts": {
+            "Casual": 1543,
+            "Ethnic": 446,
+            "Formal": 120,
+            "Sports": 58,
+            "Smart Casual": 2
+          },
+          "accuracy": 0.9488243430152143,
+          "too_small_to_conclude": false
+        },
+        "product_only": {
+          "n": 4350,
+          "macro_f1": 0.7093178208837677,
+          "ci95": [
+            0.6675578628034069,
+            0.7511652338012185
+          ],
+          "classes_present": [
+            "Casual",
+            "Ethnic",
+            "Formal",
+            "Smart Casual",
+            "Sports"
+          ],
+          "class_counts": {
+            "Casual": 3542,
+            "Sports": 542,
+            "Formal": 223,
+            "Ethnic": 35,
+            "Smart Casual": 8
+          },
+          "accuracy": 0.9356321839080459,
+          "too_small_to_conclude": false
+        }
+      },
+      "largest_gap": {
+        "best": "on_model",
+        "worst": "product_only",
+        "gap": 0.09484804569611571,
+        "cis_overlap": true,
+        "note": "only slices with n >= 100 are compared"
+      }
+    },
+    "method": "CLIP zero-shot, averaged prompt embeddings",
+    "prompts": {
+      "on_model": [
+        "a photo of a person wearing clothes",
+        "a photo of a model wearing an outfit"
+      ],
+      "product_only": [
+        "a product photo of clothing on a plain background",
+        "a product photo of shoes, a bag, a watch or an accessory on a plain background"
+      ]
+    },
+    "validation": "unvalidated: see results/image_type_check.csv"
+  },
+  "layer3": {
+    "apparent_skin_tone": {
+      "slices": {
+        "deeper": {
+          "n": 218,
+          "macro_f1": 0.6203625733037498,
+          "ci95": [
+            0.5270323720599774,
+            0.7071949983973584
+          ],
+          "classes_present": [
+            "Casual",
+            "Ethnic",
+            "Formal",
+            "Smart Casual",
+            "Sports"
+          ],
+          "class_counts": {
+            "Casual": 118,
+            "Ethnic": 91,
+            "Sports": 5,
+            "Formal": 4
+          },
+          "accuracy": 0.926605504587156,
+          "too_small_to_conclude": false
+        },
+        "lighter": {
+          "n": 1504,
+          "macro_f1": 0.8433945617680292,
+          "ci95": [
+            0.6664224269434936,
+            0.9016867980374166
+          ],
+          "classes_present": [
+            "Casual",
+            "Ethnic",
+            "Formal",
+            "Smart Casual",
+            "Sports"
+          ],
+          "class_counts": {
+            "Casual": 1102,
+            "Ethnic": 275,
+            "Formal": 93,
+            "Sports": 32,
+            "Smart Casual": 2
+          },
+          "accuracy": 0.9514627659574468,
+          "too_small_to_conclude": false
+        },
+        "medium": {
+          "n": 417,
+          "macro_f1": 0.697523616734143,
+          "ci95": [
+            0.6407476309716927,
+            0.737660810068891
+          ],
+          "classes_present": [
+            "Casual",
+            "Ethnic",
+            "Formal",
+            "Smart Casual",
+            "Sports"
+          ],
+          "class_counts": {
+            "Casual": 311,
+            "Ethnic": 77,
+            "Sports": 15,
+            "Formal": 14
+          },
+          "accuracy": 0.9520383693045563,
+          "too_small_to_conclude": false
+        }
+      },
+      "largest_gap": {
+        "best": "lighter",
+        "worst": "deeper",
+        "gap": 0.2230319884642794,
+        "cis_overlap": true,
+        "note": "only slices with n >= 100 are compared"
+      }
+    },
+    "n_on_model": 2169,
+    "n_undetermined_excluded": 30,
+    "bucket_counts": {
+      "lighter": 1504,
+      "medium": 417,
+      "deeper": 218
+    },
+    "method": "YCrCb skin mask + ITA from median CIELAB; buckets lighter>41, medium 10..41, deeper<=10",
+    "validation": "unvalidated: see results/skin_tone_check.csv"
+  }
+}

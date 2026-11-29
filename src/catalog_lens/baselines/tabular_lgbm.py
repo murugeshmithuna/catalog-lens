@@ -58,5 +58,26 @@ def main():
     return m
 
 
+def predict_test():
+    """Refit with the val-chosen tree count on train and write test predictions to results/preds/lgbm_test_raw.npy.
+    Runs in its own process: LightGBM and PyTorch bundle different OpenMP runtimes and crash in one process on macOS."""
+    import json
+    cfg = load_config()
+    splits, labels = load_splits(cfg)
+    t, res, seed = cfg["target"], cfg["paths"]["results"], cfg["seed"]
+    tr, te = splits["train"], splits["test"]
+    cats = {c: sorted(tr[c].fillna("__missing__").unique()) for c in FEATURES}
+    lab2id = {l: i for i, l in enumerate(labels)}
+    ytr = tr[t].map(lab2id).values
+    counts = np.bincount(ytr, minlength=len(labels))
+    n_iter = json.loads((res / "lgbm_val.json").read_text())["best_iteration"]
+    model = lgb.LGBMClassifier(objective="multiclass", n_estimators=n_iter, learning_rate=0.05, num_leaves=31,
+                               min_child_samples=10, random_state=seed, verbose=-1)
+    model.fit(to_cat(tr, cats), ytr, sample_weight=(len(ytr) / (len(labels) * counts))[ytr])
+    np.save(res / "preds" / "lgbm_test_raw.npy", np.array(labels, dtype=object)[model.predict(to_cat(te, cats))],
+            allow_pickle=True)
+
+
 if __name__ == "__main__":
-    main()
+    import sys
+    predict_test() if "--test" in sys.argv else main()
