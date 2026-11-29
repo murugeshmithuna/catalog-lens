@@ -8,12 +8,18 @@ from catalog_lens.config import load_config
 
 def agreement(path, pred_col, human_col):
     df = pd.read_csv(path)
-    done = df[df[human_col].notna() & (df[human_col].astype(str).str.strip() != "")]
+    labeled = df[df[human_col].notna() & (df[human_col].astype(str).str.strip() != "")]
+    unsure = labeled[labeled[human_col].astype(str).str.strip() == "unsure"]
+    done = labeled.drop(unsure.index)  # "unsure" = human couldn't tell; excluded from agreement, reported
     if done.empty:
-        return {"checked": 0, "total": len(df), "agreement": None}
-    agree = (done[pred_col].astype(str).str.strip() == done[human_col].astype(str).str.strip()).mean()
-    return {"checked": len(done), "total": len(df), "agreement": float(agree),
-            "confusion": pd.crosstab(done[human_col], done[pred_col]).to_dict()}
+        return {"checked": len(labeled), "unsure": len(unsure), "total": len(df), "agreement": None}
+    h, p = done[human_col].astype(str).str.strip(), done[pred_col].astype(str).str.strip()
+    out = {"checked": len(labeled), "unsure": len(unsure), "compared": len(done), "total": len(df),
+           "agreement": float((h == p).mean()), "confusion_human_rows_model_cols": pd.crosstab(h, p).to_dict()}
+    order = {"lighter": 0, "medium": 1, "deeper": 2}
+    if set(h) | set(p) <= set(order):  # ordinal buckets: also report off-by-more-than-one
+        out["off_by_two_buckets"] = float((abs(h.map(order) - p.map(order)) == 2).mean())
+    return out
 
 
 def main():
