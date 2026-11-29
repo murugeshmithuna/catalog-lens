@@ -1,0 +1,31 @@
+{
+  "n_wrong": 362,
+  "n_val": 6519,
+  "top_confused_true_to_pred": [
+    [
+      "Casual",
+      "Sports",
+      156
+    ],
+    [
+      "Casual",
+      "Formal",
+      90
+    ],
+    [
+      "Sports",
+      "Casual",
+      53
+    ],
+    [
+      "Formal",
+      "Casual",
+      17
+    ],
+    [
+      "Casual",
+      "Ethnic",
+      15
+    ]
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "counts": {
+    "ambiguous_classes": 65,
+    "label_noise": 20,
+    "model_error": 14,
+    "image_unclear": 1
+  },
+  "by_selection": {
+    "most_confident": {
+      "ambiguous_classes": 31,
+      "image_unclear": 1,
+      "label_noise": 13,
+      "model_error": 5
+    },
+    "random": {
+      "ambiguous_classes": 34,
+      "image_unclear": 0,
+      "label_noise": 7,
+      "model_error": 9
+    }
+  },
+  "reviewed_by_human": 0,
+  "n": 100,
+  "tagged_by": "claude-code"
+}

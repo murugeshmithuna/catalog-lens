@@ -74,10 +74,10 @@ def build_features(split, df, cfg, image=True, text=True, tabular=False, tab_enc
     return np.concatenate(parts, axis=1).astype(np.float32)
 
 
-def train_fusion(Xtr, ytr, Xva, yva, labels, seed=42, epochs=60, patience=8, lr=1e-3, bs=512):
+def train_fusion(Xtr, ytr, Xva, yva, labels, seed=42, epochs=60, patience=8, lr=1e-3, bs=512, weight_power=1.0):
     set_seed(seed)
     model = FusionMLP(Xtr.shape[1], len(labels))
-    loss_fn = nn.CrossEntropyLoss(weight=class_weights(ytr, len(labels)))
+    loss_fn = nn.CrossEntropyLoss(weight=class_weights(ytr, len(labels), power=weight_power))
     opt = torch.optim.AdamW(model.parameters(), lr=lr, weight_decay=1e-4)
     Xtr_t, ytr_t, Xva_t = torch.from_numpy(Xtr), torch.tensor(np.asarray(ytr), dtype=torch.long), torch.from_numpy(Xva)
     lab = np.array(labels)

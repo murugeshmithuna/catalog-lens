@@ -17,3 +17,9 @@ def test_class_weights():
     assert torch.isclose(w.sum(), torch.tensor(3.0))
     assert w[2] > w[1] > w[0]
     assert torch.isclose(w[2] / w[0], torch.tensor(90.0))
+
+
+def test_class_weight_power():
+    y = np.array([0] * 100 + [1] * 1)
+    assert torch.isclose(class_weights(y, 2, power=0.5)[1] / class_weights(y, 2, power=0.5)[0], torch.tensor(10.0))
+    assert torch.allclose(class_weights(y, 2, power=0.0), torch.ones(2))

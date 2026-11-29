@@ -55,10 +55,11 @@ class ProductImages(Dataset):
         return self.tf(self.cache[i]), int(self.y[i])
 
 
-def class_weights(y: np.ndarray, n_classes: int) -> torch.Tensor:
-    """Inverse class frequency, normalized so the weights sum to n_classes (mean weight 1)."""
+def class_weights(y: np.ndarray, n_classes: int, power: float = 1.0) -> torch.Tensor:
+    """Inverse class frequency ** power, normalized so the weights sum to n_classes (mean weight 1).
+    power=1 is fully balanced; power=0.5 is the softer inverse-sqrt weighting; power=0 is unweighted."""
     counts = np.bincount(y, minlength=n_classes).astype(float)
-    w = 1.0 / np.maximum(counts, 1)
+    w = 1.0 / np.maximum(counts, 1) ** power
     return torch.tensor(w / w.sum() * n_classes, dtype=torch.float32)
 
 
