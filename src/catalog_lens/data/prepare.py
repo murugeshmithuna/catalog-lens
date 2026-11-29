@@ -22,11 +22,10 @@ from catalog_lens.utils import set_seed
 TEXT_COLS = ["title", "gender", "masterCategory", "subCategory", "articleType", "baseColour", "season", "usage"]
 
 LICENSE_NOTE = (
-    "The Hugging Face mirror ashraq/fashion-product-images-small has no license in its dataset card. "
-    "It is a resized copy of the Kaggle 'Fashion Product Images (Small)' dataset by Param Aggarwal "
-    "(https://www.kaggle.com/datasets/paramaggarwal/fashion-product-images-small), "
-    "originally scraped from Myntra product listings. The license must be confirmed on the Kaggle page "
-    "before redistribution; this repo does not redistribute images."
+    "Kaggle 'Fashion Product Images (Small)' by Param Aggarwal "
+    "(https://www.kaggle.com/datasets/paramaggarwal/fashion-product-images-small) is listed under the MIT license "
+    "(confirmed on the dataset page 2026-11-29). The Hugging Face mirror ashraq/fashion-product-images-small lists no "
+    "license. Images originate from Myntra product listings; this repo does not redistribute images."
 )
 
 

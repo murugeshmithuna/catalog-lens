@@ -80,7 +80,7 @@ Retail catalogs need consistent attributes (occasion, article type, colour) to p
 
 ## Data
 - **Source:** [`ashraq/fashion-product-images-small`](https://huggingface.co/datasets/ashraq/fashion-product-images-small) on Hugging Face, a mirror of the Kaggle dataset [paramaggarwal/fashion-product-images-small](https://www.kaggle.com/datasets/paramaggarwal/fashion-product-images-small) (Myntra product listings). Images are 60×80 px.
-- **License:** the Hugging Face mirror lists no license. See the Kaggle page for terms; this repo does not redistribute images. _TODO: confirm license on Kaggle._
+- **License:** Listed on Kaggle under the **MIT license** by the uploader (Param Aggarwal), confirmed on the dataset page 2026-11-29. The Hugging Face mirror lists no license. The images originate from Myntra product listings, so image rights may rest with Myntra or the brands; this repo does not redistribute images.
 - **Cleaning** (`results/cleaning_log.json`): {clean['raw_rows']:,} rows → −{clean['dropped_missing_target_or_title']} missing target/title → −{clean['dropped_exact_duplicate_title_and_image']} exact duplicates (same title and same pixels) → −{clean['dropped_rare_class_rows']} rows in classes with fewer than {clean['min_class_count']} examples ({', '.join(f'{k} {v}' for k, v in clean['dropped_classes'].items())}) → **{clean['final_rows']:,} products, {len(cls)} classes**, imbalance ratio {clean['imbalance_ratio_largest_over_smallest']:.0f}:1.
 - **Splits:** stratified train/val/test = {clean['train_rows']:,} / {clean['val_rows']:,} / {clean['test_rows']:,} (seed 42). Hyperparameters and model choice used val only; **test was scored once**, at the end.
 
@@ -265,7 +265,7 @@ Device / compute: {emb['device']} (Apple M4 MacBook) for training; CPU for servi
 - Rows: {clean['raw_rows']:,} raw → −{clean['dropped_missing_target_or_title']} missing → −{clean['dropped_exact_duplicate_title_and_image']} exact duplicates → −{clean['dropped_rare_class_rows']} rare-class rows → **{clean['final_rows']:,}**
 - Classes kept: {', '.join(f'{k} {v:,}' for k, v in cls.items())} | Dropped: {', '.join(f'{k} {v}' for k, v in clean['dropped_classes'].items())}
 - Imbalance ratio (largest/smallest): {clean['imbalance_ratio_largest_over_smallest']:.0f}
-- Dataset license as cited: HF mirror lists none; source is Kaggle paramaggarwal/fashion-product-images-small. **TODO (you): confirm on Kaggle.**
+- Dataset license as cited: MIT (Kaggle paramaggarwal/fashion-product-images-small, confirmed 2026-11-29); images originate from Myntra listings; not redistributed.
 
 ## Validation results (P02–P06)
 | Model | Val macro-F1 | 95% CI | Notes |

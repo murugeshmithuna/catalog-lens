@@ -8,7 +8,7 @@ Device / compute: mps (Apple M4 MacBook) for training; CPU for serving benchmark
 - Rows: 44,072 raw → −0 missing → −557 exact duplicates → −56 rare-class rows → **43,459**
 - Classes kept: Casual 33,901, Sports 4,003, Ethnic 3,206, Formal 2,282, Smart Casual 67 | Dropped: Party 29, Travel 26, Home 1
 - Imbalance ratio (largest/smallest): 506
-- Dataset license as cited: HF mirror lists none; source is Kaggle paramaggarwal/fashion-product-images-small. **TODO (you): confirm on Kaggle.**
+- Dataset license as cited: MIT (Kaggle paramaggarwal/fashion-product-images-small, confirmed 2026-11-29); images originate from Myntra listings; not redistributed.
 
 ## Validation results (P02–P06)
 | Model | Val macro-F1 | 95% CI | Notes |
@@ -63,7 +63,7 @@ Paired bootstrap, best (fusion image+text) vs TF-IDF baseline: +0.020 [-0.017, +
 Claude few-shot on 300 test items: 0.698 vs fusion 0.828 (fusion − Claude +0.130 [+0.012, +0.237]).
 
 ## Serving (P12)
-- p50 / p95 /predict latency (CPU): 30.5 / 32.6 ms | Tests passing: 47 | CI: success https://github.com/murugeshmithuna/catalog-lens/actions/runs/46316141652
+- p50 / p95 /predict latency (CPU): 30.5 / 32.6 ms | Tests passing: 47 | CI: success https://github.com/murugeshmithuna/catalog-lens/actions/runs/46316670355
 
 ## Embeddings (P03)
 - CLIP ViT-B-32/laion2b_s34b_b79k, dim 512, device mps
