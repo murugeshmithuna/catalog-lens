@@ -151,3 +151,7 @@ Built with Claude Code. What was asked, accepted and rejected (and why) is logge
 
 ## Acknowledgments
 Param Aggarwal (Kaggle dataset), ashraq (Hugging Face mirror), OpenCLIP and LAION, PyTorch, scikit-learn, LightGBM, FAISS, FastAPI.
+
+## License
+
+The code in this repository is released under the [MIT License](LICENSE). The dataset is not included and keeps its own terms (see Data above).
