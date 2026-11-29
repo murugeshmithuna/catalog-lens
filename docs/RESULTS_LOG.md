@@ -15,11 +15,11 @@ Device / compute: Apple M4 MacBook (PyTorch `mps`)
 ## Validation results (P02–P06)
 | Model | Val macro-F1 | 95% CI | Notes |
 |---|---|---|---|
-| Majority | 0.175 | | acc 0.780 |
-| TF-IDF + LogReg (title) | 0.726 | | best C=10, acc 0.920 |
-| LightGBM (tabular) | 0.579 | | top features: articleType, baseColour, season; 353 trees |
-| CLIP image linear probe | | | |
-| CLIP text linear probe | | | |
+| Majority | 0.175 | [0.174, 0.177] | acc 0.780 |
+| TF-IDF + LogReg (title) | 0.726 | [0.700, 0.756] | best C=10, acc 0.920 |
+| LightGBM (tabular) | 0.579 | [0.567, 0.590] | top features: articleType, baseColour, season; 353 trees |
+| CLIP image linear probe | 0.641 | [0.621, 0.663] | C=100; vs TF-IDF −0.085 [−0.120, −0.051] → worse |
+| CLIP text linear probe | 0.709 | [0.684, 0.734] | C=100; vs TF-IDF −0.017 [−0.046, +0.011] → no significant difference |
 | Fine-tuned CNN (name, epochs) | | | time/epoch: |
 | Fusion: image+text | | | |
 | Fusion: image+text+tabular | | | |

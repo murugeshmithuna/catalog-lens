@@ -18,6 +18,9 @@
 - **Near-duplicates cross splits.** The sanity check found an identical title ("Provogue Men Black Formal Shoes") in val and train. Dedup only removed exact title+pixel matches. To be quantified in retrieval (P07) and listed as a limitation.
 
 ## Models
+- **Linear probes on frozen CLIP lose to TF-IDF on titles.** Image probe 0.641 vs TF-IDF 0.726 (paired diff −0.085, 95% CI [−0.120, −0.051]: worse). Text probe 0.709 (diff −0.017, CI [−0.046, +0.011]: not distinguishable). Product titles in this catalog often name the usage directly ("Formal", "Kurta", "Running"), which sparse TF-IDF picks up exactly while CLIP's general-purpose text vector blurs it.
+- **Best C for both probes is the grid edge (C=100).** Gain from 10→100 is +0.001 (image) and +0.021 (text). Weak regularisation helps; a wider grid may add a little on text.
+- **Paired bootstrap, not overlapping CIs, decides "A beats B".** Both models are scored on the same resampled rows, which cancels the shared item difficulty and gives a tighter interval on the difference.
 
 ## Retrieval
 
