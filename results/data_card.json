@@ -1,0 +1,7 @@
+{
+  "dataset": "ashraq/fashion-product-images-small",
+  "hf_license_field": null,
+  "hf_citation_field": null,
+  "license_to_cite": "The Hugging Face mirror ashraq/fashion-product-images-small has no license in its dataset card. It is a resized copy of the Kaggle 'Fashion Product Images (Small)' dataset by Param Aggarwal (https://www.kaggle.com/datasets/paramaggarwal/fashion-product-images-small), originally scraped from Myntra product listings. The license must be confirmed on the Kaggle page before redistribution; this repo does not redistribute images.",
+  "source": "https://huggingface.co/datasets/ashraq/fashion-product-images-small"
+}

@@ -1,0 +1,24 @@
+{
+  "raw_rows": 44072,
+  "dropped_missing_target_or_title": 0,
+  "dropped_exact_duplicate_title_and_image": 557,
+  "dropped_rare_class_rows": 56,
+  "dropped_classes": {
+    "Party": 29,
+    "Travel": 26,
+    "Home": 1
+  },
+  "min_class_count": 50,
+  "final_rows": 43459,
+  "final_classes": {
+    "Casual": 33901,
+    "Sports": 4003,
+    "Ethnic": 3206,
+    "Formal": 2282,
+    "Smart Casual": 67
+  },
+  "imbalance_ratio_largest_over_smallest": 505.99,
+  "train_rows": 30421,
+  "val_rows": 6519,
+  "test_rows": 6519
+}

@@ -1,0 +1,23 @@
+{
+  "train": {
+    "Casual": 23731,
+    "Sports": 2802,
+    "Ethnic": 2244,
+    "Formal": 1597,
+    "Smart Casual": 47
+  },
+  "val": {
+    "Casual": 5085,
+    "Sports": 601,
+    "Ethnic": 481,
+    "Formal": 342,
+    "Smart Casual": 10
+  },
+  "test": {
+    "Casual": 5085,
+    "Sports": 600,
+    "Ethnic": 481,
+    "Formal": 343,
+    "Smart Casual": 10
+  }
+}
