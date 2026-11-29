@@ -42,7 +42,7 @@ Decision written in DECISIONS.md (1 line): trained fusion for occasion in produc
 - Per-gender macro-F1: Boys 0.663 (n=89, too small), Girls 1.000 (n=63, too small), Men 0.760 (n=3287), Unisex 0.806 (n=326), Women 0.732 (n=2754)
 - Largest gender gap (n≥100): 0.073 (Unisex vs Women); CIs overlap → not significant
 - Image type (est.): on-model 0.804, product-only 0.709
-- Apparent skin tone (est., unvalidated): deeper 0.620 n=218, lighter 0.843 n=1504, medium 0.698 n=417; CIs overlap. Human check: 0/100.
+- Image type proxy: 94% human agreement (100 photos). Skin-tone proxy: FAILED validation (0/3 "deeper" confirmed; 21/100 labeled). Human-labeled sample: lighter 15, medium 4, unsure 2, deeper 0. Representation gap, so skin-tone fairness can't be evaluated.
 
 ## Error analysis (P10)
 - Tag counts: ambiguous_classes 61, label_noise 23, model_error 15, image_unclear 1 (AI first pass; 30/100 human-reviewed)
@@ -63,7 +63,7 @@ Paired bootstrap, best (fusion image+text) vs TF-IDF baseline: +0.020 [-0.017, +
 Claude few-shot on 300 test items: 0.698 vs fusion 0.828 (fusion − Claude +0.130 [+0.012, +0.237]).
 
 ## Serving (P12)
-- p50 / p95 /predict latency (CPU): 30.5 / 32.6 ms | Tests passing: 47 | CI: success https://github.com/murugeshmithuna/catalog-lens/actions/runs/46318371517
+- p50 / p95 /predict latency (CPU): 30.5 / 32.6 ms | Tests passing: 47 | CI: success https://github.com/murugeshmithuna/catalog-lens/actions/runs/46319276392
 
 ## Embeddings (P03)
 - CLIP ViT-B-32/laion2b_s34b_b79k, dim 512, device mps

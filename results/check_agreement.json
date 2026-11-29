@@ -1,0 +1,72 @@
+{
+  "image_type": {
+    "checked": 100,
+    "unsure": 0,
+    "compared": 100,
+    "total": 100,
+    "agreement": 0.94,
+    "confusion_human_rows_model_cols": {
+      "on_model": {
+        "on_model": 40,
+        "product_only": 6
+      },
+      "product_only": {
+        "on_model": 0,
+        "product_only": 54
+      }
+    },
+    "human_label_counts": {
+      "product_only": 54,
+      "on_model": 46
+    },
+    "per_model_label": {
+      "on_model": {
+        "human_labeled": 40,
+        "human_agreed": 40
+      },
+      "product_only": {
+        "human_labeled": 60,
+        "human_agreed": 54
+      }
+    }
+  },
+  "skin_tone": {
+    "checked": 21,
+    "unsure": 2,
+    "compared": 19,
+    "total": 100,
+    "agreement": 0.8421052631578947,
+    "confusion_human_rows_model_cols": {
+      "lighter": {
+        "deeper": 3,
+        "lighter": 12,
+        "medium": 0
+      },
+      "medium": {
+        "deeper": 0,
+        "lighter": 0,
+        "medium": 4
+      }
+    },
+    "human_label_counts": {
+      "lighter": 15,
+      "medium": 4,
+      "unsure": 2
+    },
+    "per_model_label": {
+      "deeper": {
+        "human_labeled": 3,
+        "human_agreed": 0
+      },
+      "lighter": {
+        "human_labeled": 12,
+        "human_agreed": 12
+      },
+      "medium": {
+        "human_labeled": 4,
+        "human_agreed": 4
+      }
+    },
+    "off_by_two_buckets": 0.15789473684210525
+  }
+}

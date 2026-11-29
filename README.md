@@ -92,9 +92,11 @@ Per-slice macro-F1 averages over the classes present in that slice; slices with 
 | Unisex | 326 | 0.806 [0.743, 0.865] | 0.896 | |
 | Women | 2754 | 0.732 [0.632, 0.811] | 0.963 | |
 
-**Image type (estimated, CLIP zero-shot)**: on-model 0.804 [0.681, 0.890] (n=2169), product-only 0.709 [0.668, 0.751] (n=4350).
+**Image type (CLIP zero-shot estimate, human-validated: 94% agreement on 100 photos; in 6 photos a person was visible but CLIP said product-only)**: on-model 0.804 [0.681, 0.890] (n=2169), product-only 0.709 [0.668, 0.751] (n=4350).
 
-**Apparent skin tone (estimated pixel proxy, unvalidated)**: deeper 0.620 [0.527, 0.707] n=218, lighter 0.843 [0.666, 0.902] n=1504, medium 0.698 [0.641, 0.738] n=417. Largest gap 0.223, and the CIs overlap. Treat this as a prompt to investigate, not a finding: see the caveats in [`docs/MODEL_CARD.md`](docs/MODEL_CARD.md). Accuracy is deeper 0.927, lighter 0.951, medium 0.952.
+**Apparent skin tone: the pixel proxy FAILED human validation, so no skin-tone performance result is reported.** In a blind human check of 21 on-model photos (2 "can't tell"), the proxy matched the human on every "lighter" and "medium" photo, but **0 of the 3 photos it called "deeper" were deeper** (the human saw lighter skin). Its skin mask counts brown, grey and dark *clothing* as skin, so its "deeper" bucket is really a dark-clothing bucket. The per-bucket numbers stay in `results/slices_fusion_img_txt_test.json` for transparency and must not be read as skin-tone performance.
+
+**Representation: the bigger problem.** Across the human-labeled photos: lighter 15, medium 4, unsure 2, and **0 with deeper skin**. With 0 of 19, the share of deeper-skin-tone models in this catalog is likely under 16% (rule of three, 95%) and may be far lower; a larger audit would pin it down. Either way, this catalog cannot support a skin-tone fairness evaluation, and a model trained on it has seen little imagery of people with deeper skin, so its performance there is unknown, not "fine". The models shown also look uniformly slim and standard-size (a visual impression; the data has no size or body measurements), so body-type fairness cannot be evaluated either. This reflects a known imbalance in fashion photography, and it is a limitation of the data, not something a better classifier can fix.
 
 Category and colour slices: `results/slices_fusion_img_txt_test.json` and the charts in `results/`.
 
@@ -140,7 +142,7 @@ pytest -q                                  # CI runs: pytest -m "not slow"
 - **Catalog photos, not user photos.** Clean studio shots on white backgrounds; real customer photos would score lower.
 - **Noisy, subjective labels.** 61% of analysed errors are defensible either way; 23% are mislabeled.
 - **Smart Casual has 67 examples (0.22 test F1)** and dominates macro-F1 variance. Party, Travel and Home were dropped.
-- **No skin-tone or body-type labels.** Image type and apparent skin tone are estimates, unvalidated until a human checks the 100-row files (0/100 and 0/100 checked). Body type cannot be evaluated.
+- **No skin-tone or body-type labels, and too little diversity to estimate them.** Image type is human-validated (94%). The apparent-skin-tone proxy failed validation (0/3 "deeper" confirmed), and the human-labeled sample had 0 deeper-skin-tone models. Skin-tone and body-type fairness cannot be evaluated with this dataset.
 - **One dataset, no live traffic.** Near-duplicate listings exist across splits (measured above; negligible effect).
 - **Retrieval relevance is a proxy** (same article type), not human relevance judgments.
 

@@ -1,101 +1,101 @@
 id,image_path,title,masterCategory,p_on_model,image_type,human_label
-41743,data/images/41743.jpg,Catwalk Women Bronze Heels,Footwear,0.0015707877,product_only,
-51016,data/images/51016.jpg,Enamor Lupine Coloured Smooth Bra,Apparel,0.9896129,on_model,
-9455,data/images/9455.jpg,John Miller Men Red Striped Shirt,Apparel,0.84676516,on_model,
-19825,data/images/19825.jpg,U.S. Polo Assn. Men Check Green Shirt,Apparel,0.8909877,on_model,
-21671,data/images/21671.jpg,Fossil Men Black Chronograph Watch CH2601,Accessories,3.990964e-06,product_only,
-33467,data/images/33467.jpg,Baggit Women Updown Taj Purple Belt,Accessories,3.3444885e-05,product_only,
-12404,data/images/12404.jpg,Reid & Taylor Men Solid Grey Socks,Accessories,0.0023411536,product_only,
-25368,data/images/25368.jpg,Levis Men Navy Blue Innerwear T-Shirt,Apparel,0.57679015,on_model,
-50729,data/images/50729.jpg,Red Chief Men Black Sandals,Footwear,0.00037717487,product_only,
-22754,data/images/22754.jpg,BIBA Women Solid Navy Blue Kurta,Apparel,0.785024,on_model,
-22075,data/images/22075.jpg,Vishudh Women Self Printed Off White Kurta,Apparel,0.9973508,on_model,
-27761,data/images/27761.jpg,Bulchee Men Black Wallet,Accessories,2.0826163e-05,product_only,
-24493,data/images/24493.jpg,Wildcraft Unisex Olive Green Backpacks,Accessories,6.928279e-05,product_only,
-58482,data/images/58482.jpg,Fossil Men Brown Wallet,Accessories,4.4054843e-05,product_only,
-43672,data/images/43672.jpg,ONLY Women Peach Dress,Apparel,0.9723479,on_model,
-15202,data/images/15202.jpg,Arrow Sport Men Solid Blue Polo Tshirts,Apparel,0.73883325,on_model,
-5153,data/images/5153.jpg,Wrangler Women's Side Paisley White T-shirt,Apparel,0.5753226,on_model,
-48712,data/images/48712.jpg,Lucera Women Silver Earrings,Accessories,0.00017532479,product_only,
-10075,data/images/10075.jpg,Puma Men ducati heritage logo tee Red Tshirts,Apparel,0.08224473,product_only,
-36431,data/images/36431.jpg,Spinn Men Castro Beige Shoes,Footwear,0.00082064496,product_only,
-19633,data/images/19633.jpg,United Colors of Benetton Men Solid Grey TShirt,Apparel,0.629053,on_model,
-19551,data/images/19551.jpg,United Colors of Benetton Men Solid Blue SweatShirt,Apparel,0.4030794,product_only,
-5477,data/images/5477.jpg,Nike Men's Celso City Thong Flip Flop,Footwear,0.00011337484,product_only,
-28701,data/images/28701.jpg,W Women Printed Purple & Green Kurta,Apparel,0.91817623,on_model,
-26867,data/images/26867.jpg,Jealous 21 Women Printed White Top,Apparel,0.85498863,on_model,
-6303,data/images/6303.jpg,UCB Women's Epaulettes Sleeve Black T-shirt,Apparel,0.98978287,on_model,
-44034,data/images/44034.jpg,Hugo Men Limited Edition Perfume,Personal Care,0.00016821062,product_only,
-9424,data/images/9424.jpg,John Miller Men Purple Fila-Fil Purple Shirts,Apparel,0.93089134,on_model,
-18020,data/images/18020.jpg,Lino Perros Women Printed Red Belt,Accessories,0.00056450546,product_only,
-34000,data/images/34000.jpg,Femella Women Black Top,Apparel,0.90596783,on_model,
-48857,data/images/48857.jpg,Lucera Women Silver Pendant with Chain,Accessories,0.019358622,product_only,
-46029,data/images/46029.jpg,Estelle Silver Plated Pendant With Chain,Accessories,0.0006105853,product_only,
-50762,data/images/50762.jpg,Red Chief Men Khaki Sandals,Footwear,0.00048718837,product_only,
-45352,data/images/45352.jpg,Cobblerz Women Olive Green Sandals,Footwear,0.00019750377,product_only,
-16154,data/images/16154.jpg,Enroute Men Leather Black Formal Shoes,Footwear,0.0004252588,product_only,
-32840,data/images/32840.jpg,Grendha Women Jola Cigana Blue Flats,Footwear,0.00088556146,product_only,
-47037,data/images/47037.jpg,Shree Women Green & Red Embroidered Kurta,Apparel,0.99786973,on_model,
-38447,data/images/38447.jpg,Baggit Women Brown Digital Rosy Mobile Pouch,Accessories,4.6514528e-05,product_only,
-14548,data/images/14548.jpg,Vishudh Women Golden Thread Work Black Kurtis,Apparel,0.92849976,on_model,
-25914,data/images/25914.jpg,Femella Women Olive Leggings,Apparel,0.7941998,on_model,
-6008,data/images/6008.jpg,Highlander Men Yellow Black Checked Shirt,Apparel,0.99417746,on_model,
-55654,data/images/55654.jpg,Catwalk Women Maroon Wedges,Footwear,0.00051136024,product_only,
-58991,data/images/58991.jpg,Cavallini Men Deo,Personal Care,0.0013706511,product_only,
-27777,data/images/27777.jpg,Bulchee Men Black Leather Wallet,Accessories,0.00027589317,product_only,
-35069,data/images/35069.jpg,Allen Solly Men Black & Brown Reversible Belt,Accessories,2.6877693e-05,product_only,
-43936,data/images/43936.jpg,Catwalk Women Black Heels,Footwear,0.0035486824,product_only,
-17990,data/images/17990.jpg,Reid & Taylor Men Stripes Navy Blue Tie,Accessories,0.00023977943,product_only,
-26179,data/images/26179.jpg,Rocia Women Golden Heels,Footwear,0.0065311478,product_only,
-39954,data/images/39954.jpg,Gas Men Blue Flip Flops,Footwear,2.519335e-05,product_only,
-50749,data/images/50749.jpg,Red Chief Men Brown Shoes,Footwear,0.0032724102,product_only,
-59593,data/images/59593.jpg,FNF Blue & Purple Collection for Wedding Sari,Apparel,0.9172585,on_model,
-32354,data/images/32354.jpg,Q&Q Men White Dial Watch,Accessories,3.3858996e-05,product_only,
-21445,data/images/21445.jpg,Roxy Women Printed Grey T-shirt,Apparel,0.5139763,on_model,
-20909,data/images/20909.jpg,Catwalk Women Casual Bronze Heels,Footwear,8.605307e-05,product_only,
-32291,data/images/32291.jpg,Q&Q Men Black Dial Watch,Accessories,3.44222e-05,product_only,
-19956,data/images/19956.jpg,United Colors of Benetton Men Green Sweater,Apparel,0.5486572,on_model,
-43703,data/images/43703.jpg,Royal Diadem Red Earring & Pendant Set,Accessories,0.00031868488,product_only,
-31285,data/images/31285.jpg,Puma Men Blank Black T-shirt,Apparel,0.30114204,product_only,
-26898,data/images/26898.jpg,Jealous 21 Women Pink Top,Apparel,0.5296849,on_model,
-59726,data/images/59726.jpg,Avirate Purple & Black Bra,Apparel,0.9561295,on_model,
-14516,data/images/14516.jpg,Mark Taylor Men White & Green Striped Shirt,Apparel,0.89142376,on_model,
-49980,data/images/49980.jpg,Hanes Men Khaki Innerwear Vest,Apparel,0.6938012,on_model,
-20335,data/images/20335.jpg,Mr.Men Men Printed White Tshirt,Apparel,0.41639403,product_only,
-21783,data/images/21783.jpg,Fossil Men Pierce Black Belt,Accessories,0.00032942268,product_only,
-59015,data/images/59015.jpg,Skechers Men Grey Sports Shoes,Footwear,5.1449864e-05,product_only,
-36786,data/images/36786.jpg,Maxima Men Navy Blue Attivo Watch,Accessories,0.00042369467,product_only,
-40122,data/images/40122.jpg,ADIDAS Unisex Black Clima Chill Headband,Accessories,0.00016731674,product_only,
-57042,data/images/57042.jpg,Elle Black Dress,Apparel,0.90839803,on_model,
-57024,data/images/57024.jpg,Jockey MC Men Blue Rio Briefs 8033,Apparel,0.00093704136,product_only,
-3447,data/images/3447.jpg,ADIDAS Kids Black Pune Warriors Match Jersey,Apparel,0.14621828,product_only,
-19988,data/images/19988.jpg,United Colors of Benetton Women Solid Grey Top,Apparel,0.94728786,on_model,
-19149,data/images/19149.jpg,United Colors of Benetton Men Solid White Polo Tshirt,Apparel,0.87527794,on_model,
-40511,data/images/40511.jpg,Titan Men White Dial Watch,Accessories,0.00021930985,product_only,
-54497,data/images/54497.jpg,Lino Perros Women Black Handbag,Accessories,0.00042174692,product_only,
-44269,data/images/44269.jpg,Hidekraft Men Black Wallet,Accessories,1.5555612e-05,product_only,
-3789,data/images/3789.jpg,Basics Men White & Green Striped Polo T-shirt,Apparel,0.96718687,on_model,
-5055,data/images/5055.jpg,Fila Men's Rakett Black Shoe,Footwear,4.3351356e-05,product_only,
-49861,data/images/49861.jpg,Q&Q Kids Unisex Yellow Digital Watch,Accessories,8.6380205e-06,product_only,
-10853,data/images/10853.jpg,Wrangler Men Blue Polo Tshirts,Apparel,0.6672832,on_model,
-53134,data/images/53134.jpg,Catwalk Women Brown & Olive Green Flats,Footwear,0.00025283027,product_only,
-25349,data/images/25349.jpg,Levis Men Red Brief,Apparel,0.001636155,product_only,
-40419,data/images/40419.jpg,Tonga Women White & Blue Printed Top,Apparel,0.98929006,on_model,
-16065,data/images/16065.jpg,Highlander Men Solid Blue Trouser,Apparel,0.41237438,product_only,
-21389,data/images/21389.jpg,Locomotive Men Check Blue Shirt,Apparel,0.9802633,on_model,
-20434,data/images/20434.jpg,Baggit Women Bunny Cruise Grey Wallet,Accessories,0.0002830383,product_only,
-37473,data/images/37473.jpg,Esprit Men Black Watch,Accessories,2.0480734e-06,product_only,
-16911,data/images/16911.jpg,Mr. Men Men Printed White Sweatshirt,Apparel,0.83176047,on_model,
-50211,data/images/50211.jpg,Stoln Women Purple Sunglasses,Accessories,0.00026132035,product_only,
-58516,data/images/58516.jpg,Tonga Women Grey Top,Apparel,0.9915766,on_model,
-19994,data/images/19994.jpg,United Colors of Benetton Men Solid Black TShirt,Apparel,0.43433735,product_only,
-23768,data/images/23768.jpg,Oakley Women Black Unfaithful Sunglasses,Accessories,0.001083582,product_only,
-15319,data/images/15319.jpg,Nike Men Solid Navy Blue Jackets,Apparel,0.06431785,product_only,
-15951,data/images/15951.jpg,Turtle Men Stripes Purple Ties,Accessories,0.00016348122,product_only,
-40609,data/images/40609.jpg,Span Women Floral Printed Pink Kurta,Apparel,0.98002887,on_model,
-31896,data/images/31896.jpg,Fabindia Women Red Noil Silk & Wool Stole,Accessories,0.9946509,on_model,
-4197,data/images/4197.jpg,Ed Hardy Men's Buddha Light Blue T-shirt,Apparel,0.760991,on_model,
-8553,data/images/8553.jpg,Basics Men Pink Polo T-shirt,Apparel,0.8883141,on_model,
-8092,data/images/8092.jpg,ADIDAS Men Galaxy Elite White Sports Shoes,Footwear,0.00011506782,product_only,
-14512,data/images/14512.jpg,Mark Taylor Men Light Blue Thin White & Brown Striped Shirts,Apparel,0.97773117,on_model,
-14554,data/images/14554.jpg,Vans Men 106 Vulcanized CA Black Casual Shoes,Footwear,0.00010801413,product_only,
+41743,data/images/41743.jpg,Catwalk Women Bronze Heels,Footwear,0.0015707877,product_only,product_only
+51016,data/images/51016.jpg,Enamor Lupine Coloured Smooth Bra,Apparel,0.9896129,on_model,on_model
+9455,data/images/9455.jpg,John Miller Men Red Striped Shirt,Apparel,0.84676516,on_model,on_model
+19825,data/images/19825.jpg,U.S. Polo Assn. Men Check Green Shirt,Apparel,0.8909877,on_model,on_model
+21671,data/images/21671.jpg,Fossil Men Black Chronograph Watch CH2601,Accessories,3.990964e-06,product_only,product_only
+33467,data/images/33467.jpg,Baggit Women Updown Taj Purple Belt,Accessories,3.3444885e-05,product_only,product_only
+12404,data/images/12404.jpg,Reid & Taylor Men Solid Grey Socks,Accessories,0.0023411536,product_only,product_only
+25368,data/images/25368.jpg,Levis Men Navy Blue Innerwear T-Shirt,Apparel,0.57679015,on_model,on_model
+50729,data/images/50729.jpg,Red Chief Men Black Sandals,Footwear,0.00037717487,product_only,product_only
+22754,data/images/22754.jpg,BIBA Women Solid Navy Blue Kurta,Apparel,0.785024,on_model,on_model
+22075,data/images/22075.jpg,Vishudh Women Self Printed Off White Kurta,Apparel,0.9973508,on_model,on_model
+27761,data/images/27761.jpg,Bulchee Men Black Wallet,Accessories,2.0826163e-05,product_only,product_only
+24493,data/images/24493.jpg,Wildcraft Unisex Olive Green Backpacks,Accessories,6.928279e-05,product_only,product_only
+58482,data/images/58482.jpg,Fossil Men Brown Wallet,Accessories,4.4054843e-05,product_only,product_only
+43672,data/images/43672.jpg,ONLY Women Peach Dress,Apparel,0.9723479,on_model,on_model
+15202,data/images/15202.jpg,Arrow Sport Men Solid Blue Polo Tshirts,Apparel,0.73883325,on_model,on_model
+5153,data/images/5153.jpg,Wrangler Women's Side Paisley White T-shirt,Apparel,0.5753226,on_model,on_model
+48712,data/images/48712.jpg,Lucera Women Silver Earrings,Accessories,0.00017532479,product_only,product_only
+10075,data/images/10075.jpg,Puma Men ducati heritage logo tee Red Tshirts,Apparel,0.08224473,product_only,on_model
+36431,data/images/36431.jpg,Spinn Men Castro Beige Shoes,Footwear,0.00082064496,product_only,product_only
+19633,data/images/19633.jpg,United Colors of Benetton Men Solid Grey TShirt,Apparel,0.629053,on_model,on_model
+19551,data/images/19551.jpg,United Colors of Benetton Men Solid Blue SweatShirt,Apparel,0.4030794,product_only,on_model
+5477,data/images/5477.jpg,Nike Men's Celso City Thong Flip Flop,Footwear,0.00011337484,product_only,product_only
+28701,data/images/28701.jpg,W Women Printed Purple & Green Kurta,Apparel,0.91817623,on_model,on_model
+26867,data/images/26867.jpg,Jealous 21 Women Printed White Top,Apparel,0.85498863,on_model,on_model
+6303,data/images/6303.jpg,UCB Women's Epaulettes Sleeve Black T-shirt,Apparel,0.98978287,on_model,on_model
+44034,data/images/44034.jpg,Hugo Men Limited Edition Perfume,Personal Care,0.00016821062,product_only,product_only
+9424,data/images/9424.jpg,John Miller Men Purple Fila-Fil Purple Shirts,Apparel,0.93089134,on_model,on_model
+18020,data/images/18020.jpg,Lino Perros Women Printed Red Belt,Accessories,0.00056450546,product_only,product_only
+34000,data/images/34000.jpg,Femella Women Black Top,Apparel,0.90596783,on_model,on_model
+48857,data/images/48857.jpg,Lucera Women Silver Pendant with Chain,Accessories,0.019358622,product_only,product_only
+46029,data/images/46029.jpg,Estelle Silver Plated Pendant With Chain,Accessories,0.0006105853,product_only,product_only
+50762,data/images/50762.jpg,Red Chief Men Khaki Sandals,Footwear,0.00048718837,product_only,product_only
+45352,data/images/45352.jpg,Cobblerz Women Olive Green Sandals,Footwear,0.00019750377,product_only,product_only
+16154,data/images/16154.jpg,Enroute Men Leather Black Formal Shoes,Footwear,0.0004252588,product_only,product_only
+32840,data/images/32840.jpg,Grendha Women Jola Cigana Blue Flats,Footwear,0.00088556146,product_only,product_only
+47037,data/images/47037.jpg,Shree Women Green & Red Embroidered Kurta,Apparel,0.99786973,on_model,on_model
+38447,data/images/38447.jpg,Baggit Women Brown Digital Rosy Mobile Pouch,Accessories,4.6514528e-05,product_only,product_only
+14548,data/images/14548.jpg,Vishudh Women Golden Thread Work Black Kurtis,Apparel,0.92849976,on_model,on_model
+25914,data/images/25914.jpg,Femella Women Olive Leggings,Apparel,0.7941998,on_model,on_model
+6008,data/images/6008.jpg,Highlander Men Yellow Black Checked Shirt,Apparel,0.99417746,on_model,on_model
+55654,data/images/55654.jpg,Catwalk Women Maroon Wedges,Footwear,0.00051136024,product_only,product_only
+58991,data/images/58991.jpg,Cavallini Men Deo,Personal Care,0.0013706511,product_only,product_only
+27777,data/images/27777.jpg,Bulchee Men Black Leather Wallet,Accessories,0.00027589317,product_only,product_only
+35069,data/images/35069.jpg,Allen Solly Men Black & Brown Reversible Belt,Accessories,2.6877693e-05,product_only,product_only
+43936,data/images/43936.jpg,Catwalk Women Black Heels,Footwear,0.0035486824,product_only,product_only
+17990,data/images/17990.jpg,Reid & Taylor Men Stripes Navy Blue Tie,Accessories,0.00023977943,product_only,product_only
+26179,data/images/26179.jpg,Rocia Women Golden Heels,Footwear,0.0065311478,product_only,product_only
+39954,data/images/39954.jpg,Gas Men Blue Flip Flops,Footwear,2.519335e-05,product_only,product_only
+50749,data/images/50749.jpg,Red Chief Men Brown Shoes,Footwear,0.0032724102,product_only,product_only
+59593,data/images/59593.jpg,FNF Blue & Purple Collection for Wedding Sari,Apparel,0.9172585,on_model,on_model
+32354,data/images/32354.jpg,Q&Q Men White Dial Watch,Accessories,3.3858996e-05,product_only,product_only
+21445,data/images/21445.jpg,Roxy Women Printed Grey T-shirt,Apparel,0.5139763,on_model,on_model
+20909,data/images/20909.jpg,Catwalk Women Casual Bronze Heels,Footwear,8.605307e-05,product_only,product_only
+32291,data/images/32291.jpg,Q&Q Men Black Dial Watch,Accessories,3.44222e-05,product_only,product_only
+19956,data/images/19956.jpg,United Colors of Benetton Men Green Sweater,Apparel,0.5486572,on_model,on_model
+43703,data/images/43703.jpg,Royal Diadem Red Earring & Pendant Set,Accessories,0.00031868488,product_only,product_only
+31285,data/images/31285.jpg,Puma Men Blank Black T-shirt,Apparel,0.30114204,product_only,on_model
+26898,data/images/26898.jpg,Jealous 21 Women Pink Top,Apparel,0.5296849,on_model,on_model
+59726,data/images/59726.jpg,Avirate Purple & Black Bra,Apparel,0.9561295,on_model,on_model
+14516,data/images/14516.jpg,Mark Taylor Men White & Green Striped Shirt,Apparel,0.89142376,on_model,on_model
+49980,data/images/49980.jpg,Hanes Men Khaki Innerwear Vest,Apparel,0.6938012,on_model,on_model
+20335,data/images/20335.jpg,Mr.Men Men Printed White Tshirt,Apparel,0.41639403,product_only,on_model
+21783,data/images/21783.jpg,Fossil Men Pierce Black Belt,Accessories,0.00032942268,product_only,product_only
+59015,data/images/59015.jpg,Skechers Men Grey Sports Shoes,Footwear,5.1449864e-05,product_only,product_only
+36786,data/images/36786.jpg,Maxima Men Navy Blue Attivo Watch,Accessories,0.00042369467,product_only,product_only
+40122,data/images/40122.jpg,ADIDAS Unisex Black Clima Chill Headband,Accessories,0.00016731674,product_only,product_only
+57042,data/images/57042.jpg,Elle Black Dress,Apparel,0.90839803,on_model,on_model
+57024,data/images/57024.jpg,Jockey MC Men Blue Rio Briefs 8033,Apparel,0.00093704136,product_only,product_only
+3447,data/images/3447.jpg,ADIDAS Kids Black Pune Warriors Match Jersey,Apparel,0.14621828,product_only,product_only
+19988,data/images/19988.jpg,United Colors of Benetton Women Solid Grey Top,Apparel,0.94728786,on_model,on_model
+19149,data/images/19149.jpg,United Colors of Benetton Men Solid White Polo Tshirt,Apparel,0.87527794,on_model,on_model
+40511,data/images/40511.jpg,Titan Men White Dial Watch,Accessories,0.00021930985,product_only,product_only
+54497,data/images/54497.jpg,Lino Perros Women Black Handbag,Accessories,0.00042174692,product_only,product_only
+44269,data/images/44269.jpg,Hidekraft Men Black Wallet,Accessories,1.5555612e-05,product_only,product_only
+3789,data/images/3789.jpg,Basics Men White & Green Striped Polo T-shirt,Apparel,0.96718687,on_model,on_model
+5055,data/images/5055.jpg,Fila Men's Rakett Black Shoe,Footwear,4.3351356e-05,product_only,product_only
+49861,data/images/49861.jpg,Q&Q Kids Unisex Yellow Digital Watch,Accessories,8.6380205e-06,product_only,product_only
+10853,data/images/10853.jpg,Wrangler Men Blue Polo Tshirts,Apparel,0.6672832,on_model,on_model
+53134,data/images/53134.jpg,Catwalk Women Brown & Olive Green Flats,Footwear,0.00025283027,product_only,product_only
+25349,data/images/25349.jpg,Levis Men Red Brief,Apparel,0.001636155,product_only,product_only
+40419,data/images/40419.jpg,Tonga Women White & Blue Printed Top,Apparel,0.98929006,on_model,on_model
+16065,data/images/16065.jpg,Highlander Men Solid Blue Trouser,Apparel,0.41237438,product_only,on_model
+21389,data/images/21389.jpg,Locomotive Men Check Blue Shirt,Apparel,0.9802633,on_model,on_model
+20434,data/images/20434.jpg,Baggit Women Bunny Cruise Grey Wallet,Accessories,0.0002830383,product_only,product_only
+37473,data/images/37473.jpg,Esprit Men Black Watch,Accessories,2.0480734e-06,product_only,product_only
+16911,data/images/16911.jpg,Mr. Men Men Printed White Sweatshirt,Apparel,0.83176047,on_model,on_model
+50211,data/images/50211.jpg,Stoln Women Purple Sunglasses,Accessories,0.00026132035,product_only,product_only
+58516,data/images/58516.jpg,Tonga Women Grey Top,Apparel,0.9915766,on_model,on_model
+19994,data/images/19994.jpg,United Colors of Benetton Men Solid Black TShirt,Apparel,0.43433735,product_only,on_model
+23768,data/images/23768.jpg,Oakley Women Black Unfaithful Sunglasses,Accessories,0.001083582,product_only,product_only
+15319,data/images/15319.jpg,Nike Men Solid Navy Blue Jackets,Apparel,0.06431785,product_only,product_only
+15951,data/images/15951.jpg,Turtle Men Stripes Purple Ties,Accessories,0.00016348122,product_only,product_only
+40609,data/images/40609.jpg,Span Women Floral Printed Pink Kurta,Apparel,0.98002887,on_model,on_model
+31896,data/images/31896.jpg,Fabindia Women Red Noil Silk & Wool Stole,Accessories,0.9946509,on_model,on_model
+4197,data/images/4197.jpg,Ed Hardy Men's Buddha Light Blue T-shirt,Apparel,0.760991,on_model,on_model
+8553,data/images/8553.jpg,Basics Men Pink Polo T-shirt,Apparel,0.8883141,on_model,on_model
+8092,data/images/8092.jpg,ADIDAS Men Galaxy Elite White Sports Shoes,Footwear,0.00011506782,product_only,product_only
+14512,data/images/14512.jpg,Mark Taylor Men Light Blue Thin White & Brown Striped Shirts,Apparel,0.97773117,on_model,on_model
+14554,data/images/14554.jpg,Vans Men 106 Vulcanized CA Black Casual Shoes,Footwear,0.00010801413,product_only,product_only

@@ -30,6 +30,13 @@ clean, ft, ret, nd = j("cleaning_log.json"), j("final_test.json"), j("retrieval_
 llm_val, abl, tags, fix = j("llm_vs_trained_val.json"), j("fusion_ablation_val.json"), j("error_tags.json"), j("fix_class_weights_val.json")
 lat, emb, cnn, sl = j("api_latency.json"), j("embedding_run.json"), j("cnn_training_log.json"), j("slices_fusion_img_txt_test.json")
 agree = j("check_agreement.json") or {"image_type": {"checked": 0}, "skin_tone": {"checked": 0}}
+it_a, st_a = agree["image_type"], agree["skin_tone"]
+st_counts = st_a.get("human_label_counts", {})
+deep_pred = st_a.get("per_model_label", {}).get("deeper", {"human_labeled": 0, "human_agreed": 0})
+n_deep_human = st_counts.get("deeper", 0)
+rule3 = 3 / st_a["compared"] if st_a.get("compared") and n_deep_human == 0 else None
+it_missed = it_a.get("per_model_label", {}).get("product_only", {})
+it_missed_n = it_missed.get("human_labeled", 0) - it_missed.get("human_agreed", 0)
 cls = clean["final_classes"]
 vp = j("val_paired.json")
 max_twin = max(abs(m["macro_f1"] - m["twin_free_macro_f1"]) for m in ft["models"].values())
@@ -142,9 +149,11 @@ Per-slice macro-F1 averages over the classes present in that slice; slices with 
 |---|---|---|---|---|
 {slice_rows(g)}
 
-**Image type (estimated, CLIP zero-shot)**: on-model {f3(l2['slices']['on_model']['macro_f1'])} {ci(l2['slices']['on_model']['ci95'])} (n={l2['slices']['on_model']['n']}), product-only {f3(l2['slices']['product_only']['macro_f1'])} {ci(l2['slices']['product_only']['ci95'])} (n={l2['slices']['product_only']['n']}).
+**Image type (CLIP zero-shot estimate, human-validated: {it_a['agreement']:.0%} agreement on {it_a['compared']} photos; in {it_missed_n} photos a person was visible but CLIP said product-only)**: on-model {f3(l2['slices']['on_model']['macro_f1'])} {ci(l2['slices']['on_model']['ci95'])} (n={l2['slices']['on_model']['n']}), product-only {f3(l2['slices']['product_only']['macro_f1'])} {ci(l2['slices']['product_only']['ci95'])} (n={l2['slices']['product_only']['n']}).
 
-**Apparent skin tone (estimated pixel proxy, unvalidated)**: {', '.join(f"{k} {f3(v['macro_f1'])} {ci(v['ci95'])} n={v['n']}" for k, v in skin['slices'].items())}. Largest gap {f3(skin['largest_gap']['gap'])}, and the CIs {'overlap' if skin['largest_gap']['cis_overlap'] else 'do not overlap'}. Treat this as a prompt to investigate, not a finding: see the caveats in [`docs/MODEL_CARD.md`](docs/MODEL_CARD.md). Accuracy is {', '.join(f"{k} {f3(v['accuracy'])}" for k, v in skin['slices'].items())}.
+**Apparent skin tone: the pixel proxy FAILED human validation, so no skin-tone performance result is reported.** In a blind human check of {st_a['checked']} on-model photos ({st_a['unsure']} "can't tell"), the proxy matched the human on every "lighter" and "medium" photo, but **{deep_pred['human_agreed']} of the {deep_pred['human_labeled']} photos it called "deeper" were deeper** (the human saw lighter skin). Its skin mask counts brown, grey and dark *clothing* as skin, so its "deeper" bucket is really a dark-clothing bucket. The per-bucket numbers stay in `results/slices_fusion_img_txt_test.json` for transparency and must not be read as skin-tone performance.
+
+**Representation: the bigger problem.** Across the human-labeled photos: {', '.join(f'{k} {v}' for k, v in st_counts.items())}, and **{n_deep_human} with deeper skin**. With {n_deep_human} of {st_a['compared']}, the share of deeper-skin-tone models in this catalog is likely under {(rule3 or 0):.0%} (rule of three, 95%) and may be far lower; a larger audit would pin it down. Either way, this catalog cannot support a skin-tone fairness evaluation, and a model trained on it has seen little imagery of people with deeper skin, so its performance there is unknown, not "fine". The models shown also look uniformly slim and standard-size (a visual impression; the data has no size or body measurements), so body-type fairness cannot be evaluated either. This reflects a known imbalance in fashion photography, and it is a limitation of the data, not something a better classifier can fix.
 
 Category and colour slices: `results/slices_fusion_img_txt_test.json` and the charts in `results/`.
 
@@ -190,7 +199,7 @@ pytest -q                                  # CI runs: pytest -m "not slow"
 - **Catalog photos, not user photos.** Clean studio shots on white backgrounds; real customer photos would score lower.
 - **Noisy, subjective labels.** {tags['counts']['ambiguous_classes'] / tags['n']:.0%} of analysed errors are defensible either way; {tags['counts']['label_noise'] / tags['n']:.0%} are mislabeled.
 - **Smart Casual has {cls['Smart Casual']} examples ({ft['models']['fusion_img_txt']['per_class_f1']['Smart Casual']:.2f} test F1)** and dominates macro-F1 variance. Party, Travel and Home were dropped.
-- **No skin-tone or body-type labels.** Image type and apparent skin tone are estimates, unvalidated until a human checks the 100-row files ({agree['image_type']['checked']}/100 and {agree['skin_tone']['checked']}/100 checked). Body type cannot be evaluated.
+- **No skin-tone or body-type labels, and too little diversity to estimate them.** Image type is human-validated ({it_a['agreement']:.0%}). The apparent-skin-tone proxy failed validation ({deep_pred['human_agreed']}/{deep_pred['human_labeled']} "deeper" confirmed), and the human-labeled sample had {n_deep_human} deeper-skin-tone models. Skin-tone and body-type fairness cannot be evaluated with this dataset.
 - **One dataset, no live traffic.** Near-duplicate listings exist across splits (measured above; negligible effect).
 - **Retrieval relevance is a proxy** (same article type), not human relevance judgments.
 
@@ -229,11 +238,13 @@ Evaluated on the test set in three layers (`results/slices_fusion_img_txt_test.j
 
 **Layer 2: image type (estimated).** CLIP zero-shot on-model vs product-only. On-model {f3(l2['slices']['on_model']['macro_f1'])} {ci(l2['slices']['on_model']['ci95'])} (n={l2['slices']['on_model']['n']}); product-only {f3(l2['slices']['product_only']['macro_f1'])} {ci(l2['slices']['product_only']['ci95'])} (n={l2['slices']['product_only']['n']}).
 
-**Layer 3: apparent skin tone (estimated, research-only).** YCrCb skin mask + Individual Typology Angle, on-model images only ({l3['n_on_model']} images; {l3['n_undetermined_excluded']} undetermined and excluded). {', '.join(f"{k}: {f3(v['macro_f1'])} {ci(v['ci95'])}, accuracy {f3(v['accuracy'])}, n={v['n']}" for k, v in skin['slices'].items())}. The largest gap ({f3(skin['largest_gap']['gap'])}, {skin['largest_gap']['best']} vs {skin['largest_gap']['worst']}) has overlapping CIs, and the "deeper" bucket's class mix differs strongly (far more Ethnic products), which confounds the comparison.
+**Layer 3: apparent skin tone (proxy failed validation; not reported as a result).** YCrCb skin mask + Individual Typology Angle on on-model images ({l3['n_on_model']} images; {l3['n_undetermined_excluded']} undetermined). Blind human check: {st_a['checked']} photos labeled, {st_a['unsure']} "can't tell", agreement {st_a['agreement']:.0%} on the rest, **but {deep_pred['human_agreed']} of {deep_pred['human_labeled']} proxy-"deeper" photos were deeper**: the mask treats brown/grey/dark clothing as skin. The proxy's per-bucket macro-F1 (lowest for "deeper") therefore measures clothing colour and the Ethnic-heavy class mix, not skin tone, and is withdrawn.
+
+**Representation.** Human-labeled apparent skin tone: {', '.join(f'{k} {v}' for k, v in st_counts.items())}; deeper {n_deep_human}. The catalog under-represents people with deeper skin (likely < {(rule3 or 0):.0%} of on-model photos, 95% upper bound from {st_a['compared']} labels), so performance on them is **unmeasured**. Recommended before any deployment that matters for people: (1) a larger representation audit (e.g., 200 random on-model photos, labeled by more than one person); (2) a face-region-only skin estimate, re-validated before use; (3) evaluation data deliberately collected to include deeper skin tones and a range of body sizes, with consent.
 
 **Caveats, stated plainly**
 - Layer 2 and 3 groups are model **estimates**, not labels. Apparent skin tone is computed from pixels and is affected by lighting, makeup, white balance and JPEG compression of 60×80 images. It says nothing about identity, race or ethnicity.
-- **Validation status:** image type {agree['image_type']['checked']} of 100 checked by a human; skin tone {agree['skin_tone']['checked']} of 100 checked by a human (`results/image_type_check.csv`, `results/skin_tone_check.csv`; run `python -m catalog_lens.eval.check_agreement` after labeling). Until checked, describe these as *estimated apparent skin-tone slices (unvalidated)*.
+- **Validation status:** image type {it_a['checked']} of 100 checked by a human ({it_a['agreement']:.0%} agreement). Skin tone {st_a['checked']} of 100 checked: the proxy failed on its "deeper" bucket and is withdrawn.
 - **Body type cannot be evaluated:** the data has no measurements or size labels. A proper evaluation would use consented, self-reported body measurements or size, collected with an opt-in study, with results reported per group and CIs, never inferred from images.
 """
 (ROOT / "docs" / "MODEL_CARD.md").write_text(card)
@@ -297,7 +308,7 @@ Decision written in DECISIONS.md (1 line): trained fusion for occasion in produc
 - Per-gender macro-F1: {', '.join(f"{k} {f3(v['macro_f1'])} (n={v['n']}{', too small' if v['too_small_to_conclude'] else ''})" for k, v in g['slices'].items())}
 - Largest gender gap (n≥100): {f3(g['largest_gap']['gap'])} ({g['largest_gap']['best']} vs {g['largest_gap']['worst']}); CIs {'overlap → not significant' if g['largest_gap']['cis_overlap'] else 'do not overlap'}
 - Image type (est.): on-model {f3(l2['slices']['on_model']['macro_f1'])}, product-only {f3(l2['slices']['product_only']['macro_f1'])}
-- Apparent skin tone (est., unvalidated): {', '.join(f"{k} {f3(v['macro_f1'])} n={v['n']}" for k, v in skin['slices'].items())}; CIs overlap. Human check: {agree['skin_tone']['checked']}/100.
+- Image type proxy: {it_a['agreement']:.0%} human agreement ({it_a['compared']} photos). Skin-tone proxy: FAILED validation ({deep_pred['human_agreed']}/{deep_pred['human_labeled']} "deeper" confirmed; {st_a['checked']}/100 labeled). Human-labeled sample: {', '.join(f'{k} {v}' for k, v in st_counts.items())}, deeper {n_deep_human}. Representation gap, so skin-tone fairness can't be evaluated.
 
 ## Error analysis (P10)
 - Tag counts: {', '.join(f'{k} {v}' for k, v in tags['counts'].items())} (AI first pass; {tags['reviewed_by_human']}/{tags['n']} human-reviewed)

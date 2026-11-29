@@ -15,7 +15,10 @@ def agreement(path, pred_col, human_col):
         return {"checked": len(labeled), "unsure": len(unsure), "total": len(df), "agreement": None}
     h, p = done[human_col].astype(str).str.strip(), done[pred_col].astype(str).str.strip()
     out = {"checked": len(labeled), "unsure": len(unsure), "compared": len(done), "total": len(df),
-           "agreement": float((h == p).mean()), "confusion_human_rows_model_cols": pd.crosstab(h, p).to_dict()}
+           "agreement": float((h == p).mean()), "confusion_human_rows_model_cols": pd.crosstab(h, p).to_dict(orient="index")}
+    out["human_label_counts"] = labeled[human_col].astype(str).str.strip().value_counts().to_dict()
+    out["per_model_label"] = {m: {"human_labeled": int((p == m).sum()), "human_agreed": int(((p == m) & (h == m)).sum())}
+                              for m in sorted(set(p))}
     order = {"lighter": 0, "medium": 1, "deeper": 2}
     if set(h) | set(p) <= set(order):  # ordinal buckets: also report off-by-more-than-one
         out["off_by_two_buckets"] = float((abs(h.map(order) - p.map(order)) == 2).mean())

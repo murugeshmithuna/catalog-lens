@@ -44,7 +44,11 @@
 - **Per-slice macro-F1 averages over classes present in that slice.** Averaging over all 5 global classes scored absent classes as 0 and invented gaps (first run: Men vs Unisex "gap" 0.44). Found by reading the numbers, fixed, tested.
 - **Slices with n < 100 are flagged "too small to conclude"** and excluded from gap claims.
 - **Accuracy is reported next to macro-F1** because per-slice macro-F1 swings on 1–8 rare-class items (e.g., Smart Casual).
-- **Image type (on-model vs product-only) is a CLIP zero-shot estimate; skin tone is an ITA pixel proxy.** Both unvalidated until the 100-row check files are labeled by a human.
+- **Image type (on-model vs product-only) is a CLIP zero-shot estimate; skin tone is an ITA pixel proxy.** Both were checked by a human, **blind** (the labeling page hides the model's estimate so the human isn't anchored on it).
+- **Image-type proxy passed:** 94% agreement on 100 photos; all 6 misses were photos with a person visible that CLIP called product-only.
+- **Skin-tone proxy failed and its slice result is withdrawn.** 0 of 3 proxy-"deeper" photos the human could judge were deeper. Inspecting the masks showed the YCrCb rule counts brown/grey/dark clothing as skin, so "deeper" = dark clothing. The earlier "deeper bucket has the lowest F1 (0.620)" was a clothing-colour and class-mix effect. Kept in the JSON for transparency; not reported as a result.
+- **Representation is the real fairness finding.** The human-labeled sample had 0 people with deeper skin out of 19 judged (≈ <16% upper bound, rule of three). The dataset can't support skin-tone or body-type fairness evaluation, and performance on those groups is unmeasured. Stated in the README and model card as a data limitation, with a concrete audit/collection plan, rather than covered up with a proxy.
+
 
 ## Error analysis
 - **One fix, chosen from the most common tag:** softer class weights (1/freq^0.5 and unweighted). Neither changed val macro-F1 significantly, so the fully balanced model was kept (decision rule set before running: adopt only if the paired CI excludes 0).
