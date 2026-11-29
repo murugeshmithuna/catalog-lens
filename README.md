@@ -11,7 +11,7 @@ Retail catalogs need consistent attributes (occasion, article type, colour) to p
 
 ## Data
 - **Source:** [`ashraq/fashion-product-images-small`](https://huggingface.co/datasets/ashraq/fashion-product-images-small) on Hugging Face, a mirror of the Kaggle dataset [paramaggarwal/fashion-product-images-small](https://www.kaggle.com/datasets/paramaggarwal/fashion-product-images-small) (Myntra product listings). Images are 60×80 px.
-- **License:** Listed on Kaggle under the **MIT license** by the uploader (Param Aggarwal), confirmed on the dataset page 2026-11-29. The Hugging Face mirror lists no license. The images originate from Myntra product listings, so image rights may rest with Myntra or the brands; this repo does not redistribute images.
+- **License:** Listed on Kaggle under the **MIT license** by the uploader (Param Aggarwal), confirmed on the dataset page 2026-11-29. The Hugging Face mirror lists no license. The images originate from Myntra product listings, so image rights may rest with Myntra or the brands. This repo does not redistribute the dataset; the error-analysis figures in `results/` show small thumbnails of about 100 products.
 - **Cleaning** (`results/cleaning_log.json`): 44,072 rows → −0 missing target/title → −557 exact duplicates (same title and same pixels) → −56 rows in classes with fewer than 50 examples (Party 29, Travel 26, Home 1) → **43,459 products, 5 classes**, imbalance ratio 506:1.
 - **Splits:** stratified train/val/test = 30,421 / 6,519 / 6,519 (seed 42). Hyperparameters and model choice used val only; **test was scored once**, at the end.
 

@@ -63,7 +63,7 @@ Paired bootstrap, best (fusion image+text) vs TF-IDF baseline: +0.020 [-0.017, +
 Claude few-shot on 300 test items: 0.698 vs fusion 0.828 (fusion − Claude +0.130 [+0.012, +0.237]).
 
 ## Serving (P12)
-- p50 / p95 /predict latency (CPU): 30.5 / 32.6 ms | Tests passing: 47 | CI: success https://github.com/murugeshmithuna/catalog-lens/actions/runs/46316670355
+- p50 / p95 /predict latency (CPU): 30.5 / 32.6 ms | Tests passing: 47 | CI: success https://github.com/murugeshmithuna/catalog-lens/actions/runs/46318002984
 
 ## Embeddings (P03)
 - CLIP ViT-B-32/laion2b_s34b_b79k, dim 512, device mps
