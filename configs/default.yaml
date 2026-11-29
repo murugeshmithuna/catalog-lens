@@ -1,0 +1,14 @@
+dataset: ashraq/fashion-product-images-small
+target: usage
+min_class_count: 50
+image_size: 128
+subset_size: null
+seed: 42
+split:
+  train: 0.7
+  val: 0.15
+  test: 0.15
+paths:
+  data: data/
+  results: results/
+  artifacts: artifacts/
