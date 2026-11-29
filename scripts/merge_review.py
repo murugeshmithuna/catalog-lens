@@ -12,6 +12,8 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parents[1]
 sheet_p = ROOT / "results" / "error_sheet.csv"
 sheet = pd.read_csv(sheet_p)
+if "original_ai_tag" not in sheet:
+    sheet["original_ai_tag"] = None
 rev = pd.read_csv(Path(sys.argv[1]).expanduser()).set_index("row")
 changed = 0
 for i, r in sheet.iterrows():

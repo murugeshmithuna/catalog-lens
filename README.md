@@ -99,7 +99,7 @@ Per-slice macro-F1 averages over the classes present in that slice; slices with 
 Category and colour slices: `results/slices_fusion_img_txt_test.json` and the charts in `results/`.
 
 ### Error analysis
-100 misclassified val items (50 most confident + 50 random) tagged by cause: ambiguous_classes 65, label_noise 20, model_error 14, image_unclear 1. Most errors are genuinely ambiguous (a polo or sneaker is Casual *and* Sports); about a fifth are label noise (neckties and "Formal Shoes" labeled Casual). One fix was tried (softer class weights): -0.015 [-0.066, +0.037] and +0.003 [-0.051, +0.064] macro-F1, so **no significant effect** and it was not adopted. Full write-up: [`docs/ERROR_ANALYSIS.md`](docs/ERROR_ANALYSIS.md). _Tags are an AI-assisted first pass; human review status: 0 of 100 rows reviewed._
+100 misclassified val items (50 most confident + 50 random) tagged by cause: ambiguous_classes 61, label_noise 23, model_error 15, image_unclear 1. 61% are genuinely ambiguous (a polo or sneaker is Casual *and* Sports); 23% are label noise (neckties and "Formal Shoes" labeled Casual). One fix was tried (softer class weights): -0.015 [-0.066, +0.037] and +0.003 [-0.051, +0.064] macro-F1, so **no significant effect** and it was not adopted. Full write-up: [`docs/ERROR_ANALYSIS.md`](docs/ERROR_ANALYSIS.md). _Tags are an AI-assisted first pass; human review status: 30 of 100 rows reviewed (AI–human tag agreement 87% on reviewed rows)._
 
 ### Serving
 | Endpoint | p50 | p95 | Setup |
@@ -138,7 +138,7 @@ pytest -q                                  # CI runs: pytest -m "not slow"
 
 ## Limitations
 - **Catalog photos, not user photos.** Clean studio shots on white backgrounds; real customer photos would score lower.
-- **Noisy, subjective labels.** Two-thirds of reviewed errors are defensible either way; about a fifth are mislabeled.
+- **Noisy, subjective labels.** 61% of analysed errors are defensible either way; 23% are mislabeled.
 - **Smart Casual has 67 examples (0.22 test F1)** and dominates macro-F1 variance. Party, Travel and Home were dropped.
 - **No skin-tone or body-type labels.** Image type and apparent skin tone are estimates, unvalidated until a human checks the 100-row files (0/100 and 0/100 checked). Body type cannot be evaluated.
 - **One dataset, no live traffic.** Near-duplicate listings exist across splits (measured above; negligible effect).

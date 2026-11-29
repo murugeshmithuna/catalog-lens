@@ -1,16 +1,16 @@
 {
   "counts": {
-    "ambiguous_classes": 65,
-    "label_noise": 20,
-    "model_error": 14,
+    "ambiguous_classes": 61,
+    "label_noise": 23,
+    "model_error": 15,
     "image_unclear": 1
   },
   "by_selection": {
     "most_confident": {
-      "ambiguous_classes": 31,
+      "ambiguous_classes": 27,
       "image_unclear": 1,
-      "label_noise": 13,
-      "model_error": 5
+      "label_noise": 16,
+      "model_error": 6
     },
     "random": {
       "ambiguous_classes": 34,
@@ -19,7 +19,9 @@
       "model_error": 9
     }
   },
-  "reviewed_by_human": 0,
+  "reviewed_by_human": 30,
   "n": 100,
-  "tagged_by": "claude-code"
+  "human_changed_tags": 4,
+  "ai_human_agreement_on_reviewed": 0.8666666666666667,
+  "tagged_by": "claude-code first pass; human review"
 }

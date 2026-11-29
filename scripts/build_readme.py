@@ -149,7 +149,7 @@ Per-slice macro-F1 averages over the classes present in that slice; slices with 
 Category and colour slices: `results/slices_fusion_img_txt_test.json` and the charts in `results/`.
 
 ### Error analysis
-{tags['n']} misclassified val items (50 most confident + 50 random) tagged by cause: {', '.join(f'{k} {v}' for k, v in tags['counts'].items())}. Most errors are genuinely ambiguous (a polo or sneaker is Casual *and* Sports); about a fifth are label noise (neckties and "Formal Shoes" labeled Casual). One fix was tried (softer class weights): {diff(fix['runs']['0.5']['minus_before'])} and {diff(fix['runs']['0.0']['minus_before'])} macro-F1, so **no significant effect** and it was not adopted. Full write-up: [`docs/ERROR_ANALYSIS.md`](docs/ERROR_ANALYSIS.md). _Tags are an AI-assisted first pass; human review status: {tags['reviewed_by_human']} of {tags['n']} rows reviewed._
+{tags['n']} misclassified val items (50 most confident + 50 random) tagged by cause: {', '.join(f'{k} {v}' for k, v in tags['counts'].items())}. {tags['counts']['ambiguous_classes'] / tags['n']:.0%} are genuinely ambiguous (a polo or sneaker is Casual *and* Sports); {tags['counts']['label_noise'] / tags['n']:.0%} are label noise (neckties and "Formal Shoes" labeled Casual). One fix was tried (softer class weights): {diff(fix['runs']['0.5']['minus_before'])} and {diff(fix['runs']['0.0']['minus_before'])} macro-F1, so **no significant effect** and it was not adopted. Full write-up: [`docs/ERROR_ANALYSIS.md`](docs/ERROR_ANALYSIS.md). _Tags are an AI-assisted first pass; human review status: {tags['reviewed_by_human']} of {tags['n']} rows reviewed (AI–human tag agreement {tags.get('ai_human_agreement_on_reviewed') or 0:.0%} on reviewed rows)._
 
 ### Serving
 | Endpoint | p50 | p95 | Setup |
@@ -188,7 +188,7 @@ pytest -q                                  # CI runs: pytest -m "not slow"
 
 ## Limitations
 - **Catalog photos, not user photos.** Clean studio shots on white backgrounds; real customer photos would score lower.
-- **Noisy, subjective labels.** Two-thirds of reviewed errors are defensible either way; about a fifth are mislabeled.
+- **Noisy, subjective labels.** {tags['counts']['ambiguous_classes'] / tags['n']:.0%} of analysed errors are defensible either way; {tags['counts']['label_noise'] / tags['n']:.0%} are mislabeled.
 - **Smart Casual has {cls['Smart Casual']} examples ({ft['models']['fusion_img_txt']['per_class_f1']['Smart Casual']:.2f} test F1)** and dominates macro-F1 variance. Party, Travel and Home were dropped.
 - **No skin-tone or body-type labels.** Image type and apparent skin tone are estimates, unvalidated until a human checks the 100-row files ({agree['image_type']['checked']}/100 and {agree['skin_tone']['checked']}/100 checked). Body type cannot be evaluated.
 - **One dataset, no live traffic.** Near-duplicate listings exist across splits (measured above; negligible effect).

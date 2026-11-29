@@ -1,6 +1,6 @@
 # Error analysis
 
-> **Tags are an AI-assisted first pass; human review status: 0 of 100 rows reviewed.**
+> **Tags are an AI-assisted first pass; human review status: 30 of 100 rows reviewed** (rows 1–30, the most-confident errors). The reviewer changed 4 of 30 AI tags (agreement 87%): rows 7, 11 and 14 from ambiguous_classes to label_noise, and row 8 from ambiguous_classes to model_error.
 > Source: `results/error_sheet.csv` (tags, notes), `results/error_grid_{1..4}.png` (images), `results/error_tags.json`.
 
 ## Method
@@ -20,18 +20,20 @@
 ## Tag counts (100 rows)
 | Tag | Most confident 50 | Random 50 | Total |
 |---|---|---|---|
-| ambiguous_classes | 31 | 34 | **65** |
-| label_noise | 13 | 7 | **20** |
-| model_error | 5 | 9 | **14** |
+| ambiguous_classes | 27 | 34 | **61** |
+| label_noise | 16 | 7 | **23** |
+| model_error | 6 | 9 | **15** |
 | image_unclear | 1 | 0 | **1** |
 | title_misleading | 0 | 0 | **0** |
 
-**Reading it:** two-thirds of the errors are items where both labels are defensible: polos, sneakers, track pants, dress shirts, ties, wallets. The usage label is a subjective merchandising call. One in five errors is the *label* being wrong, and confident errors are more often label noise (13 of 50) than random errors are (7 of 50): when the model is very sure and "wrong", check the label first. Most `model_error` rows share one pattern, **brand bias**: Nike/Puma/Reebok products predicted as Sports even when the title literally says "Casual" (rows 43, 62).
+**Reading it:** about 60% of the errors are items where both labels are defensible: polos, sneakers, track pants, dress shirts, ties, wallets. The usage label is a subjective merchandising call. About a quarter are the *label* being wrong, and confident errors are far more often label noise (16 of 50) than random errors are (7 of 50): when the model is very sure and "wrong", check the label first. Most `model_error` rows share one pattern, **brand bias**: Nike/Puma/Reebok products predicted as Sports even when the title literally says "Casual" (rows 43, 62).
 
 ## Three concrete examples
 1. **id 13891, "Nike Men Team India Blue Jersey"**: labeled Casual, predicted Sports (0.99994). A national cricket team jersey; the label is wrong (`label_noise`).
 2. **id 14011, "Nike Men Printed Black Tshirts"**: the attached image is a woman in a purple salwar suit. A catalog data error: the image doesn't belong to this product (`image_unclear`).
 3. **id 10711, "Nike Women White Casual T-shirt"**: labeled Casual, predicted Sports (0.98). The title says "Casual"; the model over-weighted the brand (`model_error`, brand bias).
+
+Human review moved tags only toward `label_noise`/`model_error`, never toward `ambiguous_classes`: the AI first pass was, if anything, too generous in calling things ambiguous.
 
 ## The fix: softer class weights
 **Why this fix:** the most common tag (ambiguous_classes) is concentrated in Casual items pushed into rare classes (Casual→Sports 156, Casual→Formal 90). Fully balanced weights (1/frequency) make every rare-class guess cheap, so ambiguous Casual items tip into Sports/Formal. Softer weights should keep them Casual.
