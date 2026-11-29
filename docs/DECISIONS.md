@@ -7,6 +7,15 @@
 - **Target `usage` is 78% Casual.** Accuracy is misleading here (majority gets ~78%); macro-F1 is the main metric.
 
 ## Baselines
+- **Macro-F1 is the headline metric.** Majority gets 0.780 accuracy but 0.175 macro-F1.
+- **Balanced class weights everywhere** (LogReg `class_weight`, LightGBM sample weights) so baselines are compared on equal footing. LightGBM's accuracy (0.748) drops below majority as a result; that's the expected cost of rare-class recall.
+- **LightGBM uses only 6 coarse attributes, never title or target.** It loses to TF-IDF (0.579 vs 0.726) because "Black Men Shoes" doesn't separate Formal from Casual; titles often contain the answer ("Formal", "Kurta").
+- **Unseen categories at val time map to NaN**, which LightGBM handles natively.
+- **macOS needs `brew install libomp`** for LightGBM (OpenMP isn't shipped with macOS).
+
+## Embeddings
+- **open_clip ViT-B-32 / laion2b_s34b_b79k, frozen, L2-normalised, 512-d**, cached as `.npy` with an aligned ids file. Bigger CLIP (ViT-L-14) is ~4× slower and the images are only 60×80.
+- **Near-duplicates cross splits.** The sanity check found an identical title ("Provogue Men Black Formal Shoes") in val and train. Dedup only removed exact title+pixel matches. To be quantified in retrieval (P07) and listed as a limitation.
 
 ## Models
 

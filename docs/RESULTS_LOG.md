@@ -15,9 +15,9 @@ Device / compute: Apple M4 MacBook (PyTorch `mps`)
 ## Validation results (P02–P06)
 | Model | Val macro-F1 | 95% CI | Notes |
 |---|---|---|---|
-| Majority | | | |
-| TF-IDF + LogReg (title) | | | |
-| LightGBM (tabular) | | | top features: |
+| Majority | 0.175 | | acc 0.780 |
+| TF-IDF + LogReg (title) | 0.726 | | best C=10, acc 0.920 |
+| LightGBM (tabular) | 0.579 | | top features: articleType, baseColour, season; 353 trees |
 | CLIP image linear probe | | | |
 | CLIP text linear probe | | | |
 | Fine-tuned CNN (name, epochs) | | | time/epoch: |
@@ -59,3 +59,8 @@ Paired bootstrap, best vs baseline (difference and CI):
 
 ## Serving (P12)
 - p50 / p95 /predict latency (CPU):       | Tests passing:       | CI link:
+
+## Embeddings (P03)
+- CLIP ViT-B-32 (laion2b_s34b_b79k), dim 512, device mps
+- Throughput (train): 170 images/s, 254 titles/s
+- Sanity check: neighbours looked right (slippers→flip-flops, formal shoes→formal shoes); found a cross-split near-duplicate title

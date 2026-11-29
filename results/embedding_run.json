@@ -1,0 +1,22 @@
+{
+  "model": "ViT-B-32/laion2b_s34b_b79k",
+  "device": "mps",
+  "splits": {
+    "train": {
+      "n": 30421,
+      "image_items_per_sec": 169.6,
+      "text_items_per_sec": 254.2
+    },
+    "val": {
+      "n": 6519,
+      "image_items_per_sec": 147.3,
+      "text_items_per_sec": 243.6
+    },
+    "test": {
+      "n": 6519,
+      "image_items_per_sec": 141.2,
+      "text_items_per_sec": 240.5
+    }
+  },
+  "dim": 512
+}
