@@ -122,8 +122,20 @@ Catalog checks usually confirm that fields are filled in, not that the photo agr
 - 403 near-identical train photo pairs: 377 pixel-identical (pHash distance ≤ 4), 26 similar-looking; 192 pairs differ in at least one product field.
 - The earlier near-duplicate count (222) undercounted: it kept one nearest neighbour per item (275), and pixel-identical twins tied with the item itself (113 self-pairs dropped). See `docs/DECISIONS.md`.
 - Known false-alarm patterns (detector 2): this taxonomy files many sandals under "Flats"; near-synonym colours; perfume "colour" means the bottle; adult women read as "girls" by CLIP. Colour-only reused photos are often legitimate shade variants in near-identical packaging.
-- Galleries (open locally; images come from the dataset folder): `results/flags_reused_photo_gallery.html`, `results/flags_contradiction_test_gallery.html`.
+- **Live report (test split):** https://murugeshmithuna.github.io/catalog-lens/report/. Galleries for local review: `results/flags_reused_photo_gallery.html`, `results/flags_contradiction_test_gallery.html`.
 - No returns or revenue data: this measures **risk**, not cost.
+
+```
+catalog CSV + images
+   └─ stage 0  usability (Roboflow-trained classifier): unusable / size-chart images skip the colour check
+   └─ detector 1  same photo, different product   (CLIP cosine > 0.98, pHash split, field diff → severity)
+   └─ detector 2  photo contradicts description    (CLIP prompts, top-k + margin, thresholds frozen on val)
+   └─ ranked report (HTML / JSON) → blind human review → precision with confidence intervals
+```
+
+**How Roboflow is used (stage 0).** A 5-class usability classifier (product only, on model, detail/text, multi/collage, unusable) is being hand-labelled and trained in Roboflow on 602 sampled images (`results/roboflow_sample.csv`); `catalog_lens.integrity.usability` calls it through the Roboflow Inference SDK (separate venv, `requirements-roboflow.txt`). **Not yet trained, so stage 0 hasn't run.**
+
+Run it: `python scripts/integrity_report.py --split test` (or `--catalog my.csv`), or `POST /integrity` with a catalog CSV + images zip (≤200 rows).
 
 ## How to run
 ```bash

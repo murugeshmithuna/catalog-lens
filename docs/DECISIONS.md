@@ -99,3 +99,12 @@
 ### Roboflow sample (P17 step 1)
 - 602 train images: 100 from P14 flagged pairs, 100 the frozen P15 rule would flag on train (applied for sampling only), 100 with the most ambiguous CLIP image-type score (p_on_model ≈ 0.5: collages, close-ups, odd shots), and the rest stratified by masterCategory × image type with a floor of 10 per stratum.
 - **Deviation from the kit:** it asked for "lowest-confidence images from the image model", but every image model was fit on train, so train confidences are optimistic. Image-type ambiguity is the stand-in.
+
+### Stage 0 and the integrity report (P17 code, P18)
+- **Roboflow runs in its own venv.** `inference-sdk` 1.9.0 requires numpy < 2.3; the project pins numpy 2.4.6. Rather than downgrade the whole stack, `catalog_lens.integrity.usability` runs from `.venv-roboflow` (`requirements-roboflow.txt`) and writes `results/usability_{split}.csv`; everything else only reads that CSV. Same isolation idea as the faiss/torch and LightGBM/torch subprocess fixes.
+- **API key:** read from `.env` (`ROBOFLOW_API_KEY`, `ROBOFLOW_MODEL_ID`), sent as a header (not a URL query parameter, so it can't land in logs), never printed; a test checks that config errors don't echo the key.
+- **Stage-0 routing fails open:** if a prediction errors or is missing, the image counts as usable and still gets every check. A broken classifier should cost some false alarms, not hide real errors.
+- **The P15 flag files and the review sheet stay pre-stage-0.** Re-running detector 2 with stage 0 would change the flagged set after the blind review sheet was drawn from it. Stage 0 is applied in the report instead, and once both exist, the review verdicts show whether stage 0 removes false alarms or real errors.
+- **One pipeline, two front ends:** `integrity.pipeline.run_integrity` is used by `scripts/integrity_report.py` and `POST /integrity`. Parity check: on the test split it flags exactly the same 130 listings as P15.
+- **POST /integrity limits:** ≤200 rows, CSV ≤1 MB, zip ≤25 MB and ≤100 MB unzipped (zip-bomb guard), ≤5 MB per image; images are matched by file name and read in memory, never extracted to disk (no path traversal). Frozen thresholds and the colour vocabulary are loaded from committed `results/*.json`, so the API never needs the training data.
+- **Published report:** `docs/report/` on GitHub Pages (`.nojekyll`, so files are served as-is). It embeds about 140 dataset thumbnails (MIT-licensed dataset, credited in the footer). The box at the top says "not yet measured" until `results/integrity_scores.json` exists.

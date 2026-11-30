@@ -124,3 +124,36 @@ def test_wilson_and_scoring_on_synthetic_review():
     assert out["contradiction"]["precision"]["rate"] == 0.5 and out["contradiction"]["random_nonflagged_miss_rate"]["unsure"] == 1
     assert out["contradiction"]["affected_estimate"]["estimate"] == 5.0
     assert abs(out["reused_photo"]["precision"]["rate"] - 0.2) < 1e-9  # 2/10 weight on a 100% stratum, 8/10 on 0%
+
+
+def test_stage0_routing_and_missing_key():
+    from catalog_lens.integrity.usability import RoboflowConfigError, parse_prediction, predict, read_config, route
+    with pytest.raises(RoboflowConfigError, match="ROBOFLOW_API_KEY"):
+        read_config({"ROBOFLOW_MODEL_ID": "catalog-usability/1"})
+    with pytest.raises(RoboflowConfigError) as e:
+        read_config({"ROBOFLOW_API_KEY": "secret-value-123"})
+    assert "secret-value-123" not in str(e.value)  # the key never appears in errors
+
+    class FakeClient:  # mocked Roboflow API
+        answers = {"a.jpg": {"top": "unusable", "confidence": 0.91},
+                   "b.jpg": {"predictions": [{"class": "on_model", "confidence": 0.8}, {"class": "detail_or_text", "confidence": 0.2}]},
+                   "c.jpg": {"predictions": {"detail_or_text": {"confidence": 0.7}, "product_only": {"confidence": 0.3}}}}
+
+        def infer(self, path, model_id):
+            if path == "boom.jpg":
+                raise TimeoutError
+            return self.answers[path]
+
+    out = route(predict(["a.jpg", "b.jpg", "c.jpg", "boom.jpg"], FakeClient(), "catalog-usability/1"))
+    assert list(out.usability) == ["unusable", "on_model", "detail_or_text", ""]
+    assert list(out.stage0_bucket) == ["stage0_unusable", "usable", "stage0_detail_or_text", "usable"]  # failures fail open
+    assert list(out.skip_colour_check) == [True, False, True, False] and out.error.iloc[3] == "TimeoutError"
+    assert parse_prediction([{"top": "product_only", "confidence": 0.5}]) == ("product_only", 0.5)
+
+
+def test_stage0_skips_colour_check():
+    df = pd.DataFrame([{"id": 1, "baseColour": "Blue", "articleType": "Tshirts", "masterCategory": "Apparel", "gender": "Men"}] * 2)
+    X = np.array([[1.0, 0, 0, 0, 0.01]] * 2)
+    chk = check_items(df.assign(id=[1, 2]), X, {"colours": ["Red", "Blue", "Green", "Black"], "types": {}},
+                      TextBank(_fake_encoder), skip_colour=np.array([True, False]))
+    assert list(chk.id) == [2]

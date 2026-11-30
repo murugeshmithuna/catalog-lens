@@ -2,10 +2,13 @@
 
 POST /predict  multipart (image file + title)  -> usage label, confidence, top-3, model_version, latency_ms
 POST /similar  multipart (image file and/or text, k) -> top-k similar train products
+POST /integrity multipart (catalog CSV + images zip) -> suspected listing-integrity flags (reused photo, contradiction)
 GET  /health
 """
 import io
+import zipfile
 from contextlib import asynccontextmanager
+from pathlib import PurePosixPath
 import logging
 import time
 
@@ -19,6 +22,10 @@ MAX_BYTES = 5 * 1024 * 1024
 MAX_TITLE = 300
 ALLOWED_TYPES = {"image/jpeg", "image/png", "image/webp"}
 MAX_K = 50
+MAX_ROWS = 200
+MAX_CSV_BYTES = 1024 * 1024
+MAX_ZIP_BYTES = 25 * 1024 * 1024
+MAX_UNZIPPED_BYTES = 100 * 1024 * 1024
 
 
 async def read_image(file: UploadFile) -> Image.Image:
@@ -97,6 +104,63 @@ def create_app(engine_factory) -> FastAPI:
         e = state["engine"]
         return {"results": e.similar(img, text, k), "model_version": e.version,
                 "latency_ms": round((time.perf_counter() - t0) * 1000, 2)}
+
+    @app.post("/integrity")
+    async def integrity(catalog: UploadFile = File(...), images: UploadFile = File(...)):
+        """Small-catalog integrity check. CSV columns: id,title,image_path,gender,masterCategory,subCategory,
+        articleType,baseColour. image_path is matched by file name inside the zip (nothing is extracted to disk)."""
+        import numpy as np
+        import pandas as pd
+
+        from catalog_lens.config import ROOT
+        from catalog_lens.integrity.contradiction import TextBank
+        from catalog_lens.integrity.pipeline import REQUIRED, load_frozen, run_integrity
+        t0 = time.perf_counter()
+        raw_csv = await catalog.read(MAX_CSV_BYTES + 1)
+        if len(raw_csv) > MAX_CSV_BYTES:
+            raise HTTPException(422, "Catalog CSV is larger than 1 MB.")
+        try:
+            df = pd.read_csv(io.BytesIO(raw_csv), dtype=str).fillna("")
+        except Exception:
+            raise HTTPException(422, "Catalog could not be parsed as CSV.")
+        missing = [c for c in REQUIRED if c not in df.columns]
+        if missing:
+            raise HTTPException(422, f"Catalog is missing columns: {', '.join(missing)}.")
+        if not 1 <= len(df) <= MAX_ROWS:
+            raise HTTPException(422, f"Catalog must have between 1 and {MAX_ROWS} rows.")
+        if df.id.duplicated().any():
+            raise HTTPException(422, "Catalog ids must be unique.")
+        raw_zip = await images.read(MAX_ZIP_BYTES + 1)
+        if len(raw_zip) > MAX_ZIP_BYTES:
+            raise HTTPException(422, "Images zip is larger than 25 MB.")
+        try:
+            zf = zipfile.ZipFile(io.BytesIO(raw_zip))
+            infos = {PurePosixPath(i.filename).name: i for i in zf.infolist() if not i.is_dir()}
+        except zipfile.BadZipFile:
+            raise HTTPException(422, "Images file is not a valid zip.")
+        if sum(i.file_size for i in infos.values()) > MAX_UNZIPPED_BYTES:
+            raise HTTPException(422, "Images zip expands to more than 100 MB.")
+        imgs = {}
+        for rid, path in zip(df.id, df.image_path):
+            info = infos.get(PurePosixPath(path.replace("\\", "/")).name)
+            if info is None:
+                raise HTTPException(422, f"Image '{path}' for id {rid} is not in the zip.")
+            if info.file_size > MAX_BYTES:
+                raise HTTPException(422, f"Image '{path}' is larger than 5 MB.")
+            try:
+                im = Image.open(io.BytesIO(zf.read(info)))
+                im.load()
+            except (UnidentifiedImageError, OSError):
+                raise HTTPException(422, f"Image '{path}' could not be decoded.")
+            imgs[rid] = im.convert("RGB")
+        e = state["engine"]
+        if "bank" not in state:
+            state["bank"] = TextBank(lambda ps: np.stack([e.embed_text(p) for p in ps]))
+            state["frozen"] = load_frozen(ROOT / "results")
+        vocab, thr = state["frozen"]
+        X = np.stack([e.embed_image(imgs[i]) for i in df.id]).astype(np.float32)
+        report = run_integrity(df, X, state["bank"], vocab, thr, lambda i: imgs[i])
+        return {**report, "model_version": e.version, "latency_ms": round((time.perf_counter() - t0) * 1000, 2)}
 
     return app
 

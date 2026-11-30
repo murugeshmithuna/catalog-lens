@@ -76,6 +76,24 @@ def reconcile(pairs_ids: set[tuple], old: set[tuple], ids_in_pairs: Counter) -> 
             "pairs_missed_by_old_method": len(pairs_ids - old)}
 
 
+def pair_table(meta: pd.DataFrame, ids, raw, hashes: dict) -> pd.DataFrame:
+    """One row per pair: CLIP cosine, pHash distance + bucket, which metadata fields differ. `meta` is indexed by id."""
+    sim = {(min(ids[i], ids[j]), max(ids[i], ids[j])): c for i, j, c in raw}
+    rows = []
+    for (a, b), c in sorted(sim.items(), key=lambda kv: -kv[1]):
+        A, B = meta.loc[a], meta.loc[b]
+        d = phash_distance(hashes[a], hashes[b])
+        diffs = [f for f in FIELDS if f in meta.columns and A[f] != B[f]]
+        rows.append({"id_a": a, "id_b": b, "clip_cosine": round(c, 4), "phash_distance": d,
+                     "bucket": "identical_photo" if d <= PHASH_IDENTICAL else "similar_photo",
+                     "differing_fields": ",".join(diffs), "n_differing": len(diffs),
+                     "same_title": A["title"] == B["title"], "title_a": A["title"], "title_b": B["title"],
+                     **{f"{f}_a": A.get(f) for f in FIELDS}, **{f"{f}_b": B.get(f) for f in FIELDS},
+                     "image_a": A["image_path"], "image_b": B["image_path"]})
+    cols = ["id_a", "id_b", "clip_cosine", "phash_distance", "bucket", "differing_fields", "n_differing", "same_title"]
+    return pd.DataFrame(rows) if rows else pd.DataFrame(columns=cols)
+
+
 def main():
     cfg = load_config()
     res = cfg["paths"]["results"]
@@ -101,19 +119,7 @@ def main():
     for i in need:
         hashes[i] = phash(ROOT / tr.loc[i, "image_path"])
 
-    sim = {(min(ids[i], ids[j]), max(ids[i], ids[j])): c for i, j, c in raw}
-    rows = []
-    for (a, b), c in sorted(sim.items(), key=lambda kv: -kv[1]):
-        A, B = tr.loc[a], tr.loc[b]
-        d = phash_distance(hashes[a], hashes[b])
-        diffs = [f for f in FIELDS if A[f] != B[f]]
-        rows.append({"id_a": a, "id_b": b, "clip_cosine": round(c, 4), "phash_distance": d,
-                     "bucket": "identical_photo" if d <= PHASH_IDENTICAL else "similar_photo",
-                     "differing_fields": ",".join(diffs), "n_differing": len(diffs),
-                     "same_title": A["title"] == B["title"], "title_a": A["title"], "title_b": B["title"],
-                     **{f"{f}_a": A[f] for f in FIELDS}, **{f"{f}_b": B[f] for f in FIELDS},
-                     "image_a": A["image_path"], "image_b": B["image_path"]})
-    df = pd.DataFrame(rows)
+    df = pair_table(tr, ids, raw, hashes)
     df.to_csv(res / "integrity_pairs.csv", index=False)
 
     def by_field(sub):

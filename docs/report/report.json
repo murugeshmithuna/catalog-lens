@@ -1,0 +1,3317 @@
+{
+  "summary": {
+    "n_listings": 6519,
+    "status": "all flags are suspected until a person checks them",
+    "stage0": {
+      "ran": false,
+      "note": "no usability predictions for this catalog; colour check ran on every image"
+    },
+    "reused_photo": {
+      "near_identical_pairs": 13,
+      "flagged_pairs": 5,
+      "by_severity": {
+        "low": 4,
+        "high": 1
+      }
+    },
+    "contradiction": {
+      "checks": 14995,
+      "flagged_listings": 130,
+      "by_field": {
+        "colour": 67,
+        "articleType": 41,
+        "gender": 25
+      }
+    },
+    "thresholds": {
+      "colour": 7.884106222254212,
+      "articleType": 14.326560974114168,
+      "gender": 2.4793971873711302
+    }
+  },
+  "flags": [
+    {
+      "detector": "reused_photo",
+      "status": "suspected",
+      "severity": "high",
+      "reason": "Near-identical photo (identical photo, CLIP 0.996, pHash distance 0) on listings that differ in: articleType, subCategory, gender",
+      "listings": [
+        {
+          "id": 5410,
+          "title": "Tribord To 100 Basic Ss11",
+          "image_path": "data/images/5410.jpg",
+          "attributes": {
+            "gender": "Unisex",
+            "masterCategory": "Footwear",
+            "subCategory": "Flip Flops",
+            "articleType": "Flip Flops",
+            "baseColour": "Black"
+          }
+        },
+        {
+          "id": 5411,
+          "title": "Tribord To 100 Basic Lady Ss11",
+          "image_path": "data/images/5411.jpg",
+          "attributes": {
+            "gender": "Women",
+            "masterCategory": "Footwear",
+            "subCategory": "Shoes",
+            "articleType": "Sports Shoes",
+            "baseColour": "Black"
+          }
+        }
+      ]
+    },
+    {
+      "detector": "contradiction",
+      "status": "suspected",
+      "severity": null,
+      "reason": "stated colour 'White' but CLIP's top pick is 'Blue' (stated value ranked 20, margin 9.4); stated articleType 'Tshirts' but CLIP's top pick is 'Briefs' (stated value ranked 34, margin 22.8)",
+      "fields": [
+        "colour",
+        "articleType"
+      ],
+      "max_margin": 22.82,
+      "listings": [
+        {
+          "id": 31236,
+          "title": "Puma Men Graphic White T-shirt",
+          "image_path": "data/images/31236.jpg",
+          "attributes": {
+            "gender": "Men",
+            "masterCategory": "Apparel",
+            "subCategory": "Topwear",
+            "articleType": "Tshirts",
+            "baseColour": "White"
+          }
+        }
+      ]
+    },
+    {
+      "detector": "contradiction",
+      "status": "suspected",
+      "severity": null,
+      "reason": "stated articleType 'Tshirts' but CLIP's top pick is 'Briefs' (stated value ranked 35, margin 22.8)",
+      "fields": [
+        "articleType"
+      ],
+      "max_margin": 22.82,
+      "listings": [
+        {
+          "id": 31252,
+          "title": "Puma Men Dizzy Graphic Green T-shirt",
+          "image_path": "data/images/31252.jpg",
+          "attributes": {
+            "gender": "Men",
+            "masterCategory": "Apparel",
+            "subCategory": "Topwear",
+            "articleType": "Tshirts",
+            "baseColour": "Green"
+          }
+        }
+      ]
+    },
+    {
+      "detector": "contradiction",
+      "status": "suspected",
+      "severity": null,
+      "reason": "stated colour 'Black' but CLIP's top pick is 'Magenta' (stated value ranked 27, margin 12.8); stated articleType 'Tshirts' but CLIP's top pick is 'Briefs' (stated value ranked 35, margin 21.9)",
+      "fields": [
+        "colour",
+        "articleType"
+      ],
+      "max_margin": 21.87,
+      "listings": [
+        {
+          "id": 31284,
+          "title": "Puma Men Fass Black T-shirt",
+          "image_path": "data/images/31284.jpg",
+          "attributes": {
+            "gender": "Men",
+            "masterCategory": "Apparel",
+            "subCategory": "Topwear",
+            "articleType": "Tshirts",
+            "baseColour": "Black"
+          }
+        }
+      ]
+    },
+    {
+      "detector": "contradiction",
+      "status": "suspected",
+      "severity": null,
+      "reason": "stated articleType 'Mufflers' but CLIP's top pick is 'Scarves' (stated value ranked 20, margin 18.8)",
+      "fields": [
+        "articleType"
+      ],
+      "max_margin": 18.84,
+      "listings": [
+        {
+          "id": 19386,
+          "title": "Reid & Taylor Men Check Red Muffler",
+          "image_path": "data/images/19386.jpg",
+          "attributes": {
+            "gender": "Men",
+            "masterCategory": "Accessories",
+            "subCategory": "Mufflers",
+            "articleType": "Mufflers",
+            "baseColour": "Red"
+          }
+        }
+      ]
+    },
+    {
+      "detector": "contradiction",
+      "status": "suspected",
+      "severity": null,
+      "reason": "stated articleType 'Mufflers' but CLIP's top pick is 'Scarves' (stated value ranked 18, margin 17.7)",
+      "fields": [
+        "articleType"
+      ],
+      "max_margin": 17.69,
+      "listings": [
+        {
+          "id": 13811,
+          "title": "Proline Maroon Checked Muffler",
+          "image_path": "data/images/13811.jpg",
+          "attributes": {
+            "gender": "Men",
+            "masterCategory": "Accessories",
+            "subCategory": "Mufflers",
+            "articleType": "Mufflers",
+            "baseColour": "Maroon"
+          }
+        }
+      ]
+    },
+    {
+      "detector": "contradiction",
+      "status": "suspected",
+      "severity": null,
+      "reason": "stated articleType 'Flats' but CLIP's top pick is 'Heels' (stated value ranked 8, margin 17.5)",
+      "fields": [
+        "articleType"
+      ],
+      "max_margin": 17.51,
+      "listings": [
+        {
+          "id": 20781,
+          "title": "Carlton London Women Classy Black Sandals",
+          "image_path": "data/images/20781.jpg",
+          "attributes": {
+            "gender": "Women",
+            "masterCategory": "Footwear",
+            "subCategory": "Shoes",
+            "articleType": "Flats",
+            "baseColour": "Black"
+          }
+        }
+      ]
+    },
+    {
+      "detector": "contradiction",
+      "status": "suspected",
+      "severity": null,
+      "reason": "stated articleType 'Flats' but CLIP's top pick is 'Sports Sandals' (stated value ranked 8, margin 17.5)",
+      "fields": [
+        "articleType"
+      ],
+      "max_margin": 17.48,
+      "listings": [
+        {
+          "id": 17737,
+          "title": "Puma Women Body Train Black Slipper",
+          "image_path": "data/images/17737.jpg",
+          "attributes": {
+            "gender": "Women",
+            "masterCategory": "Footwear",
+            "subCategory": "Shoes",
+            "articleType": "Flats",
+            "baseColour": "Black"
+          }
+        }
+      ]
+    },
+    {
+      "detector": "contradiction",
+      "status": "suspected",
+      "severity": null,
+      "reason": "stated articleType 'Flats' but CLIP's top pick is 'Sandals' (stated value ranked 8, margin 17.3)",
+      "fields": [
+        "articleType"
+      ],
+      "max_margin": 17.34,
+      "listings": [
+        {
+          "id": 47602,
+          "title": "Portia Women Yellow Flats",
+          "image_path": "data/images/47602.jpg",
+          "attributes": {
+            "gender": "Women",
+            "masterCategory": "Footwear",
+            "subCategory": "Shoes",
+            "articleType": "Flats",
+            "baseColour": "Brown"
+          }
+        }
+      ]
+    },
+    {
+      "detector": "contradiction",
+      "status": "suspected",
+      "severity": null,
+      "reason": "stated articleType 'Flats' but CLIP's top pick is 'Sandals' (stated value ranked 8, margin 17.2)",
+      "fields": [
+        "articleType"
+      ],
+      "max_margin": 17.18,
+      "listings": [
+        {
+          "id": 37239,
+          "title": "United Colors of Benetton Women Pink Sandals",
+          "image_path": "data/images/37239.jpg",
+          "attributes": {
+            "gender": "Women",
+            "masterCategory": "Footwear",
+            "subCategory": "Shoes",
+            "articleType": "Flats",
+            "baseColour": "Pink"
+          }
+        }
+      ]
+    },
+    {
+      "detector": "contradiction",
+      "status": "suspected",
+      "severity": null,
+      "reason": "stated articleType 'Mufflers' but CLIP's top pick is 'Stoles' (stated value ranked 22, margin 17.0)",
+      "fields": [
+        "articleType"
+      ],
+      "max_margin": 16.97,
+      "listings": [
+        {
+          "id": 20068,
+          "title": "United Colors of Benetton Men Solid Green Muffler",
+          "image_path": "data/images/20068.jpg",
+          "attributes": {
+            "gender": "Men",
+            "masterCategory": "Accessories",
+            "subCategory": "Mufflers",
+            "articleType": "Mufflers",
+            "baseColour": "Green"
+          }
+        }
+      ]
+    },
+    {
+      "detector": "contradiction",
+      "status": "suspected",
+      "severity": null,
+      "reason": "stated articleType 'Deodorant' but CLIP's top pick is 'Perfume and Body Mist' (stated value ranked 5, margin 16.9)",
+      "fields": [
+        "articleType"
+      ],
+      "max_margin": 16.85,
+      "listings": [
+        {
+          "id": 46627,
+          "title": "Rasasi Women Chastity Deo and Perfume Set",
+          "image_path": "data/images/46627.jpg",
+          "attributes": {
+            "gender": "Women",
+            "masterCategory": "Personal Care",
+            "subCategory": "Fragrance",
+            "articleType": "Deodorant",
+            "baseColour": "Orange"
+          }
+        }
+      ]
+    },
+    {
+      "detector": "contradiction",
+      "status": "suspected",
+      "severity": null,
+      "reason": "stated articleType 'Flats' but CLIP's top pick is 'Sandals' (stated value ranked 8, margin 16.7)",
+      "fields": [
+        "articleType"
+      ],
+      "max_margin": 16.69,
+      "listings": [
+        {
+          "id": 42698,
+          "title": "Rocia Women Black Sandals",
+          "image_path": "data/images/42698.jpg",
+          "attributes": {
+            "gender": "Women",
+            "masterCategory": "Footwear",
+            "subCategory": "Shoes",
+            "articleType": "Flats",
+            "baseColour": "Black"
+          }
+        }
+      ]
+    },
+    {
+      "detector": "contradiction",
+      "status": "suspected",
+      "severity": null,
+      "reason": "stated colour 'Black' but CLIP's top pick is 'Olive' (stated value ranked 16, margin 8.5); stated articleType 'Flats' but CLIP's top pick is 'Sandals' (stated value ranked 8, margin 16.2)",
+      "fields": [
+        "colour",
+        "articleType"
+      ],
+      "max_margin": 16.22,
+      "listings": [
+        {
+          "id": 49594,
+          "title": "Catwalk Women Black Flats",
+          "image_path": "data/images/49594.jpg",
+          "attributes": {
+            "gender": "Women",
+            "masterCategory": "Footwear",
+            "subCategory": "Shoes",
+            "articleType": "Flats",
+            "baseColour": "Black"
+          }
+        }
+      ]
+    },
+    {
+      "detector": "contradiction",
+      "status": "suspected",
+      "severity": null,
+      "reason": "stated articleType 'Flats' but CLIP's top pick is 'Sandals' (stated value ranked 8, margin 16.2)",
+      "fields": [
+        "articleType"
+      ],
+      "max_margin": 16.21,
+      "listings": [
+        {
+          "id": 59052,
+          "title": "Carlton London Women Chocolate Brown and Gold Toned Flats",
+          "image_path": "data/images/59052.jpg",
+          "attributes": {
+            "gender": "Women",
+            "masterCategory": "Footwear",
+            "subCategory": "Shoes",
+            "articleType": "Flats",
+            "baseColour": "Brown"
+          }
+        }
+      ]
+    },
+    {
+      "detector": "contradiction",
+      "status": "suspected",
+      "severity": null,
+      "reason": "stated articleType 'Flats' but CLIP's top pick is 'Sandals' (stated value ranked 8, margin 16.2)",
+      "fields": [
+        "articleType"
+      ],
+      "max_margin": 16.2,
+      "listings": [
+        {
+          "id": 42738,
+          "title": "Rocia Women Gold Toned Wedges",
+          "image_path": "data/images/42738.jpg",
+          "attributes": {
+            "gender": "Women",
+            "masterCategory": "Footwear",
+            "subCategory": "Shoes",
+            "articleType": "Flats",
+            "baseColour": "Gold"
+          }
+        }
+      ]
+    },
+    {
+      "detector": "contradiction",
+      "status": "suspected",
+      "severity": null,
+      "reason": "stated articleType 'Highlighter and Blush' but CLIP's top pick is 'Kajal and Eyeliner' (stated value ranked 13, margin 16.1)",
+      "fields": [
+        "articleType"
+      ],
+      "max_margin": 16.13,
+      "listings": [
+        {
+          "id": 55833,
+          "title": "Colorbar Glamour Radiant Glow 001",
+          "image_path": "data/images/55833.jpg",
+          "attributes": {
+            "gender": "Women",
+            "masterCategory": "Personal Care",
+            "subCategory": "Makeup",
+            "articleType": "Highlighter and Blush",
+            "baseColour": "Skin"
+          }
+        }
+      ]
+    },
+    {
+      "detector": "contradiction",
+      "status": "suspected",
+      "severity": null,
+      "reason": "stated articleType 'Flats' but CLIP's top pick is 'Sandals' (stated value ranked 8, margin 16.1)",
+      "fields": [
+        "articleType"
+      ],
+      "max_margin": 16.07,
+      "listings": [
+        {
+          "id": 53134,
+          "title": "Catwalk Women Brown & Olive Green Flats",
+          "image_path": "data/images/53134.jpg",
+          "attributes": {
+            "gender": "Women",
+            "masterCategory": "Footwear",
+            "subCategory": "Shoes",
+            "articleType": "Flats",
+            "baseColour": "Brown"
+          }
+        }
+      ]
+    },
+    {
+      "detector": "contradiction",
+      "status": "suspected",
+      "severity": null,
+      "reason": "stated articleType 'Flats' but CLIP's top pick is 'Sandals' (stated value ranked 8, margin 15.9)",
+      "fields": [
+        "articleType"
+      ],
+      "max_margin": 15.87,
+      "listings": [
+        {
+          "id": 13542,
+          "title": "Carlton London Women Casual Brown Sandals",
+          "image_path": "data/images/13542.jpg",
+          "attributes": {
+            "gender": "Women",
+            "masterCategory": "Footwear",
+            "subCategory": "Shoes",
+            "articleType": "Flats",
+            "baseColour": "Brown"
+          }
+        }
+      ]
+    },
+    {
+      "detector": "contradiction",
+      "status": "suspected",
+      "severity": null,
+      "reason": "stated articleType 'Flats' but CLIP's top pick is 'Sports Sandals' (stated value ranked 8, margin 15.8)",
+      "fields": [
+        "articleType"
+      ],
+      "max_margin": 15.81,
+      "listings": [
+        {
+          "id": 2627,
+          "title": "Carlton London Women Wedge Silver Sandal",
+          "image_path": "data/images/2627.jpg",
+          "attributes": {
+            "gender": "Women",
+            "masterCategory": "Footwear",
+            "subCategory": "Shoes",
+            "articleType": "Flats",
+            "baseColour": "Silver"
+          }
+        }
+      ]
+    },
+    {
+      "detector": "contradiction",
+      "status": "suspected",
+      "severity": null,
+      "reason": "stated articleType 'Flats' but CLIP's top pick is 'Sandals' (stated value ranked 8, margin 15.8)",
+      "fields": [
+        "articleType"
+      ],
+      "max_margin": 15.8,
+      "listings": [
+        {
+          "id": 45406,
+          "title": "Rocia Women Black Sandals",
+          "image_path": "data/images/45406.jpg",
+          "attributes": {
+            "gender": "Women",
+            "masterCategory": "Footwear",
+            "subCategory": "Shoes",
+            "articleType": "Flats",
+            "baseColour": "Black"
+          }
+        }
+      ]
+    },
+    {
+      "detector": "contradiction",
+      "status": "suspected",
+      "severity": null,
+      "reason": "stated articleType 'Flats' but CLIP's top pick is 'Sandals' (stated value ranked 8, margin 15.7)",
+      "fields": [
+        "articleType"
+      ],
+      "max_margin": 15.73,
+      "listings": [
+        {
+          "id": 47464,
+          "title": "Tiptopp Women Brown Flats",
+          "image_path": "data/images/47464.jpg",
+          "attributes": {
+            "gender": "Women",
+            "masterCategory": "Footwear",
+            "subCategory": "Shoes",
+            "articleType": "Flats",
+            "baseColour": "Brown"
+          }
+        }
+      ]
+    },
+    {
+      "detector": "contradiction",
+      "status": "suspected",
+      "severity": null,
+      "reason": "stated articleType 'Flats' but CLIP's top pick is 'Sandals' (stated value ranked 8, margin 15.6)",
+      "fields": [
+        "articleType"
+      ],
+      "max_margin": 15.59,
+      "listings": [
+        {
+          "id": 16998,
+          "title": "Rocia Women Beige Flats",
+          "image_path": "data/images/16998.jpg",
+          "attributes": {
+            "gender": "Women",
+            "masterCategory": "Footwear",
+            "subCategory": "Shoes",
+            "articleType": "Flats",
+            "baseColour": "Beige"
+          }
+        }
+      ]
+    },
+    {
+      "detector": "contradiction",
+      "status": "suspected",
+      "severity": null,
+      "reason": "stated articleType 'Flats' but CLIP's top pick is 'Sandals' (stated value ranked 8, margin 15.5)",
+      "fields": [
+        "articleType"
+      ],
+      "max_margin": 15.52,
+      "listings": [
+        {
+          "id": 10282,
+          "title": "Clarks Women Spice Pat Black Flats",
+          "image_path": "data/images/10282.jpg",
+          "attributes": {
+            "gender": "Women",
+            "masterCategory": "Footwear",
+            "subCategory": "Shoes",
+            "articleType": "Flats",
+            "baseColour": "Black"
+          }
+        }
+      ]
+    },
+    {
+      "detector": "contradiction",
+      "status": "suspected",
+      "severity": null,
+      "reason": "stated articleType 'Flats' but CLIP's top pick is 'Sandals' (stated value ranked 8, margin 15.5)",
+      "fields": [
+        "articleType"
+      ],
+      "max_margin": 15.45,
+      "listings": [
+        {
+          "id": 59437,
+          "title": "Grendha Women Pink Joia Chigana Flats",
+          "image_path": "data/images/59437.jpg",
+          "attributes": {
+            "gender": "Women",
+            "masterCategory": "Footwear",
+            "subCategory": "Shoes",
+            "articleType": "Flats",
+            "baseColour": "Pink"
+          }
+        }
+      ]
+    },
+    {
+      "detector": "contradiction",
+      "status": "suspected",
+      "severity": null,
+      "reason": "stated articleType 'Flats' but CLIP's top pick is 'Formal Shoes' (stated value ranked 7, margin 15.4)",
+      "fields": [
+        "articleType"
+      ],
+      "max_margin": 15.4,
+      "listings": [
+        {
+          "id": 19030,
+          "title": "Catwalk Women Black Shoes",
+          "image_path": "data/images/19030.jpg",
+          "attributes": {
+            "gender": "Women",
+            "masterCategory": "Footwear",
+            "subCategory": "Shoes",
+            "articleType": "Flats",
+            "baseColour": "Black"
+          }
+        }
+      ]
+    },
+    {
+      "detector": "contradiction",
+      "status": "suspected",
+      "severity": null,
+      "reason": "stated articleType 'Flats' but CLIP's top pick is 'Formal Shoes' (stated value ranked 8, margin 15.4)",
+      "fields": [
+        "articleType"
+      ],
+      "max_margin": 15.38,
+      "listings": [
+        {
+          "id": 34069,
+          "title": "Clarks Women Black Leather Flat Shoes",
+          "image_path": "data/images/34069.jpg",
+          "attributes": {
+            "gender": "Women",
+            "masterCategory": "Footwear",
+            "subCategory": "Shoes",
+            "articleType": "Flats",
+            "baseColour": "Black"
+          }
+        }
+      ]
+    },
+    {
+      "detector": "contradiction",
+      "status": "suspected",
+      "severity": null,
+      "reason": "stated articleType 'Flats' but CLIP's top pick is 'Heels' (stated value ranked 8, margin 15.4)",
+      "fields": [
+        "articleType"
+      ],
+      "max_margin": 15.37,
+      "listings": [
+        {
+          "id": 17001,
+          "title": "Rocia Women Purple Heels",
+          "image_path": "data/images/17001.jpg",
+          "attributes": {
+            "gender": "Women",
+            "masterCategory": "Footwear",
+            "subCategory": "Shoes",
+            "articleType": "Flats",
+            "baseColour": "Purple"
+          }
+        }
+      ]
+    },
+    {
+      "detector": "contradiction",
+      "status": "suspected",
+      "severity": null,
+      "reason": "stated articleType 'Mufflers' but CLIP's top pick is 'Scarves' (stated value ranked 9, margin 15.1)",
+      "fields": [
+        "articleType"
+      ],
+      "max_margin": 15.1,
+      "listings": [
+        {
+          "id": 24869,
+          "title": "Reid & Taylor Men Assorted Check Muffler",
+          "image_path": "data/images/24869.jpg",
+          "attributes": {
+            "gender": "Men",
+            "masterCategory": "Accessories",
+            "subCategory": "Mufflers",
+            "articleType": "Mufflers",
+            "baseColour": "Blue"
+          }
+        }
+      ]
+    },
+    {
+      "detector": "contradiction",
+      "status": "suspected",
+      "severity": null,
+      "reason": "stated articleType 'Flats' but CLIP's top pick is 'Sandals' (stated value ranked 8, margin 15.1)",
+      "fields": [
+        "articleType"
+      ],
+      "max_margin": 15.08,
+      "listings": [
+        {
+          "id": 56405,
+          "title": "Rocia Women Black Sandals",
+          "image_path": "data/images/56405.jpg",
+          "attributes": {
+            "gender": "Women",
+            "masterCategory": "Footwear",
+            "subCategory": "Shoes",
+            "articleType": "Flats",
+            "baseColour": "Black"
+          }
+        }
+      ]
+    },
+    {
+      "detector": "contradiction",
+      "status": "suspected",
+      "severity": null,
+      "reason": "stated articleType 'Flats' but CLIP's top pick is 'Sandals' (stated value ranked 8, margin 15.0)",
+      "fields": [
+        "articleType"
+      ],
+      "max_margin": 15.04,
+      "listings": [
+        {
+          "id": 42717,
+          "title": "Rocia Women Black Sandals",
+          "image_path": "data/images/42717.jpg",
+          "attributes": {
+            "gender": "Women",
+            "masterCategory": "Footwear",
+            "subCategory": "Shoes",
+            "articleType": "Flats",
+            "baseColour": "Black"
+          }
+        }
+      ]
+    },
+    {
+      "detector": "contradiction",
+      "status": "suspected",
+      "severity": null,
+      "reason": "stated articleType 'Flats' but CLIP's top pick is 'Sandals' (stated value ranked 8, margin 15.0)",
+      "fields": [
+        "articleType"
+      ],
+      "max_margin": 15.0,
+      "listings": [
+        {
+          "id": 51245,
+          "title": "Clarks Women Purple & Brown Surf Legend Sandals",
+          "image_path": "data/images/51245.jpg",
+          "attributes": {
+            "gender": "Women",
+            "masterCategory": "Footwear",
+            "subCategory": "Shoes",
+            "articleType": "Flats",
+            "baseColour": "Purple"
+          }
+        }
+      ]
+    },
+    {
+      "detector": "contradiction",
+      "status": "suspected",
+      "severity": null,
+      "reason": "stated articleType 'Flats' but CLIP's top pick is 'Heels' (stated value ranked 8, margin 14.9)",
+      "fields": [
+        "articleType"
+      ],
+      "max_margin": 14.93,
+      "listings": [
+        {
+          "id": 58488,
+          "title": "Senorita Women Black Heels",
+          "image_path": "data/images/58488.jpg",
+          "attributes": {
+            "gender": "Women",
+            "masterCategory": "Footwear",
+            "subCategory": "Shoes",
+            "articleType": "Flats",
+            "baseColour": "Black"
+          }
+        }
+      ]
+    },
+    {
+      "detector": "contradiction",
+      "status": "suspected",
+      "severity": null,
+      "reason": "stated articleType 'Flats' but CLIP's top pick is 'Sandals' (stated value ranked 8, margin 14.9)",
+      "fields": [
+        "articleType"
+      ],
+      "max_margin": 14.92,
+      "listings": [
+        {
+          "id": 47584,
+          "title": "Portia Women Silver Flats",
+          "image_path": "data/images/47584.jpg",
+          "attributes": {
+            "gender": "Women",
+            "masterCategory": "Footwear",
+            "subCategory": "Shoes",
+            "articleType": "Flats",
+            "baseColour": "Brown"
+          }
+        }
+      ]
+    },
+    {
+      "detector": "contradiction",
+      "status": "suspected",
+      "severity": null,
+      "reason": "stated articleType 'Flats' but CLIP's top pick is 'Sandals' (stated value ranked 8, margin 14.9)",
+      "fields": [
+        "articleType"
+      ],
+      "max_margin": 14.91,
+      "listings": [
+        {
+          "id": 10284,
+          "title": "Clarks Women Leather White Flats",
+          "image_path": "data/images/10284.jpg",
+          "attributes": {
+            "gender": "Women",
+            "masterCategory": "Footwear",
+            "subCategory": "Shoes",
+            "articleType": "Flats",
+            "baseColour": "White"
+          }
+        }
+      ]
+    },
+    {
+      "detector": "contradiction",
+      "status": "suspected",
+      "severity": null,
+      "reason": "stated articleType 'Flats' but CLIP's top pick is 'Sandals' (stated value ranked 8, margin 14.9)",
+      "fields": [
+        "articleType"
+      ],
+      "max_margin": 14.9,
+      "listings": [
+        {
+          "id": 42730,
+          "title": "Rocia Women Golden Sandals",
+          "image_path": "data/images/42730.jpg",
+          "attributes": {
+            "gender": "Women",
+            "masterCategory": "Footwear",
+            "subCategory": "Shoes",
+            "articleType": "Flats",
+            "baseColour": "Gold"
+          }
+        }
+      ]
+    },
+    {
+      "detector": "contradiction",
+      "status": "suspected",
+      "severity": null,
+      "reason": "stated articleType 'Flats' but CLIP's top pick is 'Sandals' (stated value ranked 8, margin 14.9)",
+      "fields": [
+        "articleType"
+      ],
+      "max_margin": 14.89,
+      "listings": [
+        {
+          "id": 42703,
+          "title": "Rocia Women Black & White Sandals",
+          "image_path": "data/images/42703.jpg",
+          "attributes": {
+            "gender": "Women",
+            "masterCategory": "Footwear",
+            "subCategory": "Shoes",
+            "articleType": "Flats",
+            "baseColour": "Black"
+          }
+        }
+      ]
+    },
+    {
+      "detector": "contradiction",
+      "status": "suspected",
+      "severity": null,
+      "reason": "stated articleType 'Flats' but CLIP's top pick is 'Sandals' (stated value ranked 8, margin 14.7)",
+      "fields": [
+        "articleType"
+      ],
+      "max_margin": 14.68,
+      "listings": [
+        {
+          "id": 42690,
+          "title": "Rocia Women Bronze Sandals",
+          "image_path": "data/images/42690.jpg",
+          "attributes": {
+            "gender": "Women",
+            "masterCategory": "Footwear",
+            "subCategory": "Shoes",
+            "articleType": "Flats",
+            "baseColour": "Bronze"
+          }
+        }
+      ]
+    },
+    {
+      "detector": "contradiction",
+      "status": "suspected",
+      "severity": null,
+      "reason": "stated articleType 'Flats' but CLIP's top pick is 'Sandals' (stated value ranked 8, margin 14.5)",
+      "fields": [
+        "articleType"
+      ],
+      "max_margin": 14.53,
+      "listings": [
+        {
+          "id": 26172,
+          "title": "Rocia Women Metallic Casual Sandals",
+          "image_path": "data/images/26172.jpg",
+          "attributes": {
+            "gender": "Women",
+            "masterCategory": "Footwear",
+            "subCategory": "Shoes",
+            "articleType": "Flats",
+            "baseColour": "Silver"
+          }
+        }
+      ]
+    },
+    {
+      "detector": "contradiction",
+      "status": "suspected",
+      "severity": null,
+      "reason": "stated articleType 'Flats' but CLIP's top pick is 'Casual Shoes' (stated value ranked 8, margin 14.5)",
+      "fields": [
+        "articleType"
+      ],
+      "max_margin": 14.48,
+      "listings": [
+        {
+          "id": 18551,
+          "title": "Catwalk Women Brown Casual Shoe",
+          "image_path": "data/images/18551.jpg",
+          "attributes": {
+            "gender": "Women",
+            "masterCategory": "Footwear",
+            "subCategory": "Shoes",
+            "articleType": "Flats",
+            "baseColour": "Brown"
+          }
+        }
+      ]
+    },
+    {
+      "detector": "contradiction",
+      "status": "suspected",
+      "severity": null,
+      "reason": "stated articleType 'Flats' but CLIP's top pick is 'Flip Flops' (stated value ranked 8, margin 14.5)",
+      "fields": [
+        "articleType"
+      ],
+      "max_margin": 14.47,
+      "listings": [
+        {
+          "id": 45388,
+          "title": "Rocia Women Bronze Flats",
+          "image_path": "data/images/45388.jpg",
+          "attributes": {
+            "gender": "Women",
+            "masterCategory": "Footwear",
+            "subCategory": "Shoes",
+            "articleType": "Flats",
+            "baseColour": "Bronze"
+          }
+        }
+      ]
+    },
+    {
+      "detector": "contradiction",
+      "status": "suspected",
+      "severity": null,
+      "reason": "stated articleType 'Flats' but CLIP's top pick is 'Sandals' (stated value ranked 8, margin 14.4)",
+      "fields": [
+        "articleType"
+      ],
+      "max_margin": 14.36,
+      "listings": [
+        {
+          "id": 41741,
+          "title": "Catwalk Women Brown Flats",
+          "image_path": "data/images/41741.jpg",
+          "attributes": {
+            "gender": "Women",
+            "masterCategory": "Footwear",
+            "subCategory": "Shoes",
+            "articleType": "Flats",
+            "baseColour": "Brown"
+          }
+        }
+      ]
+    },
+    {
+      "detector": "contradiction",
+      "status": "suspected",
+      "severity": null,
+      "reason": "stated colour 'Blue' but CLIP's top pick is 'Maroon' (stated value ranked 25, margin 12.4)",
+      "fields": [
+        "colour"
+      ],
+      "max_margin": 12.44,
+      "listings": [
+        {
+          "id": 19934,
+          "title": "Reid & Taylor Men Formal Blue Tie+Cufflink+Pocket square - Combo Pack",
+          "image_path": "data/images/19934.jpg",
+          "attributes": {
+            "gender": "Men",
+            "masterCategory": "Accessories",
+            "subCategory": "Accessories",
+            "articleType": "Accessory Gift Set",
+            "baseColour": "Blue"
+          }
+        }
+      ]
+    },
+    {
+      "detector": "contradiction",
+      "status": "suspected",
+      "severity": null,
+      "reason": "stated colour 'Grey' but CLIP's top pick is 'Yellow' (stated value ranked 20, margin 11.8)",
+      "fields": [
+        "colour"
+      ],
+      "max_margin": 11.76,
+      "listings": [
+        {
+          "id": 6320,
+          "title": "UCB Men Small Checks Yellow Shirt",
+          "image_path": "data/images/6320.jpg",
+          "attributes": {
+            "gender": "Men",
+            "masterCategory": "Apparel",
+            "subCategory": "Topwear",
+            "articleType": "Shirts",
+            "baseColour": "Grey"
+          }
+        }
+      ]
+    },
+    {
+      "detector": "contradiction",
+      "status": "suspected",
+      "severity": null,
+      "reason": "stated colour 'Navy Blue' but CLIP's top pick is 'Grey Melange' (stated value ranked 11, margin 11.8)",
+      "fields": [
+        "colour"
+      ],
+      "max_margin": 11.76,
+      "listings": [
+        {
+          "id": 50470,
+          "title": "Chromozome Men Navy Blue Trunks",
+          "image_path": "data/images/50470.jpg",
+          "attributes": {
+            "gender": "Men",
+            "masterCategory": "Apparel",
+            "subCategory": "Innerwear",
+            "articleType": "Trunk",
+            "baseColour": "Navy Blue"
+          }
+        }
+      ]
+    },
+    {
+      "detector": "contradiction",
+      "status": "suspected",
+      "severity": null,
+      "reason": "stated colour 'Black' but CLIP's top pick is 'Beige' (stated value ranked 30, margin 11.0)",
+      "fields": [
+        "colour"
+      ],
+      "max_margin": 11.01,
+      "listings": [
+        {
+          "id": 4227,
+          "title": "Probase Men's On Stage Black T-shirt",
+          "image_path": "data/images/4227.jpg",
+          "attributes": {
+            "gender": "Men",
+            "masterCategory": "Apparel",
+            "subCategory": "Topwear",
+            "articleType": "Tshirts",
+            "baseColour": "Black"
+          }
+        }
+      ]
+    },
+    {
+      "detector": "contradiction",
+      "status": "suspected",
+      "severity": null,
+      "reason": "stated colour 'Red' but CLIP's top pick is 'Teal' (stated value ranked 32, margin 10.6)",
+      "fields": [
+        "colour"
+      ],
+      "max_margin": 10.6,
+      "listings": [
+        {
+          "id": 5127,
+          "title": "Wrangler Women Holly Checks Shirt",
+          "image_path": "data/images/5127.jpg",
+          "attributes": {
+            "gender": "Women",
+            "masterCategory": "Apparel",
+            "subCategory": "Topwear",
+            "articleType": "Shirts",
+            "baseColour": "Red"
+          }
+        }
+      ]
+    },
+    {
+      "detector": "contradiction",
+      "status": "suspected",
+      "severity": null,
+      "reason": "stated colour 'Black' but CLIP's top pick is 'Mustard' (stated value ranked 22, margin 10.4)",
+      "fields": [
+        "colour"
+      ],
+      "max_margin": 10.41,
+      "listings": [
+        {
+          "id": 34999,
+          "title": "Fabindia Women Black & Mustard Stole",
+          "image_path": "data/images/34999.jpg",
+          "attributes": {
+            "gender": "Women",
+            "masterCategory": "Accessories",
+            "subCategory": "Stoles",
+            "articleType": "Stoles",
+            "baseColour": "Black"
+          }
+        }
+      ]
+    },
+    {
+      "detector": "contradiction",
+      "status": "suspected",
+      "severity": null,
+      "reason": "stated colour 'Steel' but CLIP's top pick is 'Teal' (stated value ranked 7, margin 10.3)",
+      "fields": [
+        "colour"
+      ],
+      "max_margin": 10.28,
+      "listings": [
+        {
+          "id": 11213,
+          "title": "Esprit Women Snake Turqouise Steel Watches",
+          "image_path": "data/images/11213.jpg",
+          "attributes": {
+            "gender": "Women",
+            "masterCategory": "Accessories",
+            "subCategory": "Watches",
+            "articleType": "Watches",
+            "baseColour": "Steel"
+          }
+        }
+      ]
+    },
+    {
+      "detector": "contradiction",
+      "status": "suspected",
+      "severity": null,
+      "reason": "stated colour 'Blue' but CLIP's top pick is 'Olive' (stated value ranked 14, margin 10.3)",
+      "fields": [
+        "colour"
+      ],
+      "max_margin": 10.26,
+      "listings": [
+        {
+          "id": 37737,
+          "title": "John Players Men Blue & Yellow Check Shirt",
+          "image_path": "data/images/37737.jpg",
+          "attributes": {
+            "gender": "Men",
+            "masterCategory": "Apparel",
+            "subCategory": "Topwear",
+            "articleType": "Shirts",
+            "baseColour": "Blue"
+          }
+        }
+      ]
+    },
+    {
+      "detector": "contradiction",
+      "status": "suspected",
+      "severity": null,
+      "reason": "stated colour 'Black' but CLIP's top pick is 'Navy Blue' (stated value ranked 24, margin 10.3)",
+      "fields": [
+        "colour"
+      ],
+      "max_margin": 10.26,
+      "listings": [
+        {
+          "id": 17436,
+          "title": "CASIO ENTICER Men Black Dial Analogue Watch A390",
+          "image_path": "data/images/17436.jpg",
+          "attributes": {
+            "gender": "Men",
+            "masterCategory": "Accessories",
+            "subCategory": "Watches",
+            "articleType": "Watches",
+            "baseColour": "Black"
+          }
+        }
+      ]
+    },
+    {
+      "detector": "contradiction",
+      "status": "suspected",
+      "severity": null,
+      "reason": "stated colour 'Blue' but CLIP's top pick is 'Brown' (stated value ranked 21, margin 10.3)",
+      "fields": [
+        "colour"
+      ],
+      "max_margin": 10.25,
+      "listings": [
+        {
+          "id": 6712,
+          "title": "Locomotive Men's Round Neck Blue T-shirt",
+          "image_path": "data/images/6712.jpg",
+          "attributes": {
+            "gender": "Men",
+            "masterCategory": "Apparel",
+            "subCategory": "Topwear",
+            "articleType": "Tshirts",
+            "baseColour": "Blue"
+          }
+        }
+      ]
+    },
+    {
+      "detector": "contradiction",
+      "status": "suspected",
+      "severity": null,
+      "reason": "stated colour 'White' but CLIP's top pick is 'Pink' (stated value ranked 16, margin 10.2)",
+      "fields": [
+        "colour"
+      ],
+      "max_margin": 10.2,
+      "listings": [
+        {
+          "id": 15578,
+          "title": "Indigo Nation Men Check White Shirts",
+          "image_path": "data/images/15578.jpg",
+          "attributes": {
+            "gender": "Men",
+            "masterCategory": "Apparel",
+            "subCategory": "Topwear",
+            "articleType": "Shirts",
+            "baseColour": "White"
+          }
+        }
+      ]
+    },
+    {
+      "detector": "contradiction",
+      "status": "suspected",
+      "severity": null,
+      "reason": "stated colour 'Red' but CLIP's top pick is 'Olive' (stated value ranked 27, margin 10.1)",
+      "fields": [
+        "colour"
+      ],
+      "max_margin": 10.11,
+      "listings": [
+        {
+          "id": 30927,
+          "title": "Fabindia Women Red Ghera Crinkle Skirt",
+          "image_path": "data/images/30927.jpg",
+          "attributes": {
+            "gender": "Women",
+            "masterCategory": "Apparel",
+            "subCategory": "Bottomwear",
+            "articleType": "Skirts",
+            "baseColour": "Red"
+          }
+        }
+      ]
+    },
+    {
+      "detector": "contradiction",
+      "status": "suspected",
+      "severity": null,
+      "reason": "stated colour 'Black' but CLIP's top pick is 'Grey Melange' (stated value ranked 18, margin 9.7)",
+      "fields": [
+        "colour"
+      ],
+      "max_margin": 9.72,
+      "listings": [
+        {
+          "id": 23186,
+          "title": "Black Coffee Men Grey and Black Shirt",
+          "image_path": "data/images/23186.jpg",
+          "attributes": {
+            "gender": "Men",
+            "masterCategory": "Apparel",
+            "subCategory": "Topwear",
+            "articleType": "Shirts",
+            "baseColour": "Black"
+          }
+        }
+      ]
+    },
+    {
+      "detector": "contradiction",
+      "status": "suspected",
+      "severity": null,
+      "reason": "stated colour 'Black' but CLIP's top pick is 'Green' (stated value ranked 10, margin 9.7)",
+      "fields": [
+        "colour"
+      ],
+      "max_margin": 9.68,
+      "listings": [
+        {
+          "id": 12809,
+          "title": "Nike Men Hood Black Jacket",
+          "image_path": "data/images/12809.jpg",
+          "attributes": {
+            "gender": "Men",
+            "masterCategory": "Apparel",
+            "subCategory": "Topwear",
+            "articleType": "Jackets",
+            "baseColour": "Black"
+          }
+        }
+      ]
+    },
+    {
+      "detector": "contradiction",
+      "status": "suspected",
+      "severity": null,
+      "reason": "stated colour 'Green' but CLIP's top pick is 'Blue' (stated value ranked 21, margin 9.6)",
+      "fields": [
+        "colour"
+      ],
+      "max_margin": 9.62,
+      "listings": [
+        {
+          "id": 46955,
+          "title": "York Women Miss 20th Century Perfume",
+          "image_path": "data/images/46955.jpg",
+          "attributes": {
+            "gender": "Women",
+            "masterCategory": "Personal Care",
+            "subCategory": "Fragrance",
+            "articleType": "Perfume and Body Mist",
+            "baseColour": "Green"
+          }
+        }
+      ]
+    },
+    {
+      "detector": "contradiction",
+      "status": "suspected",
+      "severity": null,
+      "reason": "stated colour 'Purple' but CLIP's top pick is 'Navy Blue' (stated value ranked 9, margin 9.5)",
+      "fields": [
+        "colour"
+      ],
+      "max_margin": 9.54,
+      "listings": [
+        {
+          "id": 58395,
+          "title": "Locomotive Men Purple Shirt",
+          "image_path": "data/images/58395.jpg",
+          "attributes": {
+            "gender": "Men",
+            "masterCategory": "Apparel",
+            "subCategory": "Topwear",
+            "articleType": "Shirts",
+            "baseColour": "Purple"
+          }
+        }
+      ]
+    },
+    {
+      "detector": "contradiction",
+      "status": "suspected",
+      "severity": null,
+      "reason": "stated colour 'Blue' but CLIP's top pick is 'Grey Melange' (stated value ranked 13, margin 9.4)",
+      "fields": [
+        "colour"
+      ],
+      "max_margin": 9.44,
+      "listings": [
+        {
+          "id": 54804,
+          "title": "Ivory Tag Checkered Out Blue Handbag",
+          "image_path": "data/images/54804.jpg",
+          "attributes": {
+            "gender": "Women",
+            "masterCategory": "Accessories",
+            "subCategory": "Bags",
+            "articleType": "Handbags",
+            "baseColour": "Blue"
+          }
+        }
+      ]
+    },
+    {
+      "detector": "contradiction",
+      "status": "suspected",
+      "severity": null,
+      "reason": "stated colour 'Purple' but CLIP's top pick is 'Navy Blue' (stated value ranked 5, margin 9.4)",
+      "fields": [
+        "colour"
+      ],
+      "max_margin": 9.41,
+      "listings": [
+        {
+          "id": 42891,
+          "title": "French Connection Women Purple Sling Bag",
+          "image_path": "data/images/42891.jpg",
+          "attributes": {
+            "gender": "Women",
+            "masterCategory": "Accessories",
+            "subCategory": "Bags",
+            "articleType": "Handbags",
+            "baseColour": "Purple"
+          }
+        }
+      ]
+    },
+    {
+      "detector": "contradiction",
+      "status": "suspected",
+      "severity": null,
+      "reason": "stated colour 'Black' but CLIP's top pick is 'Charcoal' (stated value ranked 15, margin 9.4)",
+      "fields": [
+        "colour"
+      ],
+      "max_margin": 9.4,
+      "listings": [
+        {
+          "id": 16992,
+          "title": "Puma Women Dizzy Black Belt",
+          "image_path": "data/images/16992.jpg",
+          "attributes": {
+            "gender": "Women",
+            "masterCategory": "Accessories",
+            "subCategory": "Belts",
+            "articleType": "Belts",
+            "baseColour": "Black"
+          }
+        }
+      ]
+    },
+    {
+      "detector": "contradiction",
+      "status": "suspected",
+      "severity": null,
+      "reason": "stated colour 'Blue' but CLIP's top pick is 'Grey Melange' (stated value ranked 16, margin 9.3)",
+      "fields": [
+        "colour"
+      ],
+      "max_margin": 9.32,
+      "listings": [
+        {
+          "id": 2895,
+          "title": "Catwalk Women Heeled Black Silver Strap Heels",
+          "image_path": "data/images/2895.jpg",
+          "attributes": {
+            "gender": "Women",
+            "masterCategory": "Footwear",
+            "subCategory": "Shoes",
+            "articleType": "Heels",
+            "baseColour": "Blue"
+          }
+        }
+      ]
+    },
+    {
+      "detector": "contradiction",
+      "status": "suspected",
+      "severity": null,
+      "reason": "stated colour 'White' but CLIP's top pick is 'Lavender' (stated value ranked 5, margin 9.3)",
+      "fields": [
+        "colour"
+      ],
+      "max_margin": 9.31,
+      "listings": [
+        {
+          "id": 29503,
+          "title": "Giordano Women White Dial Watch",
+          "image_path": "data/images/29503.jpg",
+          "attributes": {
+            "gender": "Women",
+            "masterCategory": "Accessories",
+            "subCategory": "Watches",
+            "articleType": "Watches",
+            "baseColour": "White"
+          }
+        }
+      ]
+    },
+    {
+      "detector": "contradiction",
+      "status": "suspected",
+      "severity": null,
+      "reason": "stated colour 'Silver' but CLIP's top pick is 'Magenta' (stated value ranked 11, margin 9.2)",
+      "fields": [
+        "colour"
+      ],
+      "max_margin": 9.18,
+      "listings": [
+        {
+          "id": 37471,
+          "title": "Esprit Women Silver Dial Watch",
+          "image_path": "data/images/37471.jpg",
+          "attributes": {
+            "gender": "Women",
+            "masterCategory": "Accessories",
+            "subCategory": "Watches",
+            "articleType": "Watches",
+            "baseColour": "Silver"
+          }
+        }
+      ]
+    },
+    {
+      "detector": "contradiction",
+      "status": "suspected",
+      "severity": null,
+      "reason": "stated colour 'Black' but CLIP's top pick is 'Khaki' (stated value ranked 17, margin 9.1)",
+      "fields": [
+        "colour"
+      ],
+      "max_margin": 9.06,
+      "listings": [
+        {
+          "id": 5572,
+          "title": "ADIDAS Men's Coleman Khaki Shoe",
+          "image_path": "data/images/5572.jpg",
+          "attributes": {
+            "gender": "Men",
+            "masterCategory": "Footwear",
+            "subCategory": "Shoes",
+            "articleType": "Sports Shoes",
+            "baseColour": "Black"
+          }
+        }
+      ]
+    },
+    {
+      "detector": "contradiction",
+      "status": "suspected",
+      "severity": null,
+      "reason": "stated colour 'Red' but CLIP's top pick is 'Pink' (stated value ranked 15, margin 9.1)",
+      "fields": [
+        "colour"
+      ],
+      "max_margin": 9.06,
+      "listings": [
+        {
+          "id": 13748,
+          "title": "Belmonte Men Check Red Shirts",
+          "image_path": "data/images/13748.jpg",
+          "attributes": {
+            "gender": "Men",
+            "masterCategory": "Apparel",
+            "subCategory": "Topwear",
+            "articleType": "Shirts",
+            "baseColour": "Red"
+          }
+        }
+      ]
+    },
+    {
+      "detector": "contradiction",
+      "status": "suspected",
+      "severity": null,
+      "reason": "stated colour 'Blue' but CLIP's top pick is 'Grey Melange' (stated value ranked 12, margin 9.0)",
+      "fields": [
+        "colour"
+      ],
+      "max_margin": 8.95,
+      "listings": [
+        {
+          "id": 30785,
+          "title": "Fabindia Men Printed Blue Kurta",
+          "image_path": "data/images/30785.jpg",
+          "attributes": {
+            "gender": "Men",
+            "masterCategory": "Apparel",
+            "subCategory": "Topwear",
+            "articleType": "Kurtas",
+            "baseColour": "Blue"
+          }
+        }
+      ]
+    },
+    {
+      "detector": "contradiction",
+      "status": "suspected",
+      "severity": null,
+      "reason": "stated colour 'Black' but CLIP's top pick is 'Lavender' (stated value ranked 18, margin 8.9)",
+      "fields": [
+        "colour"
+      ],
+      "max_margin": 8.93,
+      "listings": [
+        {
+          "id": 43160,
+          "title": "Fastrack Women Black Dial Watch",
+          "image_path": "data/images/43160.jpg",
+          "attributes": {
+            "gender": "Women",
+            "masterCategory": "Accessories",
+            "subCategory": "Watches",
+            "articleType": "Watches",
+            "baseColour": "Black"
+          }
+        }
+      ]
+    },
+    {
+      "detector": "contradiction",
+      "status": "suspected",
+      "severity": null,
+      "reason": "stated colour 'Blue' but CLIP's top pick is 'Silver' (stated value ranked 19, margin 8.9)",
+      "fields": [
+        "colour"
+      ],
+      "max_margin": 8.9,
+      "listings": [
+        {
+          "id": 14476,
+          "title": "Enroute Women Steelblue Heels",
+          "image_path": "data/images/14476.jpg",
+          "attributes": {
+            "gender": "Women",
+            "masterCategory": "Footwear",
+            "subCategory": "Shoes",
+            "articleType": "Heels",
+            "baseColour": "Blue"
+          }
+        }
+      ]
+    },
+    {
+      "detector": "contradiction",
+      "status": "suspected",
+      "severity": null,
+      "reason": "stated colour 'Black' but CLIP's top pick is 'Grey Melange' (stated value ranked 20, margin 8.9)",
+      "fields": [
+        "colour"
+      ],
+      "max_margin": 8.86,
+      "listings": [
+        {
+          "id": 26059,
+          "title": "John Miller Men Gingham Black Shirt",
+          "image_path": "data/images/26059.jpg",
+          "attributes": {
+            "gender": "Men",
+            "masterCategory": "Apparel",
+            "subCategory": "Topwear",
+            "articleType": "Shirts",
+            "baseColour": "Black"
+          }
+        }
+      ]
+    },
+    {
+      "detector": "contradiction",
+      "status": "suspected",
+      "severity": null,
+      "reason": "stated colour 'Green' but CLIP's top pick is 'Teal' (stated value ranked 4, margin 8.8)",
+      "fields": [
+        "colour"
+      ],
+      "max_margin": 8.84,
+      "listings": [
+        {
+          "id": 26888,
+          "title": "Jealous 21 Women Printed Green Top",
+          "image_path": "data/images/26888.jpg",
+          "attributes": {
+            "gender": "Women",
+            "masterCategory": "Apparel",
+            "subCategory": "Topwear",
+            "articleType": "Tops",
+            "baseColour": "Green"
+          }
+        }
+      ]
+    },
+    {
+      "detector": "contradiction",
+      "status": "suspected",
+      "severity": null,
+      "reason": "stated colour 'Brown' but CLIP's top pick is 'Teal' (stated value ranked 7, margin 8.8)",
+      "fields": [
+        "colour"
+      ],
+      "max_margin": 8.81,
+      "listings": [
+        {
+          "id": 4791,
+          "title": "ADIDAS Men's Sky Ball Green T-shirt",
+          "image_path": "data/images/4791.jpg",
+          "attributes": {
+            "gender": "Men",
+            "masterCategory": "Apparel",
+            "subCategory": "Topwear",
+            "articleType": "Tshirts",
+            "baseColour": "Brown"
+          }
+        }
+      ]
+    },
+    {
+      "detector": "contradiction",
+      "status": "suspected",
+      "severity": null,
+      "reason": "stated colour 'Black' but CLIP's top pick is 'Orange' (stated value ranked 10, margin 8.8)",
+      "fields": [
+        "colour"
+      ],
+      "max_margin": 8.8,
+      "listings": [
+        {
+          "id": 22945,
+          "title": "Fastrack Unisex Black Dial Watch 9915PP03",
+          "image_path": "data/images/22945.jpg",
+          "attributes": {
+            "gender": "Unisex",
+            "masterCategory": "Accessories",
+            "subCategory": "Watches",
+            "articleType": "Watches",
+            "baseColour": "Black"
+          }
+        }
+      ]
+    },
+    {
+      "detector": "contradiction",
+      "status": "suspected",
+      "severity": null,
+      "reason": "stated colour 'Red' but CLIP's top pick is 'Peach' (stated value ranked 25, margin 8.8)",
+      "fields": [
+        "colour"
+      ],
+      "max_margin": 8.77,
+      "listings": [
+        {
+          "id": 34947,
+          "title": "Fabindia Women Printed Red Dupatta",
+          "image_path": "data/images/34947.jpg",
+          "attributes": {
+            "gender": "Women",
+            "masterCategory": "Apparel",
+            "subCategory": "Topwear",
+            "articleType": "Dupatta",
+            "baseColour": "Red"
+          }
+        }
+      ]
+    },
+    {
+      "detector": "contradiction",
+      "status": "suspected",
+      "severity": null,
+      "reason": "stated colour 'Red' but CLIP's top pick is 'Peach' (stated value ranked 23, margin 8.8)",
+      "fields": [
+        "colour"
+      ],
+      "max_margin": 8.77,
+      "listings": [
+        {
+          "id": 34907,
+          "title": "Fabindia Red Hand Printed Kota Dupatta",
+          "image_path": "data/images/34907.jpg",
+          "attributes": {
+            "gender": "Women",
+            "masterCategory": "Apparel",
+            "subCategory": "Topwear",
+            "articleType": "Dupatta",
+            "baseColour": "Red"
+          }
+        }
+      ]
+    },
+    {
+      "detector": "contradiction",
+      "status": "suspected",
+      "severity": null,
+      "reason": "stated colour 'Black' but CLIP's top pick is 'Bronze' (stated value ranked 24, margin 8.7)",
+      "fields": [
+        "colour"
+      ],
+      "max_margin": 8.72,
+      "listings": [
+        {
+          "id": 48200,
+          "title": "United Colors of Benetton Men Black Sunglasses",
+          "image_path": "data/images/48200.jpg",
+          "attributes": {
+            "gender": "Men",
+            "masterCategory": "Accessories",
+            "subCategory": "Eyewear",
+            "articleType": "Sunglasses",
+            "baseColour": "Black"
+          }
+        }
+      ]
+    },
+    {
+      "detector": "contradiction",
+      "status": "suspected",
+      "severity": null,
+      "reason": "stated colour 'Black' but CLIP's top pick is 'Blue' (stated value ranked 12, margin 8.7)",
+      "fields": [
+        "colour"
+      ],
+      "max_margin": 8.68,
+      "listings": [
+        {
+          "id": 25503,
+          "title": "Doodle Kids Girls Polka Dot Black Dress",
+          "image_path": "data/images/25503.jpg",
+          "attributes": {
+            "gender": "Girls",
+            "masterCategory": "Apparel",
+            "subCategory": "Dress",
+            "articleType": "Dresses",
+            "baseColour": "Black"
+          }
+        }
+      ]
+    },
+    {
+      "detector": "contradiction",
+      "status": "suspected",
+      "severity": null,
+      "reason": "stated colour 'Green' but CLIP's top pick is 'Teal' (stated value ranked 12, margin 8.7)",
+      "fields": [
+        "colour"
+      ],
+      "max_margin": 8.65,
+      "listings": [
+        {
+          "id": 17063,
+          "title": "Lino Perros Women Floral Design Green Belt",
+          "image_path": "data/images/17063.jpg",
+          "attributes": {
+            "gender": "Women",
+            "masterCategory": "Accessories",
+            "subCategory": "Belts",
+            "articleType": "Belts",
+            "baseColour": "Green"
+          }
+        }
+      ]
+    },
+    {
+      "detector": "contradiction",
+      "status": "suspected",
+      "severity": null,
+      "reason": "stated colour 'White' but CLIP's top pick is 'Lavender' (stated value ranked 7, margin 8.6)",
+      "fields": [
+        "colour"
+      ],
+      "max_margin": 8.63,
+      "listings": [
+        {
+          "id": 7209,
+          "title": "Jealous 21 Women Purple Printed White T-shirt",
+          "image_path": "data/images/7209.jpg",
+          "attributes": {
+            "gender": "Women",
+            "masterCategory": "Apparel",
+            "subCategory": "Topwear",
+            "articleType": "Tshirts",
+            "baseColour": "White"
+          }
+        }
+      ]
+    },
+    {
+      "detector": "contradiction",
+      "status": "suspected",
+      "severity": null,
+      "reason": "stated colour 'Black' but CLIP's top pick is 'Silver' (stated value ranked 16, margin 8.6)",
+      "fields": [
+        "colour"
+      ],
+      "max_margin": 8.62,
+      "listings": [
+        {
+          "id": 22983,
+          "title": "FILA Men Black Temptation Sports Shoes",
+          "image_path": "data/images/22983.jpg",
+          "attributes": {
+            "gender": "Men",
+            "masterCategory": "Footwear",
+            "subCategory": "Shoes",
+            "articleType": "Sports Shoes",
+            "baseColour": "Black"
+          }
+        }
+      ]
+    },
+    {
+      "detector": "contradiction",
+      "status": "suspected",
+      "severity": null,
+      "reason": "stated colour 'White' but CLIP's top pick is 'Grey Melange' (stated value ranked 6, margin 8.6)",
+      "fields": [
+        "colour"
+      ],
+      "max_margin": 8.59,
+      "listings": [
+        {
+          "id": 20026,
+          "title": "United Colors of Benetton Men Striped White Shirt",
+          "image_path": "data/images/20026.jpg",
+          "attributes": {
+            "gender": "Men",
+            "masterCategory": "Apparel",
+            "subCategory": "Topwear",
+            "articleType": "Shirts",
+            "baseColour": "White"
+          }
+        }
+      ]
+    },
+    {
+      "detector": "contradiction",
+      "status": "suspected",
+      "severity": null,
+      "reason": "stated colour 'Blue' but CLIP's top pick is 'Steel' (stated value ranked 11, margin 8.6)",
+      "fields": [
+        "colour"
+      ],
+      "max_margin": 8.56,
+      "listings": [
+        {
+          "id": 50724,
+          "title": "Doodle Girls Blue Washed Dress",
+          "image_path": "data/images/50724.jpg",
+          "attributes": {
+            "gender": "Girls",
+            "masterCategory": "Apparel",
+            "subCategory": "Dress",
+            "articleType": "Dresses",
+            "baseColour": "Blue"
+          }
+        }
+      ]
+    },
+    {
+      "detector": "contradiction",
+      "status": "suspected",
+      "severity": null,
+      "reason": "stated colour 'White' but CLIP's top pick is 'Maroon' (stated value ranked 13, margin 8.5)",
+      "fields": [
+        "colour"
+      ],
+      "max_margin": 8.54,
+      "listings": [
+        {
+          "id": 56330,
+          "title": "Fastrack Women White Dial Watch 6045SL01",
+          "image_path": "data/images/56330.jpg",
+          "attributes": {
+            "gender": "Women",
+            "masterCategory": "Accessories",
+            "subCategory": "Watches",
+            "articleType": "Watches",
+            "baseColour": "White"
+          }
+        }
+      ]
+    },
+    {
+      "detector": "contradiction",
+      "status": "suspected",
+      "severity": null,
+      "reason": "stated colour 'White' but CLIP's top pick is 'Teal' (stated value ranked 5, margin 8.5)",
+      "fields": [
+        "colour"
+      ],
+      "max_margin": 8.52,
+      "listings": [
+        {
+          "id": 25635,
+          "title": "Fastrack Women White Casual Watch",
+          "image_path": "data/images/25635.jpg",
+          "attributes": {
+            "gender": "Women",
+            "masterCategory": "Accessories",
+            "subCategory": "Watches",
+            "articleType": "Watches",
+            "baseColour": "White"
+          }
+        }
+      ]
+    },
+    {
+      "detector": "contradiction",
+      "status": "suspected",
+      "severity": null,
+      "reason": "stated colour 'Black' but CLIP's top pick is 'Purple' (stated value ranked 14, margin 8.5)",
+      "fields": [
+        "colour"
+      ],
+      "max_margin": 8.52,
+      "listings": [
+        {
+          "id": 37813,
+          "title": "John Players Men Check Black Shirt",
+          "image_path": "data/images/37813.jpg",
+          "attributes": {
+            "gender": "Men",
+            "masterCategory": "Apparel",
+            "subCategory": "Topwear",
+            "articleType": "Shirts",
+            "baseColour": "Black"
+          }
+        }
+      ]
+    },
+    {
+      "detector": "contradiction",
+      "status": "suspected",
+      "severity": null,
+      "reason": "stated colour 'Brown' but CLIP's top pick is 'Magenta' (stated value ranked 10, margin 8.5)",
+      "fields": [
+        "colour"
+      ],
+      "max_margin": 8.5,
+      "listings": [
+        {
+          "id": 28831,
+          "title": "Enamor Women Pack of 3 Mid-Rise Bikini Brief",
+          "image_path": "data/images/28831.jpg",
+          "attributes": {
+            "gender": "Women",
+            "masterCategory": "Apparel",
+            "subCategory": "Innerwear",
+            "articleType": "Briefs",
+            "baseColour": "Brown"
+          }
+        }
+      ]
+    },
+    {
+      "detector": "contradiction",
+      "status": "suspected",
+      "severity": null,
+      "reason": "stated colour 'Black' but CLIP's top pick is 'Maroon' (stated value ranked 23, margin 8.4)",
+      "fields": [
+        "colour"
+      ],
+      "max_margin": 8.42,
+      "listings": [
+        {
+          "id": 5975,
+          "title": "Locomotive Men Black Maroon Purple Stripe Shirt",
+          "image_path": "data/images/5975.jpg",
+          "attributes": {
+            "gender": "Men",
+            "masterCategory": "Apparel",
+            "subCategory": "Topwear",
+            "articleType": "Shirts",
+            "baseColour": "Black"
+          }
+        }
+      ]
+    },
+    {
+      "detector": "contradiction",
+      "status": "suspected",
+      "severity": null,
+      "reason": "stated colour 'White' but CLIP's top pick is 'Pink' (stated value ranked 11, margin 8.4)",
+      "fields": [
+        "colour"
+      ],
+      "max_margin": 8.41,
+      "listings": [
+        {
+          "id": 9074,
+          "title": "Mark Taylor Men Solid White Shirts",
+          "image_path": "data/images/9074.jpg",
+          "attributes": {
+            "gender": "Men",
+            "masterCategory": "Apparel",
+            "subCategory": "Topwear",
+            "articleType": "Shirts",
+            "baseColour": "White"
+          }
+        }
+      ]
+    },
+    {
+      "detector": "contradiction",
+      "status": "suspected",
+      "severity": null,
+      "reason": "stated colour 'White' but CLIP's top pick is 'Grey Melange' (stated value ranked 11, margin 8.4)",
+      "fields": [
+        "colour"
+      ],
+      "max_margin": 8.39,
+      "listings": [
+        {
+          "id": 56243,
+          "title": "SDL by Sweet Dreams Men White & Black Pyjama Set",
+          "image_path": "data/images/56243.jpg",
+          "attributes": {
+            "gender": "Men",
+            "masterCategory": "Apparel",
+            "subCategory": "Loungewear and Nightwear",
+            "articleType": "Night suits",
+            "baseColour": "White"
+          }
+        }
+      ]
+    },
+    {
+      "detector": "contradiction",
+      "status": "suspected",
+      "severity": null,
+      "reason": "stated colour 'Purple' but CLIP's top pick is 'Blue' (stated value ranked 17, margin 8.3)",
+      "fields": [
+        "colour"
+      ],
+      "max_margin": 8.35,
+      "listings": [
+        {
+          "id": 58494,
+          "title": "Tonga Women Purple Dress",
+          "image_path": "data/images/58494.jpg",
+          "attributes": {
+            "gender": "Women",
+            "masterCategory": "Apparel",
+            "subCategory": "Dress",
+            "articleType": "Dresses",
+            "baseColour": "Purple"
+          }
+        }
+      ]
+    },
+    {
+      "detector": "contradiction",
+      "status": "suspected",
+      "severity": null,
+      "reason": "stated colour 'Purple' but CLIP's top pick is 'Grey' (stated value ranked 20, margin 8.2)",
+      "fields": [
+        "colour"
+      ],
+      "max_margin": 8.25,
+      "listings": [
+        {
+          "id": 46947,
+          "title": "York Women Veronica Perfume",
+          "image_path": "data/images/46947.jpg",
+          "attributes": {
+            "gender": "Women",
+            "masterCategory": "Personal Care",
+            "subCategory": "Fragrance",
+            "articleType": "Perfume and Body Mist",
+            "baseColour": "Purple"
+          }
+        }
+      ]
+    },
+    {
+      "detector": "contradiction",
+      "status": "suspected",
+      "severity": null,
+      "reason": "stated colour 'Black' but CLIP's top pick is 'White' (stated value ranked 22, margin 8.2)",
+      "fields": [
+        "colour"
+      ],
+      "max_margin": 8.23,
+      "listings": [
+        {
+          "id": 5603,
+          "title": "Nike Men's Chroma Thong White Red Flip Flop",
+          "image_path": "data/images/5603.jpg",
+          "attributes": {
+            "gender": "Men",
+            "masterCategory": "Footwear",
+            "subCategory": "Flip Flops",
+            "articleType": "Flip Flops",
+            "baseColour": "Black"
+          }
+        }
+      ]
+    },
+    {
+      "detector": "contradiction",
+      "status": "suspected",
+      "severity": null,
+      "reason": "stated colour 'Brown' but CLIP's top pick is 'Yellow' (stated value ranked 7, margin 8.2)",
+      "fields": [
+        "colour"
+      ],
+      "max_margin": 8.22,
+      "listings": [
+        {
+          "id": 3315,
+          "title": "Guerrilla Men's Warrior Brown T-shirt",
+          "image_path": "data/images/3315.jpg",
+          "attributes": {
+            "gender": "Men",
+            "masterCategory": "Apparel",
+            "subCategory": "Topwear",
+            "articleType": "Tshirts",
+            "baseColour": "Brown"
+          }
+        }
+      ]
+    },
+    {
+      "detector": "contradiction",
+      "status": "suspected",
+      "severity": null,
+      "reason": "stated colour 'Black' but CLIP's top pick is 'Navy Blue' (stated value ranked 5, margin 8.2)",
+      "fields": [
+        "colour"
+      ],
+      "max_margin": 8.16,
+      "listings": [
+        {
+          "id": 57048,
+          "title": "Elle Women Blue & Black Dress",
+          "image_path": "data/images/57048.jpg",
+          "attributes": {
+            "gender": "Women",
+            "masterCategory": "Apparel",
+            "subCategory": "Dress",
+            "articleType": "Dresses",
+            "baseColour": "Black"
+          }
+        }
+      ]
+    },
+    {
+      "detector": "contradiction",
+      "status": "suspected",
+      "severity": null,
+      "reason": "stated colour 'White' but CLIP's top pick is 'Purple' (stated value ranked 13, margin 8.1)",
+      "fields": [
+        "colour"
+      ],
+      "max_margin": 8.11,
+      "listings": [
+        {
+          "id": 43107,
+          "title": "Paris Hilton Women Tease Woman Eau De Parfum 100Ml",
+          "image_path": "data/images/43107.jpg",
+          "attributes": {
+            "gender": "Women",
+            "masterCategory": "Personal Care",
+            "subCategory": "Fragrance",
+            "articleType": "Perfume and Body Mist",
+            "baseColour": "White"
+          }
+        }
+      ]
+    },
+    {
+      "detector": "contradiction",
+      "status": "suspected",
+      "severity": null,
+      "reason": "stated colour 'White' but CLIP's top pick is 'Blue' (stated value ranked 7, margin 8.1)",
+      "fields": [
+        "colour"
+      ],
+      "max_margin": 8.08,
+      "listings": [
+        {
+          "id": 18455,
+          "title": "Nautica Voyage Men Fragrance Gift Set",
+          "image_path": "data/images/18455.jpg",
+          "attributes": {
+            "gender": "Men",
+            "masterCategory": "Personal Care",
+            "subCategory": "Fragrance",
+            "articleType": "Fragrance Gift Set",
+            "baseColour": "White"
+          }
+        }
+      ]
+    },
+    {
+      "detector": "contradiction",
+      "status": "suspected",
+      "severity": null,
+      "reason": "stated colour 'Red' but CLIP's top pick is 'Pink' (stated value ranked 10, margin 8.1)",
+      "fields": [
+        "colour"
+      ],
+      "max_margin": 8.08,
+      "listings": [
+        {
+          "id": 13732,
+          "title": "Belmonte Men Check Red Shirts",
+          "image_path": "data/images/13732.jpg",
+          "attributes": {
+            "gender": "Men",
+            "masterCategory": "Apparel",
+            "subCategory": "Topwear",
+            "articleType": "Shirts",
+            "baseColour": "Red"
+          }
+        }
+      ]
+    },
+    {
+      "detector": "contradiction",
+      "status": "suspected",
+      "severity": null,
+      "reason": "stated colour 'Black' but CLIP's top pick is 'Green' (stated value ranked 23, margin 8.0)",
+      "fields": [
+        "colour"
+      ],
+      "max_margin": 8.02,
+      "listings": [
+        {
+          "id": 18517,
+          "title": "C Vox Men Ribstop 1348 Black Jacket",
+          "image_path": "data/images/18517.jpg",
+          "attributes": {
+            "gender": "Men",
+            "masterCategory": "Apparel",
+            "subCategory": "Topwear",
+            "articleType": "Jackets",
+            "baseColour": "Black"
+          }
+        }
+      ]
+    },
+    {
+      "detector": "contradiction",
+      "status": "suspected",
+      "severity": null,
+      "reason": "stated colour 'Black' but CLIP's top pick is 'Green' (stated value ranked 19, margin 8.0)",
+      "fields": [
+        "colour"
+      ],
+      "max_margin": 8.01,
+      "listings": [
+        {
+          "id": 27542,
+          "title": "Scullers Men Check Black Shirt",
+          "image_path": "data/images/27542.jpg",
+          "attributes": {
+            "gender": "Men",
+            "masterCategory": "Apparel",
+            "subCategory": "Topwear",
+            "articleType": "Shirts",
+            "baseColour": "Black"
+          }
+        }
+      ]
+    },
+    {
+      "detector": "contradiction",
+      "status": "suspected",
+      "severity": null,
+      "reason": "stated colour 'White' but CLIP's top pick is 'Grey Melange' (stated value ranked 15, margin 8.0)",
+      "fields": [
+        "colour"
+      ],
+      "max_margin": 7.99,
+      "listings": [
+        {
+          "id": 55595,
+          "title": "Peter England Men Brown Check Shirt",
+          "image_path": "data/images/55595.jpg",
+          "attributes": {
+            "gender": "Men",
+            "masterCategory": "Apparel",
+            "subCategory": "Topwear",
+            "articleType": "Shirts",
+            "baseColour": "White"
+          }
+        }
+      ]
+    },
+    {
+      "detector": "contradiction",
+      "status": "suspected",
+      "severity": null,
+      "reason": "stated colour 'Black' but CLIP's top pick is 'Skin' (stated value ranked 25, margin 8.0)",
+      "fields": [
+        "colour"
+      ],
+      "max_margin": 7.96,
+      "listings": [
+        {
+          "id": 27833,
+          "title": "Bulchee Men Brown & Black Reversible Belt",
+          "image_path": "data/images/27833.jpg",
+          "attributes": {
+            "gender": "Men",
+            "masterCategory": "Accessories",
+            "subCategory": "Belts",
+            "articleType": "Belts",
+            "baseColour": "Black"
+          }
+        }
+      ]
+    },
+    {
+      "detector": "contradiction",
+      "status": "suspected",
+      "severity": null,
+      "reason": "stated colour 'Grey' but CLIP's top pick is 'Peach' (stated value ranked 13, margin 8.0)",
+      "fields": [
+        "colour"
+      ],
+      "max_margin": 7.96,
+      "listings": [
+        {
+          "id": 5114,
+          "title": "Wrangler Women Engineered Stripe Rust T-shirt",
+          "image_path": "data/images/5114.jpg",
+          "attributes": {
+            "gender": "Women",
+            "masterCategory": "Apparel",
+            "subCategory": "Topwear",
+            "articleType": "Tshirts",
+            "baseColour": "Grey"
+          }
+        }
+      ]
+    },
+    {
+      "detector": "contradiction",
+      "status": "suspected",
+      "severity": null,
+      "reason": "stated colour 'Black' but CLIP's top pick is 'Charcoal' (stated value ranked 22, margin 7.9)",
+      "fields": [
+        "colour"
+      ],
+      "max_margin": 7.94,
+      "listings": [
+        {
+          "id": 50832,
+          "title": "New Hide Men Black & Brown Reversible Belt",
+          "image_path": "data/images/50832.jpg",
+          "attributes": {
+            "gender": "Men",
+            "masterCategory": "Accessories",
+            "subCategory": "Belts",
+            "articleType": "Belts",
+            "baseColour": "Black"
+          }
+        }
+      ]
+    },
+    {
+      "detector": "contradiction",
+      "status": "suspected",
+      "severity": null,
+      "reason": "stated colour 'Green' but CLIP's top pick is 'White' (stated value ranked 15, margin 7.9)",
+      "fields": [
+        "colour"
+      ],
+      "max_margin": 7.92,
+      "listings": [
+        {
+          "id": 17556,
+          "title": "Mark Taylor Men Green & White Striped Shirt",
+          "image_path": "data/images/17556.jpg",
+          "attributes": {
+            "gender": "Men",
+            "masterCategory": "Apparel",
+            "subCategory": "Topwear",
+            "articleType": "Shirts",
+            "baseColour": "Green"
+          }
+        }
+      ]
+    },
+    {
+      "detector": "contradiction",
+      "status": "suspected",
+      "severity": null,
+      "reason": "stated colour 'Green' but CLIP's top pick is 'Teal' (stated value ranked 4, margin 7.9)",
+      "fields": [
+        "colour"
+      ],
+      "max_margin": 7.9,
+      "listings": [
+        {
+          "id": 4925,
+          "title": "Gini and Jony Girl's Valencia Green Blue Kidswear",
+          "image_path": "data/images/4925.jpg",
+          "attributes": {
+            "gender": "Women",
+            "masterCategory": "Apparel",
+            "subCategory": "Topwear",
+            "articleType": "Tops",
+            "baseColour": "Green"
+          }
+        }
+      ]
+    },
+    {
+      "detector": "contradiction",
+      "status": "suspected",
+      "severity": null,
+      "reason": "stated colour 'Grey' but CLIP's top pick is 'Orange' (stated value ranked 9, margin 7.9)",
+      "fields": [
+        "colour"
+      ],
+      "max_margin": 7.89,
+      "listings": [
+        {
+          "id": 42818,
+          "title": "Little Miss Intimates Women Grey Brief",
+          "image_path": "data/images/42818.jpg",
+          "attributes": {
+            "gender": "Women",
+            "masterCategory": "Apparel",
+            "subCategory": "Innerwear",
+            "articleType": "Briefs",
+            "baseColour": "Grey"
+          }
+        }
+      ]
+    },
+    {
+      "detector": "contradiction",
+      "status": "suspected",
+      "severity": null,
+      "reason": "stated gender 'Women' but CLIP's top pick is 'Girls' (stated value ranked 2, margin 4.4)",
+      "fields": [
+        "gender"
+      ],
+      "max_margin": 4.43,
+      "listings": [
+        {
+          "id": 10658,
+          "title": "Doodle Girl Little frock White Tops",
+          "image_path": "data/images/10658.jpg",
+          "attributes": {
+            "gender": "Women",
+            "masterCategory": "Apparel",
+            "subCategory": "Topwear",
+            "articleType": "Tops",
+            "baseColour": "White"
+          }
+        }
+      ]
+    },
+    {
+      "detector": "contradiction",
+      "status": "suspected",
+      "severity": null,
+      "reason": "stated gender 'Women' but CLIP's top pick is 'Men' (stated value ranked 3, margin 4.3)",
+      "fields": [
+        "gender"
+      ],
+      "max_margin": 4.32,
+      "listings": [
+        {
+          "id": 30898,
+          "title": "Fabindia Women Black Salwar",
+          "image_path": "data/images/30898.jpg",
+          "attributes": {
+            "gender": "Women",
+            "masterCategory": "Apparel",
+            "subCategory": "Bottomwear",
+            "articleType": "Salwar",
+            "baseColour": "Black"
+          }
+        }
+      ]
+    },
+    {
+      "detector": "contradiction",
+      "status": "suspected",
+      "severity": null,
+      "reason": "stated gender 'Women' but CLIP's top pick is 'Girls' (stated value ranked 2, margin 4.2)",
+      "fields": [
+        "gender"
+      ],
+      "max_margin": 4.22,
+      "listings": [
+        {
+          "id": 46243,
+          "title": "Fusion Beats Women White & Green Tunic",
+          "image_path": "data/images/46243.jpg",
+          "attributes": {
+            "gender": "Women",
+            "masterCategory": "Apparel",
+            "subCategory": "Topwear",
+            "articleType": "Tunics",
+            "baseColour": "White"
+          }
+        }
+      ]
+    },
+    {
+      "detector": "contradiction",
+      "status": "suspected",
+      "severity": null,
+      "reason": "stated gender 'Men' but CLIP's top pick is 'Boys' (stated value ranked 2, margin 4.0)",
+      "fields": [
+        "gender"
+      ],
+      "max_margin": 4.03,
+      "listings": [
+        {
+          "id": 50543,
+          "title": "Chromozome Men White Briefs",
+          "image_path": "data/images/50543.jpg",
+          "attributes": {
+            "gender": "Men",
+            "masterCategory": "Apparel",
+            "subCategory": "Innerwear",
+            "articleType": "Briefs",
+            "baseColour": "White"
+          }
+        }
+      ]
+    },
+    {
+      "detector": "contradiction",
+      "status": "suspected",
+      "severity": null,
+      "reason": "stated gender 'Women' but CLIP's top pick is 'Girls' (stated value ranked 2, margin 4.0)",
+      "fields": [
+        "gender"
+      ],
+      "max_margin": 4.01,
+      "listings": [
+        {
+          "id": 48523,
+          "title": "French Connection Women Magenta Playsuit",
+          "image_path": "data/images/48523.jpg",
+          "attributes": {
+            "gender": "Women",
+            "masterCategory": "Apparel",
+            "subCategory": "Dress",
+            "articleType": "Jumpsuit",
+            "baseColour": "Magenta"
+          }
+        }
+      ]
+    },
+    {
+      "detector": "contradiction",
+      "status": "suspected",
+      "severity": null,
+      "reason": "stated gender 'Men' but CLIP's top pick is 'Boys' (stated value ranked 4, margin 3.9)",
+      "fields": [
+        "gender"
+      ],
+      "max_margin": 3.92,
+      "listings": [
+        {
+          "id": 17812,
+          "title": "Chhota Bheem Kids Boy Krishna Balram Multi Tshirt",
+          "image_path": "data/images/17812.jpg",
+          "attributes": {
+            "gender": "Men",
+            "masterCategory": "Apparel",
+            "subCategory": "Topwear",
+            "articleType": "Tshirts",
+            "baseColour": "Multi"
+          }
+        }
+      ]
+    },
+    {
+      "detector": "contradiction",
+      "status": "suspected",
+      "severity": null,
+      "reason": "stated gender 'Women' but CLIP's top pick is 'Girls' (stated value ranked 3, margin 3.6)",
+      "fields": [
+        "gender"
+      ],
+      "max_margin": 3.65,
+      "listings": [
+        {
+          "id": 4885,
+          "title": "Levis Kids Girl's Darcy Purple Kidswear",
+          "image_path": "data/images/4885.jpg",
+          "attributes": {
+            "gender": "Women",
+            "masterCategory": "Apparel",
+            "subCategory": "Topwear",
+            "articleType": "Tops",
+            "baseColour": "Purple"
+          }
+        }
+      ]
+    },
+    {
+      "detector": "contradiction",
+      "status": "suspected",
+      "severity": null,
+      "reason": "stated gender 'Women' but CLIP's top pick is 'Girls' (stated value ranked 3, margin 3.6)",
+      "fields": [
+        "gender"
+      ],
+      "max_margin": 3.65,
+      "listings": [
+        {
+          "id": 4884,
+          "title": "Levis Kids Girl's Darcy Purple Teens Kidswear",
+          "image_path": "data/images/4884.jpg",
+          "attributes": {
+            "gender": "Women",
+            "masterCategory": "Apparel",
+            "subCategory": "Topwear",
+            "articleType": "Tops",
+            "baseColour": "Purple"
+          }
+        }
+      ]
+    },
+    {
+      "detector": "contradiction",
+      "status": "suspected",
+      "severity": null,
+      "reason": "stated gender 'Women' but CLIP's top pick is 'Girls' (stated value ranked 3, margin 3.4)",
+      "fields": [
+        "gender"
+      ],
+      "max_margin": 3.41,
+      "listings": [
+        {
+          "id": 52360,
+          "title": "Red Rose Women Off White Nightdress",
+          "image_path": "data/images/52360.jpg",
+          "attributes": {
+            "gender": "Women",
+            "masterCategory": "Apparel",
+            "subCategory": "Loungewear and Nightwear",
+            "articleType": "Nightdress",
+            "baseColour": "Off White"
+          }
+        }
+      ]
+    },
+    {
+      "detector": "contradiction",
+      "status": "suspected",
+      "severity": null,
+      "reason": "stated gender 'Women' but CLIP's top pick is 'Girls' (stated value ranked 2, margin 3.1)",
+      "fields": [
+        "gender"
+      ],
+      "max_margin": 3.09,
+      "listings": [
+        {
+          "id": 7201,
+          "title": "Jealous 21 Women White Pink Lady With The Hat Top",
+          "image_path": "data/images/7201.jpg",
+          "attributes": {
+            "gender": "Women",
+            "masterCategory": "Apparel",
+            "subCategory": "Topwear",
+            "articleType": "Tops",
+            "baseColour": "Pink"
+          }
+        }
+      ]
+    },
+    {
+      "detector": "contradiction",
+      "status": "suspected",
+      "severity": null,
+      "reason": "stated gender 'Men' but CLIP's top pick is 'Boys' (stated value ranked 2, margin 3.1)",
+      "fields": [
+        "gender"
+      ],
+      "max_margin": 3.05,
+      "listings": [
+        {
+          "id": 17805,
+          "title": "Chhota Bheem Kids Boy Dholakpur Meri Jaan Blue Tshirt",
+          "image_path": "data/images/17805.jpg",
+          "attributes": {
+            "gender": "Men",
+            "masterCategory": "Apparel",
+            "subCategory": "Topwear",
+            "articleType": "Tshirts",
+            "baseColour": "Blue"
+          }
+        }
+      ]
+    },
+    {
+      "detector": "contradiction",
+      "status": "suspected",
+      "severity": null,
+      "reason": "stated gender 'Women' but CLIP's top pick is 'Girls' (stated value ranked 2, margin 2.9)",
+      "fields": [
+        "gender"
+      ],
+      "max_margin": 2.87,
+      "listings": [
+        {
+          "id": 5175,
+          "title": "Inkfruit Women's Face Book White T-shirt",
+          "image_path": "data/images/5175.jpg",
+          "attributes": {
+            "gender": "Women",
+            "masterCategory": "Apparel",
+            "subCategory": "Topwear",
+            "articleType": "Tshirts",
+            "baseColour": "White"
+          }
+        }
+      ]
+    },
+    {
+      "detector": "contradiction",
+      "status": "suspected",
+      "severity": null,
+      "reason": "stated gender 'Women' but CLIP's top pick is 'Girls' (stated value ranked 2, margin 2.9)",
+      "fields": [
+        "gender"
+      ],
+      "max_margin": 2.86,
+      "listings": [
+        {
+          "id": 16824,
+          "title": "Little Miss Women Printed Purple T-shirt",
+          "image_path": "data/images/16824.jpg",
+          "attributes": {
+            "gender": "Women",
+            "masterCategory": "Apparel",
+            "subCategory": "Topwear",
+            "articleType": "Tshirts",
+            "baseColour": "Purple"
+          }
+        }
+      ]
+    },
+    {
+      "detector": "contradiction",
+      "status": "suspected",
+      "severity": null,
+      "reason": "stated gender 'Women' but CLIP's top pick is 'Girls' (stated value ranked 2, margin 2.8)",
+      "fields": [
+        "gender"
+      ],
+      "max_margin": 2.82,
+      "listings": [
+        {
+          "id": 16832,
+          "title": "Little Miss Women Printed Pink Tshirt",
+          "image_path": "data/images/16832.jpg",
+          "attributes": {
+            "gender": "Women",
+            "masterCategory": "Apparel",
+            "subCategory": "Topwear",
+            "articleType": "Tshirts",
+            "baseColour": "Pink"
+          }
+        }
+      ]
+    },
+    {
+      "detector": "contradiction",
+      "status": "suspected",
+      "severity": null,
+      "reason": "stated gender 'Women' but CLIP's top pick is 'Girls' (stated value ranked 2, margin 2.8)",
+      "fields": [
+        "gender"
+      ],
+      "max_margin": 2.81,
+      "listings": [
+        {
+          "id": 40203,
+          "title": "Mumbai Slang Women Green Kurta",
+          "image_path": "data/images/40203.jpg",
+          "attributes": {
+            "gender": "Women",
+            "masterCategory": "Apparel",
+            "subCategory": "Topwear",
+            "articleType": "Kurtas",
+            "baseColour": "Green"
+          }
+        }
+      ]
+    },
+    {
+      "detector": "contradiction",
+      "status": "suspected",
+      "severity": null,
+      "reason": "stated gender 'Women' but CLIP's top pick is 'Girls' (stated value ranked 2, margin 2.8)",
+      "fields": [
+        "gender"
+      ],
+      "max_margin": 2.76,
+      "listings": [
+        {
+          "id": 39461,
+          "title": "Diva Women Printed Beige Kurta",
+          "image_path": "data/images/39461.jpg",
+          "attributes": {
+            "gender": "Women",
+            "masterCategory": "Apparel",
+            "subCategory": "Topwear",
+            "articleType": "Kurtis",
+            "baseColour": "Beige"
+          }
+        }
+      ]
+    },
+    {
+      "detector": "contradiction",
+      "status": "suspected",
+      "severity": null,
+      "reason": "stated gender 'Women' but CLIP's top pick is 'Girls' (stated value ranked 2, margin 2.7)",
+      "fields": [
+        "gender"
+      ],
+      "max_margin": 2.71,
+      "listings": [
+        {
+          "id": 43679,
+          "title": "French Connection Women Orange Playsuit",
+          "image_path": "data/images/43679.jpg",
+          "attributes": {
+            "gender": "Women",
+            "masterCategory": "Apparel",
+            "subCategory": "Dress",
+            "articleType": "Jumpsuit",
+            "baseColour": "Orange"
+          }
+        }
+      ]
+    },
+    {
+      "detector": "contradiction",
+      "status": "suspected",
+      "severity": null,
+      "reason": "stated gender 'Men' but CLIP's top pick is 'Women' (stated value ranked 3, margin 2.7)",
+      "fields": [
+        "gender"
+      ],
+      "max_margin": 2.71,
+      "listings": [
+        {
+          "id": 50030,
+          "title": "Hanes Men Black Relaxed Sports Pants",
+          "image_path": "data/images/50030.jpg",
+          "attributes": {
+            "gender": "Men",
+            "masterCategory": "Apparel",
+            "subCategory": "Loungewear and Nightwear",
+            "articleType": "Lounge Pants",
+            "baseColour": "Black"
+          }
+        }
+      ]
+    },
+    {
+      "detector": "contradiction",
+      "status": "suspected",
+      "severity": null,
+      "reason": "stated gender 'Women' but CLIP's top pick is 'Girls' (stated value ranked 2, margin 2.6)",
+      "fields": [
+        "gender"
+      ],
+      "max_margin": 2.59,
+      "listings": [
+        {
+          "id": 42399,
+          "title": "Flying Machine Women Pink T-shirt",
+          "image_path": "data/images/42399.jpg",
+          "attributes": {
+            "gender": "Women",
+            "masterCategory": "Apparel",
+            "subCategory": "Topwear",
+            "articleType": "Tshirts",
+            "baseColour": "Pink"
+          }
+        }
+      ]
+    },
+    {
+      "detector": "contradiction",
+      "status": "suspected",
+      "severity": null,
+      "reason": "stated gender 'Men' but CLIP's top pick is 'Women' (stated value ranked 2, margin 2.6)",
+      "fields": [
+        "gender"
+      ],
+      "max_margin": 2.55,
+      "listings": [
+        {
+          "id": 8736,
+          "title": "Indigo Nation Men Checks Blue Shirts",
+          "image_path": "data/images/8736.jpg",
+          "attributes": {
+            "gender": "Men",
+            "masterCategory": "Apparel",
+            "subCategory": "Topwear",
+            "articleType": "Shirts",
+            "baseColour": "Blue"
+          }
+        }
+      ]
+    },
+    {
+      "detector": "contradiction",
+      "status": "suspected",
+      "severity": null,
+      "reason": "stated gender 'Men' but CLIP's top pick is 'Boys' (stated value ranked 2, margin 2.5)",
+      "fields": [
+        "gender"
+      ],
+      "max_margin": 2.54,
+      "listings": [
+        {
+          "id": 8594,
+          "title": "Scullers Men Navy Blue Polo T-Shirts",
+          "image_path": "data/images/8594.jpg",
+          "attributes": {
+            "gender": "Men",
+            "masterCategory": "Apparel",
+            "subCategory": "Topwear",
+            "articleType": "Tshirts",
+            "baseColour": "Navy Blue"
+          }
+        }
+      ]
+    },
+    {
+      "detector": "contradiction",
+      "status": "suspected",
+      "severity": null,
+      "reason": "stated gender 'Men' but CLIP's top pick is 'Women' (stated value ranked 2, margin 2.5)",
+      "fields": [
+        "gender"
+      ],
+      "max_margin": 2.54,
+      "listings": [
+        {
+          "id": 3542,
+          "title": "ADIDAS Men's Black Short",
+          "image_path": "data/images/3542.jpg",
+          "attributes": {
+            "gender": "Men",
+            "masterCategory": "Apparel",
+            "subCategory": "Bottomwear",
+            "articleType": "Shorts",
+            "baseColour": "Black"
+          }
+        }
+      ]
+    },
+    {
+      "detector": "contradiction",
+      "status": "suspected",
+      "severity": null,
+      "reason": "stated gender 'Men' but CLIP's top pick is 'Boys' (stated value ranked 2, margin 2.5)",
+      "fields": [
+        "gender"
+      ],
+      "max_margin": 2.53,
+      "listings": [
+        {
+          "id": 50620,
+          "title": "Chromozome Men Navy Blue Brief",
+          "image_path": "data/images/50620.jpg",
+          "attributes": {
+            "gender": "Men",
+            "masterCategory": "Apparel",
+            "subCategory": "Innerwear",
+            "articleType": "Briefs",
+            "baseColour": "Navy Blue"
+          }
+        }
+      ]
+    },
+    {
+      "detector": "contradiction",
+      "status": "suspected",
+      "severity": null,
+      "reason": "stated gender 'Men' but CLIP's top pick is 'Women' (stated value ranked 4, margin 2.5)",
+      "fields": [
+        "gender"
+      ],
+      "max_margin": 2.52,
+      "listings": [
+        {
+          "id": 16548,
+          "title": "Basics Men White Slim Fit Checked Shirt",
+          "image_path": "data/images/16548.jpg",
+          "attributes": {
+            "gender": "Men",
+            "masterCategory": "Apparel",
+            "subCategory": "Topwear",
+            "articleType": "Shirts",
+            "baseColour": "White"
+          }
+        }
+      ]
+    },
+    {
+      "detector": "contradiction",
+      "status": "suspected",
+      "severity": null,
+      "reason": "stated gender 'Women' but CLIP's top pick is 'Girls' (stated value ranked 2, margin 2.5)",
+      "fields": [
+        "gender"
+      ],
+      "max_margin": 2.5,
+      "listings": [
+        {
+          "id": 1981,
+          "title": "Puma Women's Island Green Shorts",
+          "image_path": "data/images/1981.jpg",
+          "attributes": {
+            "gender": "Women",
+            "masterCategory": "Apparel",
+            "subCategory": "Bottomwear",
+            "articleType": "Shorts",
+            "baseColour": "Green"
+          }
+        }
+      ]
+    },
+    {
+      "detector": "reused_photo",
+      "status": "suspected",
+      "severity": "low",
+      "reason": "Near-identical photo (identical photo, CLIP 1.000, pHash distance 0) on listings that differ in: baseColour",
+      "listings": [
+        {
+          "id": 8899,
+          "title": "Indigo Nation Men Bling Red Shirts",
+          "image_path": "data/images/8899.jpg",
+          "attributes": {
+            "gender": "Men",
+            "masterCategory": "Apparel",
+            "subCategory": "Topwear",
+            "articleType": "Shirts",
+            "baseColour": "Red"
+          }
+        },
+        {
+          "id": 9664,
+          "title": "Indigo Nation Men Bling Maroon Shirt",
+          "image_path": "data/images/9664.jpg",
+          "attributes": {
+            "gender": "Men",
+            "masterCategory": "Apparel",
+            "subCategory": "Topwear",
+            "articleType": "Shirts",
+            "baseColour": "Maroon"
+          }
+        }
+      ]
+    },
+    {
+      "detector": "reused_photo",
+      "status": "suspected",
+      "severity": "low",
+      "reason": "Near-identical photo (identical photo, CLIP 0.983, pHash distance 2) on listings that differ in: baseColour",
+      "listings": [
+        {
+          "id": 57024,
+          "title": "Jockey MC Men Blue Rio Briefs 8033",
+          "image_path": "data/images/57024.jpg",
+          "attributes": {
+            "gender": "Men",
+            "masterCategory": "Apparel",
+            "subCategory": "Innerwear",
+            "articleType": "Briefs",
+            "baseColour": "Blue"
+          }
+        },
+        {
+          "id": 57025,
+          "title": "Jockey MC Men Navy Blue Rio Briefs 8033",
+          "image_path": "data/images/57025.jpg",
+          "attributes": {
+            "gender": "Men",
+            "masterCategory": "Apparel",
+            "subCategory": "Innerwear",
+            "articleType": "Briefs",
+            "baseColour": "Navy Blue"
+          }
+        }
+      ]
+    },
+    {
+      "detector": "reused_photo",
+      "status": "suspected",
+      "severity": "low",
+      "reason": "Near-identical photo (identical photo, CLIP 0.982, pHash distance 0) on listings that differ in: baseColour",
+      "listings": [
+        {
+          "id": 56522,
+          "title": "Streetwear Satin Smooth Crushed Berry Lipcolor 64",
+          "image_path": "data/images/56522.jpg",
+          "attributes": {
+            "gender": "Women",
+            "masterCategory": "Personal Care",
+            "subCategory": "Lips",
+            "articleType": "Lipstick",
+            "baseColour": "Purple"
+          }
+        },
+        {
+          "id": 56525,
+          "title": "Streetwear Satin Smooth Ruby Rush Lipcolor 06",
+          "image_path": "data/images/56525.jpg",
+          "attributes": {
+            "gender": "Women",
+            "masterCategory": "Personal Care",
+            "subCategory": "Lips",
+            "articleType": "Lipstick",
+            "baseColour": "Mauve"
+          }
+        }
+      ]
+    },
+    {
+      "detector": "reused_photo",
+      "status": "suspected",
+      "severity": "low",
+      "reason": "Near-identical photo (identical photo, CLIP 0.981, pHash distance 0) on listings that differ in: baseColour",
+      "listings": [
+        {
+          "id": 55981,
+          "title": "Colorbar Velvet Matte Naked Pink Lipstick 57 P",
+          "image_path": "data/images/55981.jpg",
+          "attributes": {
+            "gender": "Women",
+            "masterCategory": "Personal Care",
+            "subCategory": "Lips",
+            "articleType": "Lipstick",
+            "baseColour": "Red"
+          }
+        },
+        {
+          "id": 55997,
+          "title": "Colorbar Velvet Matte Temptation Lipstick 24MA",
+          "image_path": "data/images/55997.jpg",
+          "attributes": {
+            "gender": "Women",
+            "masterCategory": "Personal Care",
+            "subCategory": "Lips",
+            "articleType": "Lipstick",
+            "baseColour": "Purple"
+          }
+        }
+      ]
+    }
+  ]
+}

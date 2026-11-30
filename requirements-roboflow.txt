@@ -1,0 +1,8 @@
+# Separate venv for Roboflow inference (inference-sdk pins numpy<2.3, which conflicts with requirements.txt).
+inference-sdk==1.9.0
+pandas==2.3.3
+pyarrow==26.0.1
+python-dotenv==1.2.4
+pyyaml==6.0.4
+scikit-learn==1.7.2
+matplotlib==3.10.7

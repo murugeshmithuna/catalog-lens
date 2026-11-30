@@ -29,6 +29,8 @@ def diff(d):
 clean, ft, ret, nd = j("cleaning_log.json"), j("final_test.json"), j("retrieval_val.json"), j("near_duplicates_summary.json")
 ip, rp = j("integrity_pairs_summary.json"), j("flags_reused_photo_summary.json")
 cv_, ct_, isc = j("flags_contradiction_val_summary.json"), j("flags_contradiction_test_summary.json"), j("integrity_scores.json")
+use = j("usability_eval.json")
+PAGES = "https://murugeshmithuna.github.io/catalog-lens/report/"
 
 
 def integrity_md(h="##"):
@@ -62,8 +64,20 @@ Catalog checks usually confirm that fields are filled in, not that the photo agr
 - {ip['n_pairs']} near-identical train photo pairs: {ip['buckets']['identical_photo']['n_pairs']} pixel-identical (pHash distance ≤ {ip['phash_identical_max_distance']}), {ip['buckets']['similar_photo']['n_pairs']} similar-looking; {ip['any_field_differing']} pairs differ in at least one product field.
 - The earlier near-duplicate count ({rec['original_code_pairs']}) undercounted: it kept one nearest neighbour per item ({rec['old_method_pairs']}), and pixel-identical twins tied with the item itself ({rec['self_pairs_returned_as_neighbour1']} self-pairs dropped). See `docs/DECISIONS.md`.
 - Known false-alarm patterns (detector 2): this taxonomy files many sandals under "Flats"; near-synonym colours; perfume "colour" means the bottle; adult women read as "girls" by CLIP. Colour-only reused photos are often legitimate shade variants in near-identical packaging.
-- Galleries (open locally; images come from the dataset folder): `results/flags_reused_photo_gallery.html`, `results/flags_contradiction_test_gallery.html`.
+- **Live report (test split):** {PAGES}. Galleries for local review: `results/flags_reused_photo_gallery.html`, `results/flags_contradiction_test_gallery.html`.
 - No returns or revenue data: this measures **risk**, not cost.
+
+```
+catalog CSV + images
+   └─ stage 0  usability (Roboflow-trained classifier): unusable / size-chart images skip the colour check
+   └─ detector 1  same photo, different product   (CLIP cosine > 0.98, pHash split, field diff → severity)
+   └─ detector 2  photo contradicts description    (CLIP prompts, top-k + margin, thresholds frozen on val)
+   └─ ranked report (HTML / JSON) → blind human review → precision with confidence intervals
+```
+
+**How Roboflow is used (stage 0).** {("A 5-class usability classifier (product only, on model, detail/text, multi/collage, unusable), hand-labelled and trained in Roboflow, called through the Roboflow Inference SDK: " + f"accuracy {use['accuracy']:.2f}, macro-F1 {use['macro_f1']:.2f} on {use['n_test_images']} hand-labelled test images (`results/usability_eval.json`).") if use else "A 5-class usability classifier (product only, on model, detail/text, multi/collage, unusable) is being hand-labelled and trained in Roboflow on 602 sampled images (`results/roboflow_sample.csv`); `catalog_lens.integrity.usability` calls it through the Roboflow Inference SDK (separate venv, `requirements-roboflow.txt`). **Not yet trained, so stage 0 hasn't run.**"}
+
+Run it: `python scripts/integrity_report.py --split test` (or `--catalog my.csv`), or `POST /integrity` with a catalog CSV + images zip (≤200 rows).
 """
 
 

@@ -70,13 +70,15 @@ class TextBank:
         return np.stack([self.cache[p] for p in prompts])
 
 
-def check_items(df: pd.DataFrame, X: np.ndarray, vocab: dict, bank: TextBank, on_model: np.ndarray | None = None) -> pd.DataFrame:
-    """One row per (product, field) that could be checked. X rows align with df rows (unit-norm image embeddings)."""
+def check_items(df: pd.DataFrame, X: np.ndarray, vocab: dict, bank: TextBank, on_model: np.ndarray | None = None,
+                skip_colour: np.ndarray | None = None) -> pd.DataFrame:
+    """One row per (product, field) that could be checked. X rows align with df rows (unit-norm image embeddings).
+    skip_colour: stage-0 mask (unusable / detail_or_text images have no garment colour to compare)."""
     rows = []
     for i, r in enumerate(df.itertuples(index=False)):
         x = X[i] / np.linalg.norm(X[i])
         # colour
-        if r.baseColour not in SKIP_COLOURS and r.baseColour in vocab["colours"]:
+        if (skip_colour is None or not skip_colour[i]) and r.baseColour not in SKIP_COLOURS and r.baseColour in vocab["colours"]:
             cands = vocab["colours"]
             s = 100 * bank.get([colour_prompt(c, r.articleType) for c in cands]) @ x
             rk, m, top = stated_rank_and_margin(s, cands, r.baseColour, same_family)
@@ -162,6 +164,7 @@ def run(split: str, cfg, tune: bool):
     vocab = vocab_from_train(tr)
     chk = check_items(df, X, vocab, TextBank(), on_model=(it.image_type == "on_model").to_numpy())
     thr_path = res / "contradiction_thresholds.json"
+    (res / "contradiction_vocab.json").write_text(json.dumps(vocab, indent=2))  # lets the API run without train data
     if tune:
         thresholds = choose_thresholds(chk, len(df))
         thr_path.write_text(json.dumps({"chosen_on": split, "target_flag_rate": TARGET_FLAG_RATE, "top_k": TOP_K,

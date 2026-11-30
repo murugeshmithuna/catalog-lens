@@ -78,3 +78,60 @@ def test_similar_image_and_combined(client):
 def test_similar_needs_input(client):
     assert client.post("/similar", data={"k": "5"}).status_code == 422
     assert client.post("/similar", data={"text": "x", "k": "0"}).status_code == 422
+
+
+# ---- POST /integrity ----
+import zipfile  # noqa: E402
+
+CAT_COLS = "id,title,image_path,gender,masterCategory,subCategory,articleType,baseColour"
+
+
+def _zip(files: dict) -> bytes:
+    buf = io.BytesIO()
+    with zipfile.ZipFile(buf, "w") as z:
+        for name, data in files.items():
+            z.writestr(name, data)
+    return buf.getvalue()
+
+
+def _patterned(seed: int) -> bytes:
+    import numpy as np
+    buf = io.BytesIO()
+    Image.fromarray(np.random.default_rng(seed).integers(0, 255, (80, 60, 3), dtype=np.uint8)).save(buf, format="PNG")
+    return buf.getvalue()
+
+
+def test_integrity_flags_same_photo_on_different_products(client):
+    same = _patterned(1)
+    csv = "\n".join([CAT_COLS,
+                     "1,Maroon Silk Saree,imgs/a.png,Women,Apparel,Saree,Sarees,Maroon",
+                     "2,Grey V-Neck T-shirt,imgs/b.png,Women,Apparel,Topwear,Tshirts,Grey",
+                     "3,Black Running Shoes,imgs/c.png,Men,Footwear,Shoes,Sports Shoes,Black"])
+    r = client.post("/integrity", files={"catalog": ("c.csv", csv, "text/csv"),
+                                         "images": ("i.zip", _zip({"imgs/a.png": same, "imgs/b.png": same, "imgs/c.png": jpeg(color=(20, 40, 220))}), "application/zip")})
+    assert r.status_code == 200, r.text
+    b = r.json()
+    assert b["summary"]["n_listings"] == 3 and b["summary"]["stage0"]["ran"] is False
+    reused = [f for f in b["flags"] if f["detector"] == "reused_photo"]
+    assert len(reused) == 1 and reused[0]["severity"] == "high" and reused[0]["status"] == "suspected"
+    assert {l["id"] for l in reused[0]["listings"]} == {1, 2}
+    assert b["flags"][0]["detector"] == "reused_photo"  # high-severity reused photos rank first
+
+
+def test_integrity_missing_columns_422(client):
+    r = client.post("/integrity", files={"catalog": ("c.csv", "id,title\n1,x", "text/csv"),
+                                         "images": ("i.zip", _zip({"a.png": _patterned(1)}), "application/zip")})
+    assert r.status_code == 422 and "missing columns" in r.json()["detail"]
+
+
+def test_integrity_image_not_in_zip_422(client):
+    csv = CAT_COLS + "\n1,x,missing.png,Men,Apparel,Topwear,Tshirts,Black"
+    r = client.post("/integrity", files={"catalog": ("c.csv", csv, "text/csv"),
+                                         "images": ("i.zip", _zip({"other.png": _patterned(1)}), "application/zip")})
+    assert r.status_code == 422 and "not in the zip" in r.json()["detail"]
+
+
+def test_integrity_bad_zip_422(client):
+    csv = CAT_COLS + "\n1,x,a.png,Men,Apparel,Topwear,Tshirts,Black"
+    r = client.post("/integrity", files={"catalog": ("c.csv", csv, "text/csv"), "images": ("i.zip", b"not a zip", "application/zip")})
+    assert r.status_code == 422 and "valid zip" in r.json()["detail"]
