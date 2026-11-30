@@ -1,0 +1,19 @@
+{
+  "reused_photo": {
+    "split": "train",
+    "n_listings": 30421,
+    "n_flagged_pairs": 184,
+    "flagged_by_stratum": {
+      "low": 164,
+      "high": 14,
+      "medium": 6
+    },
+    "n_nonflagged_listings": 30181
+  },
+  "contradiction": {
+    "split": "test",
+    "n_listings": 6519,
+    "n_flagged_listings": 130,
+    "n_nonflagged_listings": 6389
+  }
+}

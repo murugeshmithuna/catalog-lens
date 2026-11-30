@@ -1,0 +1,21 @@
+{
+  "status": "suspected (not human-verified)",
+  "n_pairs_considered": 403,
+  "n_flagged": 184,
+  "by_severity": {
+    "low": 164,
+    "high": 14,
+    "medium": 6
+  },
+  "by_bucket": {
+    "identical_photo": 179,
+    "similar_photo": 5
+  },
+  "by_severity_and_bucket": {
+    "high|identical_photo": 14,
+    "low|identical_photo": 159,
+    "low|similar_photo": 5,
+    "medium|identical_photo": 6
+  },
+  "n_listings_involved": 240
+}

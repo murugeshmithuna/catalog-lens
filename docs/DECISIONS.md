@@ -64,3 +64,38 @@
 - **Startup warm-up**: the first real request took 1.4 s (first CLIP forward pass); a dummy prediction at startup moves that cost out of the request path. Steady state on CPU: p50 30.5 ms, p95 32.6 ms.
 - **Metric-regression test uses the real model**: the shipped fusion weights (2 MB) + 50 stratified VAL items' cached embeddings are committed; CI fails if macro-F1 drops below the stored value or >2% of predictions change.
 - **CI installs CPU-only torch** from the PyTorch CPU index (the default Linux wheel pulls ~2 GB of CUDA), and runs `pytest -m "not slow"`.
+
+## Listing Integrity (Phase 2: P13–P17)
+
+### Duplicate count reconciliation
+- **True count: 403 train pairs with CLIP image cosine > 0.98** (all i<j pairs; `results/integrity_pairs_summary.json`). The 222 in `results/near_duplicates_summary.json` (left unchanged) comes from `retrieval.index.near_duplicates`, and two effects explain the whole gap:
+  1. **One neighbour per item.** It searched k=2, assumed neighbour 0 was the item itself, kept only neighbour 1, then kept the pair only if `id_a < id_b`. Groups of 3+ near-identical photos (k items → k(k−1)/2 pairs; 121 items have more than one twin) collapse, and non-mutual pairs can drop: **403 → 275**.
+  2. **Ties at cosine 1.0.** For pixel-identical photos the twin ties the item itself, and FAISS returned the twin as neighbour 0 for 113 items, making neighbour 1 the item itself; that self-pair fails `id_a < id_b`: **275 → 222**. Reproduced exactly by re-running the original FAISS path.
+- Threshold, normalisation (embeddings are already unit-norm), split and self-pair handling are otherwise identical. The cross-split counts (111 val / 111 test items with a train twin) used k=1 against a train-only index, so they're unaffected.
+- **Why it matters:** the earlier leakage check still holds (the twin-free test subset changed results by ≤0.0007), but any count of reused photos must start from 403.
+
+### Identical vs similar photos
+- **Perceptual hash (pHash, 64-bit) Hamming distance ≤ 4 = "identical_photo"**; CLIP > 0.98 but pHash > 4 = "similar_photo". CLIP embeds *meaning*, so two lipsticks in the same packaging score ~0.99 even when the shade differs; pHash compares low-frequency pixel structure, so it separates "the same file re-used" from "a similar-looking photo". Result: 377 identical, 26 similar.
+
+### Detector 1: reused photo (severity rules)
+- Flag when a pair (either bucket) differs in a product-defining field: article type, subcategory, gender, colour. **High** = article type or subcategory differs (different kind of product); **medium** = gender; **low** = colour only, because shade variants in near-identical packaging (lipsticks, nail polish) are often legitimate. 184 flagged: 14 high, 6 medium, 164 low.
+- **Observed while building:** several "high" pairs are the *same product filed under two categories* (Idee sunglasses, Park Avenue tie). That's a taxonomy inconsistency, not a wrong photo, so the review page has a separate "same product, conflicting labels" verdict that is excluded from precision.
+
+### Detector 2: photo contradicts its description
+- CLIP zero-shot with the cached image embeddings. Prompts: `a photo of a {colour} {articleType}` over the 33 colours seen ≥50 times in train (Multi excluded); `a photo of a {articleType}` over types seen ≥20 times within the product's masterCategory; `a photo of {a man|a woman|a boy|a girl} wearing a {articleType}` only for photos the validated image-type proxy calls on-model, and never for Unisex.
+- **Near-synonym colour families count as a match** (Navy Blue/Blue/Teal, Grey/Grey Melange/Charcoal/Steel/Silver, etc.): a 60×80 photo can't separate them, and flagging them would only produce noise.
+- **Rule:** stated value outside top-k (colour 3, type 3, gender 1) AND margin (top score − stated score, CLIP logit units) above a per-field threshold. **Thresholds chosen on VAL** so ~2% of val products are flagged in total (same flag rate among each field's out-of-top-k candidates, bisected so the union hits 2%), then **frozen** in `results/contradiction_thresholds.json` before TEST was touched. Val 2.01% → test 1.99%, so the rule transfers.
+- **Why not "stated colour isn't CLIP's top pick":** CLIP is uncertain on small images, light colours on white backgrounds, multi-colour items and unusual names ("Mushroom Brown"); a top-1 miss happens constantly on correct listings. Top-k plus a margin flags only confident disagreements.
+- **False-alarm patterns seen on val (documented before review):** (1) this taxonomy files many sandals under "Flats", and CLIP correctly sees sandals; (2) light shades read as their neighbours (a red check shirt as pink); (3) for perfume and cosmetics, "colour" often describes the bottle or the shade name, not what's visible; (4) adult women are read as "girls" by CLIP (13 of 26 gender flags on val), a CLIP bias worth noting in its own right; (5) mufflers vs scarves/stoles are near-synonyms.
+- **Real-looking catches on val:** "Puma Men Attack Black T-shirt" shows pink briefs; "Nike Men Printed Black Tshirts" shows a woman in a purple salwar suit; "Pacific Gold Men Brown Leather…" shows a woman in a kurta. Still *suspected* until the blind review.
+
+### Blind review design (P16)
+- 400 rows: per detector, 100 flagged + 100 random non-flagged from the same split, shuffled (seed 42). The sheet never shows the detector or whether a row was flagged (`results/review_key.csv` holds that).
+- Detector 1's random rows are also **pairs** (a random non-flagged listing + its nearest train neighbour), so pair-vs-single doesn't reveal the flag.
+- Detector 1 is **stratified**: all 14 high and 6 medium flags plus 80 of 164 low. Overall precision is therefore the stratum-size-weighted mean (normal-approximation CI), with per-severity Wilson CIs alongside.
+- Affected estimate = N_flagged × precision + N_non-flagged × miss rate, with the interval from the same formula at the CI bounds. Detector 1 counts flagged *pairs* (each real-error pair has at least one wrong listing), so it's a lower-bound-style estimate.
+- `scripts/score_review.py` exits without computing anything while any row lacks a verdict.
+
+### Roboflow sample (P17 step 1)
+- 602 train images: 100 from P14 flagged pairs, 100 the frozen P15 rule would flag on train (applied for sampling only), 100 with the most ambiguous CLIP image-type score (p_on_model ≈ 0.5: collages, close-ups, odd shots), and the rest stratified by masterCategory × image type with a floor of 10 per stratum.
+- **Deviation from the kit:** it asked for "lowest-confidence images from the image model", but every image model was fit on train, so train confidences are optimistic. Image-type ambiguity is the stand-in.

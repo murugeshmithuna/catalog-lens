@@ -1,0 +1,57 @@
+{
+  "split": "val",
+  "status": "suspected (not human-verified)",
+  "n_products": 6519,
+  "n_products_flagged": 131,
+  "flag_rate": 0.020095106611443474,
+  "checked_by_field": {
+    "colour": 6428,
+    "articleType": 6413,
+    "gender": 2192
+  },
+  "flagged_by_field": {
+    "articleType": 59,
+    "colour": 51,
+    "gender": 26
+  },
+  "thresholds": {
+    "colour": 7.884106222254212,
+    "articleType": 14.326560974114168,
+    "gender": 2.4793971873711302
+  },
+  "top_k": {
+    "colour": 3,
+    "articleType": 3,
+    "gender": 1
+  },
+  "top_confusions": {
+    "colour": {
+      "Black -> Grey Melange": 5,
+      "Red -> Pink": 3,
+      "Black -> Skin": 2,
+      "Red -> White": 2,
+      "Silver -> Pink": 2,
+      "Black -> Maroon": 2,
+      "Black -> Purple": 2,
+      "Navy Blue -> Grey Melange": 1
+    },
+    "articleType": {
+      "Flats -> Sandals": 30,
+      "Flats -> Sports Sandals": 8,
+      "Flats -> Flip Flops": 5,
+      "Mufflers -> Scarves": 4,
+      "Flats -> Heels": 3,
+      "Flats -> Formal Shoes": 2,
+      "Mufflers -> Stoles": 2,
+      "Tshirts -> Briefs": 2
+    },
+    "gender": {
+      "Women -> Girls": 13,
+      "Men -> Girls": 4,
+      "Men -> Women": 4,
+      "Men -> Boys": 2,
+      "Women -> Men": 2,
+      "Boys -> Girls": 1
+    }
+  }
+}

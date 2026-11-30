@@ -1,0 +1,15 @@
+{
+  "chosen_on": "val",
+  "target_flag_rate": 0.02,
+  "top_k": {
+    "colour": 3,
+    "articleType": 3,
+    "gender": 1
+  },
+  "margin_thresholds": {
+    "colour": 7.884106222254212,
+    "articleType": 14.326560974114168,
+    "gender": 2.4793971873711302
+  },
+  "frozen": true
+}

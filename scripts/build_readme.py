@@ -27,6 +27,46 @@ def diff(d):
 
 
 clean, ft, ret, nd = j("cleaning_log.json"), j("final_test.json"), j("retrieval_val.json"), j("near_duplicates_summary.json")
+ip, rp = j("integrity_pairs_summary.json"), j("flags_reused_photo_summary.json")
+cv_, ct_, isc = j("flags_contradiction_val_summary.json"), j("flags_contradiction_test_summary.json"), j("integrity_scores.json")
+
+
+def integrity_md(h="##"):
+    """Listing-integrity section, from results JSON only. Precision appears only once the human review is scored."""
+    if not (ip and rp and ct_):
+        return ""
+    rec = ip["reconciliation"]
+    if isc:
+        def pr(d):
+            p = d["precision"]
+            return f"{p['rate']:.2f} [{p['ci95'][0]:.2f}, {p['ci95'][1]:.2f}]"
+        def est(d):
+            a = d["affected_estimate"]
+            return f"{a['share_of_split']:.1%} [{a['share_interval'][0]:.1%}, {a['share_interval'][1]:.1%}]"
+        measured = (f"Measured on {isc['n_reviewed']} hand-checked items (blind review): detector 1 precision {pr(isc['reused_photo'])}; "
+                    f"detector 2 precision {pr(isc['contradiction'])}. Estimated share of listings affected: "
+                    f"train {est(isc['reused_photo'])} (detector 1), test {est(isc['contradiction'])} (detector 2).")
+    else:
+        measured = ("**Not yet measured.** Every flag below is *suspected*. Precision and the share of the catalog affected "
+                    "will come from a blind hand review of 400 items (`results/review_sheet.csv`), scored by `scripts/score_review.py`.")
+    return f"""{h} Listing Integrity (Phase 2, in progress)
+Catalog checks usually confirm that fields are filled in, not that the photo agrees with them. This module looks for listings where **the photo may be selling the wrong product**: one photo reused across different products, or a photo that contradicts its own description.
+
+{measured}
+
+| Detector | Split | What it flags | Flagged (suspected) |
+|---|---|---|---|
+| 1. Reused photo | train | Near-identical photos (CLIP > {ip['threshold_clip_cosine']}, pHash split) whose listings differ in article type, subcategory, gender or colour | {rp['n_flagged']} pairs: high {rp['by_severity'].get('high', 0)}, medium {rp['by_severity'].get('medium', 0)}, low (colour only) {rp['by_severity'].get('low', 0)} |
+| 2. Photo vs description | test | Stated colour / article type / gender outside CLIP's top-k with a margin above a threshold frozen on val | {ct_['n_products_flagged']} listings ({ct_['flag_rate']:.1%}; val {cv_['flag_rate']:.1%}) |
+
+- {ip['n_pairs']} near-identical train photo pairs: {ip['buckets']['identical_photo']['n_pairs']} pixel-identical (pHash distance ≤ {ip['phash_identical_max_distance']}), {ip['buckets']['similar_photo']['n_pairs']} similar-looking; {ip['any_field_differing']} pairs differ in at least one product field.
+- The earlier near-duplicate count ({rec['original_code_pairs']}) undercounted: it kept one nearest neighbour per item ({rec['old_method_pairs']}), and pixel-identical twins tied with the item itself ({rec['self_pairs_returned_as_neighbour1']} self-pairs dropped). See `docs/DECISIONS.md`.
+- Known false-alarm patterns (detector 2): this taxonomy files many sandals under "Flats"; near-synonym colours; perfume "colour" means the bottle; adult women read as "girls" by CLIP. Colour-only reused photos are often legitimate shade variants in near-identical packaging.
+- Galleries (open locally; images come from the dataset folder): `results/flags_reused_photo_gallery.html`, `results/flags_contradiction_test_gallery.html`.
+- No returns or revenue data: this measures **risk**, not cost.
+"""
+
+
 llm_val, abl, tags, fix = j("llm_vs_trained_val.json"), j("fusion_ablation_val.json"), j("error_tags.json"), j("fix_class_weights_val.json")
 lat, emb, cnn, sl = j("api_latency.json"), j("embedding_run.json"), j("cnn_training_log.json"), j("slices_fusion_img_txt_test.json")
 agree = j("check_agreement.json") or {"image_type": {"checked": 0}, "skin_tone": {"checked": 0}}
@@ -128,7 +168,7 @@ Image and text are complementary: together they beat either alone. Adding gender
 |---|---|---|---|---|---|
 {ret_rows}
 
-Near-duplicates: {nd['train_pairs_above_thresh']} train pairs with image cosine > {nd['threshold']}. The 20 closest pairs (in `results/near_duplicates.csv`, with an empty `human_verdict` column) are mostly the same photo listed under a different title, gender or colour name.
+Near-duplicates: {ip['n_pairs'] if ip else nd['train_pairs_above_thresh']} train pairs with image cosine > {nd['threshold']} (corrected from an earlier {nd['train_pairs_above_thresh']}; see Listing Integrity). The 20 closest pairs (in `results/near_duplicates.csv`, with an empty `human_verdict` column) are mostly the same photo listed under a different title, gender or colour name.
 
 ### Claude vs trained models (same items)
 | Model | Usage macro-F1 (val, 300) | Valid JSON | Cost / 1,000 items | Mean latency |
@@ -166,6 +206,7 @@ Category and colour slices: `results/slices_fusion_img_txt_test.json` and the ch
 | `POST /predict` | {lat['predict_ms_roundtrip']['p50']:.1f} ms | {lat['predict_ms_roundtrip']['p95']:.1f} ms | {lat['n_requests']} requests, {lat['device'].upper()}, {lat['machine']}, in-process client |
 | `POST /similar` (k=10) | {lat['similar_ms_roundtrip']['p50']:.1f} ms | {lat['similar_ms_roundtrip']['p95']:.1f} ms | same |
 
+{integrity_md()}
 ## How to run
 ```bash
 uv venv --python 3.11 .venv && source .venv/bin/activate
@@ -294,7 +335,7 @@ Device / compute: {emb['device']} (Apple M4 MacBook) for training; CPU for servi
 | Index | recall@5 | recall@10 | MRR | p95 latency |
 |---|---|---|---|---|
 """ + "\n".join(f"| {k} | {f3(v['same_articleType']['recall@5'])} | {f3(v['same_articleType']['recall@10'])} | {f3(v['same_articleType']['mrr@10'])} | {v['latency_ms_single_query']['p95']:.2f} ms |" for k, v in ret.items()) + f"""
-Near-duplicate finding: {nd['train_pairs_above_thresh']} train pairs > {nd['threshold']} cosine; {nd['cross_split']['val'][[k for k in nd['cross_split']['val'] if k.startswith('image_cosine')][0]]} val and {nd['cross_split']['test'][[k for k in nd['cross_split']['test'] if k.startswith('image_cosine')][0]]} test items have an image twin in train; top-20 pairs are mostly re-listed photos (check `human_verdict` yourself).
+Near-duplicate finding: {ip['n_pairs'] if ip else nd['train_pairs_above_thresh']} train pairs > {nd['threshold']} cosine (the original script reported {nd['train_pairs_above_thresh']}; reconciled in P13); {nd['cross_split']['val'][[k for k in nd['cross_split']['val'] if k.startswith('image_cosine')][0]]} val and {nd['cross_split']['test'][[k for k in nd['cross_split']['test'] if k.startswith('image_cosine')][0]]} test items have an image twin in train; top-20 pairs are mostly re-listed photos (check `human_verdict` yourself).
 
 ## LLM vs trained, same 300 val items (P08)
 | Model | macro-F1 (usage) | valid JSON % | cost / 1k items | mean latency |
@@ -324,6 +365,7 @@ Claude few-shot on 300 test items: {f3(llm_t['claude_few_shot']['macro_f1_usage'
 ## Serving (P12)
 - p50 / p95 /predict latency (CPU): {lat['predict_ms_roundtrip']['p50']:.1f} / {lat['predict_ms_roundtrip']['p95']:.1f} ms | Tests passing: {n_tests} | CI: {ci_info.get('conclusion', '?')} {ci_info.get('url', '')}
 
+{integrity_md("##")}
 ## Embeddings (P03)
 - CLIP {emb['model']}, dim {emb['dim']}, device {emb['device']}
 - Throughput (train): {emb['splits']['train']['image_items_per_sec']:.0f} images/s, {emb['splits']['train']['text_items_per_sec']:.0f} titles/s

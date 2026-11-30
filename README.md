@@ -67,7 +67,7 @@ Image and text are complementary: together they beat either alone. Adding gender
 | Text | 0.976 | 0.986 | 0.943 | 0.901 | 1.48 ms |
 | Combined | 0.982 | 0.992 | 0.954 | 0.927 | 1.66 ms |
 
-Near-duplicates: 222 train pairs with image cosine > 0.98. The 20 closest pairs (in `results/near_duplicates.csv`, with an empty `human_verdict` column) are mostly the same photo listed under a different title, gender or colour name.
+Near-duplicates: 403 train pairs with image cosine > 0.98 (corrected from an earlier 222; see Listing Integrity). The 20 closest pairs (in `results/near_duplicates.csv`, with an empty `human_verdict` column) are mostly the same photo listed under a different title, gender or colour name.
 
 ### Claude vs trained models (same items)
 | Model | Usage macro-F1 (val, 300) | Valid JSON | Cost / 1,000 items | Mean latency |
@@ -108,6 +108,22 @@ Category and colour slices: `results/slices_fusion_img_txt_test.json` and the ch
 |---|---|---|---|
 | `POST /predict` | 30.5 ms | 32.6 ms | 200 requests, CPU, Darwin arm64, in-process client |
 | `POST /similar` (k=10) | 31.5 ms | 33.1 ms | same |
+
+## Listing Integrity (Phase 2, in progress)
+Catalog checks usually confirm that fields are filled in, not that the photo agrees with them. This module looks for listings where **the photo may be selling the wrong product**: one photo reused across different products, or a photo that contradicts its own description.
+
+**Not yet measured.** Every flag below is *suspected*. Precision and the share of the catalog affected will come from a blind hand review of 400 items (`results/review_sheet.csv`), scored by `scripts/score_review.py`.
+
+| Detector | Split | What it flags | Flagged (suspected) |
+|---|---|---|---|
+| 1. Reused photo | train | Near-identical photos (CLIP > 0.98, pHash split) whose listings differ in article type, subcategory, gender or colour | 184 pairs: high 14, medium 6, low (colour only) 164 |
+| 2. Photo vs description | test | Stated colour / article type / gender outside CLIP's top-k with a margin above a threshold frozen on val | 130 listings (2.0%; val 2.0%) |
+
+- 403 near-identical train photo pairs: 377 pixel-identical (pHash distance ≤ 4), 26 similar-looking; 192 pairs differ in at least one product field.
+- The earlier near-duplicate count (222) undercounted: it kept one nearest neighbour per item (275), and pixel-identical twins tied with the item itself (113 self-pairs dropped). See `docs/DECISIONS.md`.
+- Known false-alarm patterns (detector 2): this taxonomy files many sandals under "Flats"; near-synonym colours; perfume "colour" means the bottle; adult women read as "girls" by CLIP. Colour-only reused photos are often legitimate shade variants in near-identical packaging.
+- Galleries (open locally; images come from the dataset folder): `results/flags_reused_photo_gallery.html`, `results/flags_contradiction_test_gallery.html`.
+- No returns or revenue data: this measures **risk**, not cost.
 
 ## How to run
 ```bash
