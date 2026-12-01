@@ -36,15 +36,15 @@ PAGES = "https://murugeshmithuna.github.io/catalog-lens/report/"
 def stage0_md(use):
     if use.get("backend", "").startswith("local"):
         return ("A 5-class usability classifier (product only, on model, detail/text, multi/collage, unusable). The 602 sampled images "
-                f"were labelled (AI-assisted): {', '.join(f'{k} {v}' for k, v in use['label_counts'].items())}; no size charts, "
+                f"were labelled by Claude vision models (human spot-check pending): {', '.join(f'{k} {v}' for k, v in use['label_counts'].items())}; no size charts, "
                 "close-ups or broken images turned up, so in this catalog stage 0 mostly separates product-only from on-model photos. "
                 "A logistic-regression probe on the CLIP image embeddings, 5-fold cross-validated over all "
                 f"{use['cv5']['n']} images: accuracy {use['cv5']['accuracy']:.3f}, macro-F1 {use['cv5']['macro_f1']:.2f}; "
                 f"multi/collage recall only {use['cv5']['per_class']['multi_or_collage']['recall']:.2f} "
-                f"({use['cv5']['per_class']['multi_or_collage']['support']:.0f} examples). Measured against those labels "
-                "(`results/usability_eval.json`). Stage 0 runs with this local model now. The same labelled set "
-                "is exported in Roboflow's folder format (`data/roboflow_labeled/`) for training in Roboflow; "
-                "`catalog_lens.integrity.usability` already calls a Roboflow model through the Inference SDK once one is trained.")
+                f"({use['cv5']['per_class']['multi_or_collage']['support']:.0f} examples). Measured against those AI labels "
+                "(`results/usability_eval.json`). Stage 0 runs with this local model. **No Roboflow model has been trained yet:** the labelled set is exported in "
+                "Roboflow's folder format (`data/roboflow_labeled/`), and `catalog_lens.integrity.usability` is a tested client for the "
+                "Roboflow Inference SDK that takes over once a model exists.")
     return ("A 5-class usability classifier (product only, on model, detail/text, multi/collage, unusable), hand-labelled and trained in Roboflow, "
             f"called through the Roboflow Inference SDK: accuracy {use['accuracy']:.2f}, macro-F1 {use['macro_f1']:.2f} on "
             f"{use['n_test_images']} hand-labelled test images (`results/usability_eval.json`).")
@@ -63,7 +63,8 @@ def integrity_md(h="##"):
             a = d["affected_estimate"]
             return f"{a['share_of_split']:.1%} [{a['share_interval'][0]:.1%}, {a['share_interval'][1]:.1%}]"
         who = isc.get("reviewer", "human")
-        how = "blind review (AI-assisted)" if who.startswith("ai") else "blind hand review"
+        how = ("blind review by Claude vision models (they never saw which items were flagged); human review pending"
+               if who.startswith("ai") else "blind hand review")
         measured = (f"Measured on {isc['n_reviewed']} items, {how}. Detector 1 precision {pr(isc['reused_photo'])}; "
                     f"detector 2 precision {pr(isc['contradiction'])}. Estimated share of listings affected: "
                     f"train {est(isc['reused_photo'])} (detector 1), test {est(isc['contradiction'])} (detector 2).")
@@ -78,7 +79,7 @@ def integrity_md(h="##"):
     else:
         measured = ("**Not yet measured.** Every flag below is *suspected*. Precision and the share of the catalog affected "
                     "will come from a blind hand review of 400 items (`results/review_sheet.csv`), scored by `scripts/score_review.py`.")
-    return f"""{h} Listing Integrity (Phase 2, in progress)
+    return f"""{h} Listing Integrity: is the photo selling the wrong product?
 Catalog checks usually confirm that fields are filled in, not that the photo agrees with them. This module looks for listings where **the photo may be selling the wrong product**: one photo reused across different products, or a photo that contradicts its own description.
 
 {measured}
@@ -96,13 +97,13 @@ Catalog checks usually confirm that fields are filled in, not that the photo agr
 
 ```
 catalog CSV + images
-   └─ stage 0  usability (Roboflow-trained classifier): unusable / size-chart images skip the colour check
+   └─ stage 0  usability classifier (local CLIP probe; Roboflow planned): unusable / size-chart images skip the colour check
    └─ detector 1  same photo, different product   (CLIP cosine > 0.98, pHash split, field diff → severity)
    └─ detector 2  photo contradicts description    (CLIP prompts, top-k + margin, thresholds frozen on val)
    └─ ranked report (HTML / JSON) → blind human review → precision with confidence intervals
 ```
 
-**How Roboflow is used (stage 0).** {(stage0_md(use)) if use else "A 5-class usability classifier (product only, on model, detail/text, multi/collage, unusable) is being hand-labelled and trained in Roboflow on 602 sampled images (`results/roboflow_sample.csv`); `catalog_lens.integrity.usability` calls it through the Roboflow Inference SDK (separate venv, `requirements-roboflow.txt`). **Not yet trained, so stage 0 hasn't run.**"}
+**Stage 0 (usability filter).** {(stage0_md(use)) if use else "A 5-class usability classifier (product only, on model, detail/text, multi/collage, unusable) is being hand-labelled and trained in Roboflow on 602 sampled images (`results/roboflow_sample.csv`); `catalog_lens.integrity.usability` calls it through the Roboflow Inference SDK (separate venv, `requirements-roboflow.txt`). **Not yet trained, so stage 0 hasn't run.**"}
 
 Run it: `python scripts/integrity_report.py --split test` (or `--catalog my.csv`), or `POST /integrity` with a catalog CSV + images zip (≤200 rows).
 """
@@ -161,8 +162,11 @@ readme = f"""# Catalog Lens
 
 Catalog Lens reads a fashion product's **photo and title** and predicts what the product is for (its occasion: Casual, Sports, Ethnic, Formal or Smart Casual). It also finds visually and semantically similar products, tests whether an LLM (Claude) can do the same job without training, checks whether accuracy holds across customer segments, and serves predictions and search behind a FastAPI service with tests and CI.
 
+**Highlight: [Listing Integrity](#listing-integrity-is-the-photo-selling-the-wrong-product)** finds listings whose photo can't be the product described (one photo reused across different products, or a photo that contradicts its own colour, type or gender), with a [live report](https://murugeshmithuna.github.io/catalog-lens/report/).
+
 Every number below is generated from `results/*.json` by `scripts/build_readme.py`.
 
+{integrity_md()}
 ## Problem
 Retail catalogs need consistent attributes (occasion, article type, colour) to power filters, search and recommendations, and hand-tagging thousands of products is slow and inconsistent. Here the target is **`usage` (occasion)**: it is subjective, imbalanced ({cls['Casual']:,} Casual vs {cls['Smart Casual']} Smart Casual), and needs both image and text, which makes it a realistic attribute-tagging problem. The main metric is **macro-F1**, which weights every class equally; accuracy is misleading here because always answering "Casual" scores {f3(ft['models']['majority']['accuracy'])} accuracy.
 
@@ -247,7 +251,6 @@ Category and colour slices: `results/slices_fusion_img_txt_test.json` and the ch
 | `POST /predict` | {lat['predict_ms_roundtrip']['p50']:.1f} ms | {lat['predict_ms_roundtrip']['p95']:.1f} ms | {lat['n_requests']} requests, {lat['device'].upper()}, {lat['machine']}, in-process client |
 | `POST /similar` (k=10) | {lat['similar_ms_roundtrip']['p50']:.1f} ms | {lat['similar_ms_roundtrip']['p95']:.1f} ms | same |
 
-{integrity_md()}
 ## How to run
 ```bash
 uv venv --python 3.11 .venv && source .venv/bin/activate

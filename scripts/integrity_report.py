@@ -35,7 +35,7 @@ def measured_box(scores: dict | None) -> str:
         x = d["affected_estimate"]
         return f"{x['share_of_split']:.1%} [{x['share_interval'][0]:.1%}, {x['share_interval'][1]:.1%}]"
     ai = scores.get("reviewer", "human").startswith("ai")
-    who = ("items</b> (blind review, AI-assisted; 95% intervals): " if ai
+    who = ("items</b> (blind review by Claude vision models; human review pending; 95% intervals): " if ai
            else "hand-checked items</b> (blind review, 95% intervals): ")
     return (f"<b>Measured on {scores['n_reviewed']} {who}"
             f"reused-photo precision {p(scores['reused_photo'])}; photo-vs-description precision {p(scores['contradiction'])}. "
@@ -76,7 +76,7 @@ def render(report: dict, title: str, scores: dict | None) -> str:
 footer{{color:var(--mut);font-size:13px;margin-top:28px}} a{{color:var(--contra)}}
 </style></head><body><div class="w">
 <h1>{html.escape(title)}</h1>
-<p class="lede">Listings where the photo may be selling the wrong product: one photo reused across different products, or a photo that contradicts its own description. Built with CLIP, perceptual hashing and a Roboflow-trained usability classifier as part of <a href="https://github.com/murugeshmithuna/catalog-lens">Catalog Lens</a>.</p>
+<p class="lede">Listings where the photo may be selling the wrong product: one photo reused across different products, or a photo that contradicts its own description. Built with CLIP, perceptual hashing and a usability classifier as part of <a href="https://github.com/murugeshmithuna/catalog-lens">Catalog Lens</a>.</p>
 <div class="box">{measured_box(scores)}</div>
 <div class="stats"><div class="stat"><b>{s['n_listings']:,}</b><span>listings checked</span></div>
 <div class="stat"><b>{s['reused_photo']['flagged_pairs']}</b><span>suspected reused-photo pairs (of {s['reused_photo']['near_identical_pairs']} near-identical)</span></div>

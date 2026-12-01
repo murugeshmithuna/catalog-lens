@@ -1,8 +1,8 @@
 # The photo was selling the wrong product
 
-> **DRAFT for Mithuna to rewrite in her own voice.** The review and image labels were AI-assisted; keep that one phrase when you rewrite.
+> **DRAFT for Mithuna to rewrite in her own voice.** The 400-item review and the 602 image labels were done by Claude vision models, and no Roboflow model has been trained yet. Keep both facts accurate when you rewrite, or do your own review first and update the numbers.
 
-I spent a few years working on product catalogs: taxonomies, attribute classifiers, and a lot of error analysis on why a model tagged a dress as a kurta. When I rebuilt that work as a portfolio project, Catalog Lens, I expected the interesting part to be the models. It turned out to be one CSV file I almost ignored.
+I spent a few years working on product catalogs: taxonomies, attribute classifiers, and a lot of error analysis. When I rebuilt that work as a portfolio project, Catalog Lens, I expected the interesting part to be the models. It turned out to be one CSV file I almost ignored.
 
 ## What I set out to build
 
@@ -12,7 +12,7 @@ Catalog Lens takes a fashion product's photo and title and predicts its attribut
 
 Early on I ran a standard leakage check: find near-identical images, so the same photo doesn't sit in both training and test data. It reported 222 pairs in the training set and I moved on.
 
-Weeks later I asked a different question of the same pairs: **are any of these different products sold with the same photo?** A quick recount found 403 pairs, not 222. Before using either number I had to know which was right.
+The next day I asked a different question of the same pairs: **are any of these different products sold with the same photo?** A quick recount found 403 pairs, not 222. Before using either number I had to know which was right.
 
 The 222 came from my own code. It kept only each item's single nearest neighbour, so when four listings shared a photo it counted at most four pairs instead of six. Worse, when two photos were pixel-identical, the search sometimes returned the twin before the item itself, and my code paired the item with itself and threw it away. I reproduced 222 exactly by re-running the old code. "The nearest neighbour of an item is itself" sounds safe, and it breaks on exact duplicates, which are exactly the cases this project is about.
 
@@ -24,11 +24,11 @@ Of the 403 pairs, 192 differ in at least one product field. One photo is listed 
 
 **Detector 2: the photo contradicts its own description.** For each listing I score the photo against text prompts like "a photo of a black t-shirt" for every common colour, and do the same for article type and (on photos with a person) gender. A listing is flagged only when its stated value falls outside CLIP's top three *and* loses by a clear margin. CLIP misses all the time on correct listings, so "not the top pick" alone would flag thousands. I chose the threshold on the validation set to flag about 2%, froze it, and only then ran it on test: 1.99%. Some of the top flags: a "Puma Men Black T-shirt" whose photo shows briefs; a "Nike Men Printed Black T-shirt" whose photo shows a woman in a salwar suit.
 
-**Stage 0, with Roboflow.** Some photos aren't product photos at all: size charts, label close-ups, collages, blanks. They cause false alarms in the colour check, because a size chart has no garment colour. I labelled 602 sampled images into five classes (AI-assisted), trained a small classifier on the CLIP embeddings, and exported the same set in Roboflow's format; the pipeline already calls a Roboflow model through the Inference SDK once one is trained. The surprise: the sample had no size charts, close-ups or broken images at all. It was 344 product-only, 251 on-model and 7 multi-item photos. Cross-validated accuracy was 98.8%, but recall on the rare multi-item class was 29% on 7 examples. Its single test-split example happened to be right, giving a 100% test score I didn't trust. In this catalog stage 0 changed nothing; it is a guard for messier ones.
+**Stage 0: a usability filter.** Some photos aren't product photos at all: size charts, label close-ups, collages, blanks. They cause false alarms in the colour check, because a size chart has no garment colour. 602 sampled images were labelled into five classes by Claude vision models. I trained a small classifier on the CLIP embeddings and exported the set in Roboflow's format; a Roboflow model isn't trained yet, though the pipeline already has a client for one. The surprise: the sample had no size charts, close-ups or broken images at all. It was 344 product-only, 251 on-model and 7 multi-item photos. Cross-validated accuracy was 98.8%, but recall on the rare multi-item class was 29% on 7 examples. Its single test-split example happened to be right, giving a 100% test score I didn't trust. In this catalog stage 0 changed nothing; it is a guard for messier ones.
 
 ## What I measured, and how
 
-Every flag starts as "suspected". I ran a blind, AI-assisted review of 400 items: for each detector, 100 flagged and 100 random unflagged listings, shuffled together, with nothing on screen saying which was which. The random ones estimate what the detectors miss.
+Every flag starts as "suspected". 400 items were reviewed blind by Claude vision models (my own review is next): for each detector, 100 flagged and 100 random unflagged listings, shuffled together, with nothing on screen saying which was which. The random ones estimate what the detectors miss.
 
 - Detector 1 precision: 6% (95% CI 1–10%), weighted by severity. That sounds bad, and it hides the real result: colour-only pairs were almost all legitimate shade variants (2 real errors in 71), while **4 of 10 high-severity pairs were real errors**, and 11 pairs were the same product filed under conflicting categories or genders.
 - Detector 2 precision: 19% (12–28%). 19 of 100 flags were too ambiguous to call on 60×80 px thumbnails.
@@ -39,7 +39,7 @@ Every flag starts as "suspected". I ran a blind, AI-assisted review of 400 items
 ## What didn't work
 
 - **The colour check is weakest exactly where you'd expect:** light colours on white backgrounds, multi-colour items, and perfume, where "colour" describes the bottle.
-- **The catalog's own taxonomy fights the detector.** Many sandals are filed under "Flats", so CLIP "disagrees" while actually being right. Some reused-photo pairs are the same product filed under two categories. That's a real catalog problem, just a different one, so my review had a separate verdict for it.
+- **The catalog's own taxonomy fights the detector.** Many sandals are filed under "Flats", so CLIP "disagrees" while actually being right. Some reused-photo pairs are the same product filed under two categories. That's a real catalog problem, just a different one, so the review had a separate verdict for it.
 - **CLIP reads adult women as "girls".** About half the gender flags were this. It's a CLIP bias worth knowing about before using it on people.
 - **The review overturned my severity bet on gender.** Medium-severity (gender-only) pairs were almost never wrong photos; 5 of 6 were the same product filed as Men in one listing and Unisex in another.
 

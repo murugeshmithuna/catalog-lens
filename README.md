@@ -4,7 +4,39 @@
 
 Catalog Lens reads a fashion product's **photo and title** and predicts what the product is for (its occasion: Casual, Sports, Ethnic, Formal or Smart Casual). It also finds visually and semantically similar products, tests whether an LLM (Claude) can do the same job without training, checks whether accuracy holds across customer segments, and serves predictions and search behind a FastAPI service with tests and CI.
 
+**Highlight: [Listing Integrity](#listing-integrity-is-the-photo-selling-the-wrong-product)** finds listings whose photo can't be the product described (one photo reused across different products, or a photo that contradicts its own colour, type or gender), with a [live report](https://murugeshmithuna.github.io/catalog-lens/report/).
+
 Every number below is generated from `results/*.json` by `scripts/build_readme.py`.
+
+## Listing Integrity: is the photo selling the wrong product?
+Catalog checks usually confirm that fields are filled in, not that the photo agrees with them. This module looks for listings where **the photo may be selling the wrong product**: one photo reused across different products, or a photo that contradicts its own description.
+
+Measured on 400 items, blind review by Claude vision models (they never saw which items were flagged); human review pending. Detector 1 precision 0.06 [0.01, 0.10]; detector 2 precision 0.19 [0.12, 0.28]. Estimated share of listings affected: train 1.0% [0.2%, 5.5%] (detector 1), test 1.4% [0.4%, 6.0%] (detector 2).
+
+**What the review found.** Precision is low overall because most flags are colour-only pairs, and those are mostly legitimate shade variants (2 real errors in 71 decided). High-severity pairs (different kind of product) are where the signal is: 4 of 10 decided were real errors (40%), and 11 reviewed pairs were the same product filed under conflicting categories or genders, a separate catalog problem the precision number doesn't count. Thumbnails are 60×80 px, so colour calls are the least certain.
+
+| Detector | Split | What it flags | Flagged (suspected) |
+|---|---|---|---|
+| 1. Reused photo | train | Near-identical photos (CLIP > 0.98, pHash split) whose listings differ in article type, subcategory, gender or colour | 184 pairs: high 14, medium 6, low (colour only) 164 |
+| 2. Photo vs description | test | Stated colour / article type / gender outside CLIP's top-k with a margin above a threshold frozen on val | 130 listings (2.0%; val 2.0%) |
+
+- 403 near-identical train photo pairs: 377 pixel-identical (pHash distance ≤ 4), 26 similar-looking; 192 pairs differ in at least one product field.
+- The earlier near-duplicate count (222) undercounted: it kept one nearest neighbour per item (275), and pixel-identical twins tied with the item itself (113 self-pairs dropped). See `docs/DECISIONS.md`.
+- Known false-alarm patterns (detector 2): this taxonomy files many sandals under "Flats"; near-synonym colours; perfume "colour" means the bottle; adult women read as "girls" by CLIP. Colour-only reused photos are often legitimate shade variants in near-identical packaging.
+- **Live report (test split):** https://murugeshmithuna.github.io/catalog-lens/report/. Galleries for local review: `results/flags_reused_photo_gallery.html`, `results/flags_contradiction_test_gallery.html`.
+- No returns or revenue data: this measures **risk**, not cost.
+
+```
+catalog CSV + images
+   └─ stage 0  usability classifier (local CLIP probe; Roboflow planned): unusable / size-chart images skip the colour check
+   └─ detector 1  same photo, different product   (CLIP cosine > 0.98, pHash split, field diff → severity)
+   └─ detector 2  photo contradicts description    (CLIP prompts, top-k + margin, thresholds frozen on val)
+   └─ ranked report (HTML / JSON) → blind human review → precision with confidence intervals
+```
+
+**Stage 0 (usability filter).** A 5-class usability classifier (product only, on model, detail/text, multi/collage, unusable). The 602 sampled images were labelled by Claude vision models (human spot-check pending): product_only 344, on_model 251, multi_or_collage 7; no size charts, close-ups or broken images turned up, so in this catalog stage 0 mostly separates product-only from on-model photos. A logistic-regression probe on the CLIP image embeddings, 5-fold cross-validated over all 602 images: accuracy 0.988, macro-F1 0.80; multi/collage recall only 0.29 (7 examples). Measured against those AI labels (`results/usability_eval.json`). Stage 0 runs with this local model. **No Roboflow model has been trained yet:** the labelled set is exported in Roboflow's folder format (`data/roboflow_labeled/`), and `catalog_lens.integrity.usability` is a tested client for the Roboflow Inference SDK that takes over once a model exists.
+
+Run it: `python scripts/integrity_report.py --split test` (or `--catalog my.csv`), or `POST /integrity` with a catalog CSV + images zip (≤200 rows).
 
 ## Problem
 Retail catalogs need consistent attributes (occasion, article type, colour) to power filters, search and recommendations, and hand-tagging thousands of products is slow and inconsistent. Here the target is **`usage` (occasion)**: it is subjective, imbalanced (33,901 Casual vs 67 Smart Casual), and needs both image and text, which makes it a realistic attribute-tagging problem. The main metric is **macro-F1**, which weights every class equally; accuracy is misleading here because always answering "Casual" scores 0.780 accuracy.
@@ -108,36 +140,6 @@ Category and colour slices: `results/slices_fusion_img_txt_test.json` and the ch
 |---|---|---|---|
 | `POST /predict` | 30.5 ms | 32.6 ms | 200 requests, CPU, Darwin arm64, in-process client |
 | `POST /similar` (k=10) | 31.5 ms | 33.1 ms | same |
-
-## Listing Integrity (Phase 2, in progress)
-Catalog checks usually confirm that fields are filled in, not that the photo agrees with them. This module looks for listings where **the photo may be selling the wrong product**: one photo reused across different products, or a photo that contradicts its own description.
-
-Measured on 400 items, blind review (AI-assisted). Detector 1 precision 0.06 [0.01, 0.10]; detector 2 precision 0.19 [0.12, 0.28]. Estimated share of listings affected: train 1.0% [0.2%, 5.5%] (detector 1), test 1.4% [0.4%, 6.0%] (detector 2).
-
-**What the review found.** Precision is low overall because most flags are colour-only pairs, and those are mostly legitimate shade variants (2 real errors in 71 decided). High-severity pairs (different kind of product) are where the signal is: 4 of 10 decided were real errors (40%), and 11 reviewed pairs were the same product filed under conflicting categories or genders, a separate catalog problem the precision number doesn't count. Thumbnails are 60×80 px, so colour calls are the least certain.
-
-| Detector | Split | What it flags | Flagged (suspected) |
-|---|---|---|---|
-| 1. Reused photo | train | Near-identical photos (CLIP > 0.98, pHash split) whose listings differ in article type, subcategory, gender or colour | 184 pairs: high 14, medium 6, low (colour only) 164 |
-| 2. Photo vs description | test | Stated colour / article type / gender outside CLIP's top-k with a margin above a threshold frozen on val | 130 listings (2.0%; val 2.0%) |
-
-- 403 near-identical train photo pairs: 377 pixel-identical (pHash distance ≤ 4), 26 similar-looking; 192 pairs differ in at least one product field.
-- The earlier near-duplicate count (222) undercounted: it kept one nearest neighbour per item (275), and pixel-identical twins tied with the item itself (113 self-pairs dropped). See `docs/DECISIONS.md`.
-- Known false-alarm patterns (detector 2): this taxonomy files many sandals under "Flats"; near-synonym colours; perfume "colour" means the bottle; adult women read as "girls" by CLIP. Colour-only reused photos are often legitimate shade variants in near-identical packaging.
-- **Live report (test split):** https://murugeshmithuna.github.io/catalog-lens/report/. Galleries for local review: `results/flags_reused_photo_gallery.html`, `results/flags_contradiction_test_gallery.html`.
-- No returns or revenue data: this measures **risk**, not cost.
-
-```
-catalog CSV + images
-   └─ stage 0  usability (Roboflow-trained classifier): unusable / size-chart images skip the colour check
-   └─ detector 1  same photo, different product   (CLIP cosine > 0.98, pHash split, field diff → severity)
-   └─ detector 2  photo contradicts description    (CLIP prompts, top-k + margin, thresholds frozen on val)
-   └─ ranked report (HTML / JSON) → blind human review → precision with confidence intervals
-```
-
-**How Roboflow is used (stage 0).** A 5-class usability classifier (product only, on model, detail/text, multi/collage, unusable). The 602 sampled images were labelled (AI-assisted): product_only 344, on_model 251, multi_or_collage 7; no size charts, close-ups or broken images turned up, so in this catalog stage 0 mostly separates product-only from on-model photos. A logistic-regression probe on the CLIP image embeddings, 5-fold cross-validated over all 602 images: accuracy 0.988, macro-F1 0.80; multi/collage recall only 0.29 (7 examples). Measured against those labels (`results/usability_eval.json`). Stage 0 runs with this local model now. The same labelled set is exported in Roboflow's folder format (`data/roboflow_labeled/`) for training in Roboflow; `catalog_lens.integrity.usability` already calls a Roboflow model through the Inference SDK once one is trained.
-
-Run it: `python scripts/integrity_report.py --split test` (or `--catalog my.csv`), or `POST /integrity` with a catalog CSV + images zip (≤200 rows).
 
 ## How to run
 ```bash
