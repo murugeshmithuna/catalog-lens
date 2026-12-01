@@ -30,6 +30,7 @@ clean, ft, ret, nd = j("cleaning_log.json"), j("final_test.json"), j("retrieval_
 ip, rp = j("integrity_pairs_summary.json"), j("flags_reused_photo_summary.json")
 cv_, ct_, isc = j("flags_contradiction_val_summary.json"), j("flags_contradiction_test_summary.json"), j("integrity_scores.json")
 use = j("usability_eval.json")
+use_rf = j("usability_eval_roboflow.json")
 PAGES = "https://murugeshmithuna.github.io/catalog-lens/report/"
 
 
@@ -42,9 +43,15 @@ def stage0_md(use):
                 f"{use['cv5']['n']} images: accuracy {use['cv5']['accuracy']:.3f}, macro-F1 {use['cv5']['macro_f1']:.2f}; "
                 f"multi/collage recall only {use['cv5']['per_class']['multi_or_collage']['recall']:.2f} "
                 f"({use['cv5']['per_class']['multi_or_collage']['support']:.0f} examples). Measured against those AI labels "
-                "(`results/usability_eval.json`). Stage 0 runs with this local model. **No Roboflow model has been trained yet:** the labelled set is exported in "
-                "Roboflow's folder format (`data/roboflow_labeled/`), and `catalog_lens.integrity.usability` is a tested client for the "
-                "Roboflow Inference SDK that takes over once a model exists.")
+                "(`results/usability_eval.json`). Stage 0 runs with this local model. " + (
+                f"**Trained in Roboflow too:** the same labelled set (folder format, same splits) trained a ViT-base classifier in Roboflow "
+                f"(one fast run), called through the Roboflow Inference SDK (`catalog_lens.integrity.usability`): "
+                f"{round(use_rf['accuracy'] * use_rf['n_test_images'])}/{use_rf['n_test_images']} test images correct "
+                f"(accuracy {use_rf['accuracy']:.3f}); like the local probe it can't learn multi/collage from 7 examples "
+                f"(missed the one test example). The local probe stays the catalog-wide stage 0 because it reuses the CLIP embeddings already "
+                "computed and costs nothing per image (`results/usability_eval_roboflow.json`)." if use_rf else
+                "**No Roboflow model has been trained yet:** the labelled set is exported in Roboflow's folder format "
+                "(`data/roboflow_labeled/`), and `catalog_lens.integrity.usability` is a tested client for the Roboflow Inference SDK."))
     return ("A 5-class usability classifier (product only, on model, detail/text, multi/collage, unusable), hand-labelled and trained in Roboflow, "
             f"called through the Roboflow Inference SDK: accuracy {use['accuracy']:.2f}, macro-F1 {use['macro_f1']:.2f} on "
             f"{use['n_test_images']} hand-labelled test images (`results/usability_eval.json`).")
@@ -97,7 +104,7 @@ Catalog checks usually confirm that fields are filled in, not that the photo agr
 
 ```
 catalog CSV + images
-   └─ stage 0  usability classifier (local CLIP probe; Roboflow planned): unusable / size-chart images skip the colour check
+   └─ stage 0  usability classifier (local CLIP probe; Roboflow-trained ViT alternative): unusable / size-chart images skip the colour check
    └─ detector 1  same photo, different product   (CLIP cosine > 0.98, pHash split, field diff → severity)
    └─ detector 2  photo contradicts description    (CLIP prompts, top-k + margin, thresholds frozen on val)
    └─ ranked report (HTML / JSON) → blind human review → precision with confidence intervals

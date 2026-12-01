@@ -63,7 +63,7 @@ Paired bootstrap, best (fusion image+text) vs TF-IDF baseline: +0.020 [-0.017, +
 Claude few-shot on 300 test items: 0.698 vs fusion 0.828 (fusion − Claude +0.130 [+0.012, +0.237]).
 
 ## Serving (P12)
-- p50 / p95 /predict latency (CPU): 30.5 / 32.6 ms | Tests passing: 70 | CI: success https://github.com/murugeshmithuna/catalog-lens/actions/runs/46559592482
+- p50 / p95 /predict latency (CPU): 30.5 / 32.6 ms | Tests passing: 70 | CI: success https://github.com/murugeshmithuna/catalog-lens/actions/runs/46567059579
 
 ## Listing Integrity: is the photo selling the wrong product?
 Catalog checks usually confirm that fields are filled in, not that the photo agrees with them. This module looks for listings where **the photo may be selling the wrong product**: one photo reused across different products, or a photo that contradicts its own description.
@@ -85,13 +85,13 @@ Measured on 400 items, blind review by Claude vision models (they never saw whic
 
 ```
 catalog CSV + images
-   └─ stage 0  usability classifier (local CLIP probe; Roboflow planned): unusable / size-chart images skip the colour check
+   └─ stage 0  usability classifier (local CLIP probe; Roboflow-trained ViT alternative): unusable / size-chart images skip the colour check
    └─ detector 1  same photo, different product   (CLIP cosine > 0.98, pHash split, field diff → severity)
    └─ detector 2  photo contradicts description    (CLIP prompts, top-k + margin, thresholds frozen on val)
    └─ ranked report (HTML / JSON) → blind human review → precision with confidence intervals
 ```
 
-**Stage 0 (usability filter).** A 5-class usability classifier (product only, on model, detail/text, multi/collage, unusable). The 602 sampled images were labelled by Claude vision models (human spot-check pending): product_only 344, on_model 251, multi_or_collage 7; no size charts, close-ups or broken images turned up, so in this catalog stage 0 mostly separates product-only from on-model photos. A logistic-regression probe on the CLIP image embeddings, 5-fold cross-validated over all 602 images: accuracy 0.988, macro-F1 0.80; multi/collage recall only 0.29 (7 examples). Measured against those AI labels (`results/usability_eval.json`). Stage 0 runs with this local model. **No Roboflow model has been trained yet:** the labelled set is exported in Roboflow's folder format (`data/roboflow_labeled/`), and `catalog_lens.integrity.usability` is a tested client for the Roboflow Inference SDK that takes over once a model exists.
+**Stage 0 (usability filter).** A 5-class usability classifier (product only, on model, detail/text, multi/collage, unusable). The 602 sampled images were labelled by Claude vision models (human spot-check pending): product_only 344, on_model 251, multi_or_collage 7; no size charts, close-ups or broken images turned up, so in this catalog stage 0 mostly separates product-only from on-model photos. A logistic-regression probe on the CLIP image embeddings, 5-fold cross-validated over all 602 images: accuracy 0.988, macro-F1 0.80; multi/collage recall only 0.29 (7 examples). Measured against those AI labels (`results/usability_eval.json`). Stage 0 runs with this local model. **Trained in Roboflow too:** the same labelled set (folder format, same splits) trained a ViT-base classifier in Roboflow (one fast run), called through the Roboflow Inference SDK (`catalog_lens.integrity.usability`): 90/91 test images correct (accuracy 0.989); like the local probe it can't learn multi/collage from 7 examples (missed the one test example). The local probe stays the catalog-wide stage 0 because it reuses the CLIP embeddings already computed and costs nothing per image (`results/usability_eval_roboflow.json`).
 
 Run it: `python scripts/integrity_report.py --split test` (or `--catalog my.csv`), or `POST /integrity` with a catalog CSV + images zip (≤200 rows).
 

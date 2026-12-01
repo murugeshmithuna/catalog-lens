@@ -99,12 +99,12 @@ def evaluate(export_dir: Path, client, model_id: str, out_dir: Path) -> dict:
     labels = [c for c in CLASSES if c in set(y) | set(p)]
     rep = classification_report(y, p, labels=labels, output_dict=True, zero_division=0)
     cm = confusion_matrix(y, p, labels=labels)
-    _plot_cm(cm, labels, out_dir / "usability_test_cm.png")
-    out = {"model_id": model_id, "n_test_images": len(files), "n_errors": int((pred.error != "").sum()),
+    _plot_cm(cm, labels, out_dir / "usability_test_cm_roboflow.png")
+    out = {"backend": "roboflow", "model_id": model_id, "n_test_images": len(files), "n_errors": int((pred.error != "").sum()),
            "accuracy": rep["accuracy"], "macro_f1": rep["macro avg"]["f1-score"],
            "per_class": {c: {k: rep[c][k] for k in ("precision", "recall", "f1-score", "support")} for c in labels},
            "confusion_matrix": {"labels": labels, "matrix": cm.tolist()}}
-    (out_dir / "usability_eval.json").write_text(json.dumps(out, indent=2))
+    (out_dir / "usability_eval_roboflow.json").write_text(json.dumps(out, indent=2))
     return out
 
 
@@ -120,8 +120,8 @@ def _plot_cm(cm, labels, path):
         for j in range(len(labels)):
             ax.text(j, i, cm[i, j], ha="center", va="center", color="white" if cm[i, j] > cm.max() / 2 else "black")
     ax.set_xlabel("predicted")
-    ax.set_ylabel("hand label")
-    ax.set_title("Usability classifier, Roboflow test split")
+    ax.set_ylabel("label")
+    ax.set_title("Usability classifier, test split")
     fig.tight_layout()
     fig.savefig(path, dpi=120)
     plt.close(fig)

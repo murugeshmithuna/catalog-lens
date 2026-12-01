@@ -1,0 +1,11 @@
+{
+  "workspace": "mithunas-workspace",
+  "project": "catalog-usability",
+  "version": 1,
+  "model_id": "catalog-usability/1",
+  "status": "trained",
+  "model_type": "vit-base-patch16-224-in21k",
+  "speed": "fast",
+  "images_in_project": 598,
+  "note": "Roboflow dropped 4 of 602 uploads (likely pixel-identical duplicates)"
+}
