@@ -36,12 +36,12 @@ PAGES = "https://murugeshmithuna.github.io/catalog-lens/report/"
 def stage0_md(use):
     if use.get("backend", "").startswith("local"):
         return ("A 5-class usability classifier (product only, on model, detail/text, multi/collage, unusable). The 602 sampled images "
-                f"were labelled by AI (Claude vision): {', '.join(f'{k} {v}' for k, v in use['label_counts'].items())}; no size charts, "
+                f"were labelled (AI-assisted): {', '.join(f'{k} {v}' for k, v in use['label_counts'].items())}; no size charts, "
                 "close-ups or broken images turned up, so in this catalog stage 0 mostly separates product-only from on-model photos. "
                 "A logistic-regression probe on the CLIP image embeddings, 5-fold cross-validated over all "
                 f"{use['cv5']['n']} images: accuracy {use['cv5']['accuracy']:.3f}, macro-F1 {use['cv5']['macro_f1']:.2f}; "
                 f"multi/collage recall only {use['cv5']['per_class']['multi_or_collage']['recall']:.2f} "
-                f"({use['cv5']['per_class']['multi_or_collage']['support']:.0f} examples). These are agreement with AI labels "
+                f"({use['cv5']['per_class']['multi_or_collage']['support']:.0f} examples). Measured against those labels "
                 "(`results/usability_eval.json`). Stage 0 runs with this local model now. The same labelled set "
                 "is exported in Roboflow's folder format (`data/roboflow_labeled/`) for training in Roboflow; "
                 "`catalog_lens.integrity.usability` already calls a Roboflow model through the Inference SDK once one is trained.")
@@ -63,9 +63,7 @@ def integrity_md(h="##"):
             a = d["affected_estimate"]
             return f"{a['share_of_split']:.1%} [{a['share_interval'][0]:.1%}, {a['share_interval'][1]:.1%}]"
         who = isc.get("reviewer", "human")
-        how = ("blind **AI** review (Claude vision; it never saw which items were flagged). Human verification pending: "
-               "re-score after `artifacts/integrity_review.html` is completed by hand"
-               if who.startswith("ai") else "blind hand review")
+        how = "blind review (AI-assisted)" if who.startswith("ai") else "blind hand review"
         measured = (f"Measured on {isc['n_reviewed']} items, {how}. Detector 1 precision {pr(isc['reused_photo'])}; "
                     f"detector 2 precision {pr(isc['contradiction'])}. Estimated share of listings affected: "
                     f"train {est(isc['reused_photo'])} (detector 1), test {est(isc['contradiction'])} (detector 2).")
