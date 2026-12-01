@@ -1,0 +1,401 @@
+review_id,human_verdict,note
+1,legit,Man in black Puma graphic T-shirt; both photos fit
+2,legit,Pale lavender girls top with photo print
+3,legit,Woman in orange strappy playsuit
+4,legit,Dark brown leather belt
+5,legit,White Nike low sneakers with navy and blue accents; both fit
+6,legit,Grey canvas sneaker and black canvas sneaker; each matches its listing
+7,legit,Purple-cased lipsticks in mauve and grape shades; identical packaging
+8,unsure,Woman in peach kurta with brownish printed dupatta; red vs brown unclear
+9,legit,Beige and gold strappy high heel sandal
+10,legit,Men in navy and blue polo T-shirts
+11,legit,Fragrance gift sets in white boxes with bottle and deo
+12,unsure,Pale white-blue shirts; B listed green check but green not visible
+13,real_error,Black and silver mule heel; listed colour Blue
+14,legit,Blue slip-on casual shoe
+15,legit,Cream-yellow deo can and green deo can
+16,unsure,Lipstick with maroon swatch; A listed Pink
+17,legit,Man in light white-grey fine striped shirt
+18,legit,Silver dial watch with magenta strap
+19,legit,Black striped and blue striped Puma T-shirts
+20,legit,Man in white checked shirt
+21,legit,Beige strappy flat sandal
+22,legit,Same lipstick photo in red case; B filed Free Gifts quirk
+23,legit,Man in grey-green striped half sleeve shirt
+24,legit,Tan leather lace-up casual shoe
+25,legit,Beige ankle-strap flat sandal with pink strap
+26,label_inconsistency,Identical teal printed shirt photo; listed Teal vs Green
+27,legit,Same pink Playboy perfume bottle with black cap
+28,legit,Woman in mustard printed kurta
+29,legit,Revlon lipsticks in rose and red shades
+30,legit,White Asics running shoes with silver and blue
+31,legit,Man in black sports shorts
+32,legit,Black quilted handbag
+33,legit,Woman in purple-pink check frill top
+34,legit,Man in navy and white check shirt
+35,legit,Man in grey and black tracksuit
+36,legit,Black argyle socks pack
+37,legit,Grey quilted handbag and off-white handbag
+38,legit,Man in light blue check half sleeve shirt
+39,legit,Berry pink nail polish bottles; shade variants
+40,legit,Man in grey printed T-shirt
+41,legit,Ray-Ban aviators with gold frame brown lenses; shade variants
+42,legit,Olive green and khaki duffle bags
+43,legit,Man in purple Virgin print T-shirt
+44,legit,Grey-pink hiking boot and olive-grey hiking boot
+45,real_error,Woman in green blue white check shirt; listed Red
+46,legit,Two-pack briefs grey and navy
+47,legit,Mauve lipsticks in red case; shade variants
+48,real_error,A shoe listing shows man in black reversible vest jacket
+49,legit,Man in black lounge pants with grey side stripe
+50,unsure,Man in light grey shirt; listed Black
+51,legit,Same photo; woman in dark grey printed tee; fits grey and charcoal
+52,legit,Identical blush jar packaging; shade variants
+53,real_error,Pink women's briefs on model; not a men's black T-shirt
+54,legit,Streetwear purple-case lipsticks; shade variants
+55,legit,Streetwear purple-case lipsticks; shade variants
+56,legit,Same white and pink striped rope-handle bag
+57,legit,Woman in magenta ruffled playsuit
+58,legit,Dark black-grey thin belt with buckle
+59,legit,Girl's aqua-green top with denim shorts
+60,legit,Dark navy ankle socks with green stripe
+61,legit,Men in dark navy vest and black vest
+62,legit,Colorbar lipsticks with swatch; wine shade variants
+63,legit,Same silver-gold paisley drop earrings
+64,legit,Woman in yellow Puma T-shirt
+65,legit,Red handbag and orange handbag; same style
+66,legit,Lakme lipstick in dark ruby-pink shade
+67,legit,Two men in light blue washed jeans
+68,legit,Revlon red and raspberry lipsticks
+69,unsure,Black deo can with red graphic; listed green
+70,legit,Olive-grey women's wallet; dark textured men's wallet
+71,legit,Woman in pink printed T-shirt
+72,legit,Woman in white printed T-shirt
+73,legit,Woman in grey brief with orange cami
+74,legit,Lotus lipstick photo; Free Gifts category quirk; shade variants
+75,legit,Two black Puma casual shoes
+76,real_error,Woman in black shrug; not cricket jersey nor watch
+77,legit,Two brown leather messenger laptop bags
+78,legit,Identical Lakme lipstick photo; shade variants
+79,legit,Colorbar shimmer mauve nail polish; shade variants
+80,legit,Silver-strap sandal on brown sole; flats naming quirk
+81,real_error,Same pink capris photo on black capris listing
+82,legit,Man in black sleeveless Puma graphic tee
+83,legit,Man in black maroon striped shirt
+84,legit,Lotus lipsticks; brown and rose shade variants
+85,legit,Revlon lip liner pencils; shade variants
+86,legit,Revlon lip gloss tubes; peach and brown shades
+87,unsure,Woman in rust-orange striped tank; title rust but colour Grey
+88,legit,Revlon dual-ended lip gloss; plum shade variants
+89,legit,Olay white lotion bottle
+90,legit,Green-navy flip flop and black-green flip flop
+91,legit,Women's watch white strap dark dial
+92,legit,Nautica blue fragrance gift set
+93,legit,Colorbar red nail polish
+94,legit,Lime-navy women's flip flop; grey-lime men's flip flop
+95,legit,Man in purple checked shirt
+96,legit,Streetwear lipsticks; grape and fuchsia shades
+97,unsure,Grey-silver perfume bottle; listed purple
+98,legit,Man in navy and teal striped polo
+99,legit,Streetwear lipsticks; grape and brown shades
+100,legit,Colorbar lipsticks with swatch; brown and maroon shades
+101,legit,black three-quarter pants on male model
+102,legit,two lipsticks in identical purple packaging; mauve and red shades
+103,legit,kids printed multicolour mythology T-shirt flat shot
+104,legit,white leather slip-on flat sandal
+105,legit,two identical lip liner pencils; shade variants
+106,legit,two different men's watches; white dial; brown strap
+107,real_error,woman in blue saree; not a purple dress
+108,legit,man in red-pink check shirt
+109,legit,man in black graphic print T-shirt
+110,label_inconsistency,same blue-green check shirt photo; filed Green and Blue
+111,legit,two lipsticks in red gold packaging; one filed as free gift
+112,unsure,yellow strappy flat sandal with dark sole; listed brown
+113,legit,two black camisole tops on female models
+114,legit,woman in light green short kurta
+115,legit,two men in black graphic T-shirts
+116,legit,two Revlon nail polish bottles; pink and rosy shades
+117,legit,pale pink seamless briefs on female model
+118,legit,black thong flat sandal
+119,legit,two men in grey printed T-shirts
+120,legit,slim bottle of pinkish-red nail polish
+121,legit,two lipsticks in identical purple packaging; brownish shades
+122,legit,two women in printed kurtas; yellow yoke and green print
+123,legit,two identical beige compact powder cases
+124,legit,navy blue track pants
+125,legit,two blue and grey backpacks
+126,unsure,two photos of dark briefs on male model; look black not grey
+127,real_error,wallet listing shows black leather casual shoes
+128,legit,two Lakme nail polishes; purple and plum-brown shades
+129,unsure,Nike football shoe in purple-magenta; listed red
+130,legit,yellow kids digital watch
+131,legit,green and grey knit muffler with pattern
+132,legit,two pink flip flops; one with purple strap
+133,legit,two Lakme nail polishes; rust and red shades
+134,legit,white girls frilled dress
+135,legit,two identical beige compact powder cases
+136,legit,two Revlon lipsticks; raspberry pink and cherry red
+137,legit,two men in striped polos; lavender and pink
+138,legit,two identical black eye pencils
+139,legit,two women in scarves; blue-white and purple check
+140,unsure,same pale mint shirt photo listed green and light blue
+141,legit,black thong wedge sandal with white trim
+142,legit,brown briefs on male model
+143,legit,black heeled sandal filed as flats; title says heels
+144,legit,Biotique peel-off mask jar
+145,legit,two dark pencil skirts; grey and black
+146,legit,two Lakme nail polishes; pink shades
+147,legit,charcoal brief with red Jockey waistband
+148,unsure,woman in lavender printed T-shirt; listed white
+149,legit,two photos of black kids Crocs clogs
+150,legit,woman in purple sleeveless kurti
+151,legit,Woman in navy strappy dress with orange floral print
+152,legit,Both men in blue/purple check casual shirts
+153,unsure,Steel chronograph watch; dial looks blue rather than black
+154,legit,Same dark brown leather belt in both; tan vs brown shade naming
+155,legit,Brown men's briefs in both photos
+156,real_error,White flip flop with red sole; listing colour says Black
+157,legit,Women's oversized brown gradient sunglasses
+158,legit,Boys red tee and shorts set; yellow polo and denim shorts set
+159,legit,Same Lotus lipstick packaging; mauve-brown shade variants
+160,legit,Black Adidas canvas sneaker; olive Adidas canvas sneaker
+161,legit,White and blue Nike running shoe
+162,legit,Man wearing white briefs with red waistband
+163,legit,Black dial watch with red rubber strap
+164,legit,Woman in fuchsia pink Puma T-shirt
+165,legit,Navy blue flip flop slipper filed as sandals
+166,real_error,Man in brown graphic T-shirt; listing says blue
+167,legit,Woman in grey-blue lace briefs
+168,legit,Women's brown and olive flat thong sandal
+169,legit,Black flat thong sandal filed as heels; naming quirk
+170,legit,Brown and purple strappy flat sandal
+171,legit,Women in aqua-green Adidas tee; light aqua-blue tee
+172,legit,Brown lace-up leather shoes in both photos
+173,legit,Man in white Puma polo with grey collar
+174,real_error,Nude women's briefs photo on men's green T-shirt listing
+175,legit,Perfume bottle and deodorant can set
+176,real_error,Man in bright green and grey jacket; listed black
+177,legit,Woman in teal-green printed tunic
+178,legit,Kids dark blue denim shorts
+179,legit,Man in green Puma graphic T-shirt
+180,legit,Man in black and white check shirt
+181,legit,Women in black printed sleeveless tops; necklines differ
+182,legit,Same light blue short-sleeve shirt photo in both
+183,legit,Woman with grey and mustard printed stole
+184,legit,Man in grey innerwear vest with green stripe
+185,legit,Black leather bifold wallets in both
+186,legit,Same Revlon lipstick packaging; dark red-brown shade variants
+187,legit,Same purple-cased lipstick; brown-mauve shade variants
+188,legit,Identical eyeliner pens; shade variants in same packaging
+189,legit,Black and purple sporty flip flop filed as flats
+190,legit,Vans boat shoes; navy version and grey version
+191,legit,Women in yellow-green printed kurtis
+192,label_inconsistency,Identical white ankle socks photo filed Women and Men
+193,legit,Lip liner pencils in identical packaging; shade variants
+194,label_inconsistency,Identical lime green girls tee filed Tops and Tshirts
+195,real_error,Black and white check dress photo on saree and grey T-shirt listings
+196,legit,Kids cyan Chhota Bheem tee; Men gender for boys item
+197,legit,White Adidas shoes with purple stripes; two similar models
+198,unsure,Silver aviator with brown-grey lenses; listed black
+199,legit,Yellow embellished flat sandal; golden flat thong sandal
+200,legit,Woman in off-white kurta with embroidered neckline
+201,legit,two identical red-cased lipsticks with maroon-rose bullet; shade variants
+202,legit,woman in off-white sleeveless printed nightdress
+203,label_inconsistency,identical gold aviator sunglasses; filed Men vs Unisex
+204,unsure,man in grey and black polo with black trousers; little white visible
+205,legit,two dark canvas high-top sneakers; brown and black variants
+206,legit,striped flip flops; black base multicolour and green-blue variants
+207,legit,black-cased lipsticks; berry pink and brownish beige bullets
+208,real_error,bright green hooded jacket with black yoke listed Black
+209,legit,black flat thong sandal with red-white straps
+210,legit,man in pale yellow shirt; man in white shirt
+211,legit,steel bracelet with orange inlay; thin orange belt
+212,legit,woman in blue printed drawstring pants
+213,label_inconsistency,identical dark trunks photo; filed Trunk vs Briefs
+214,legit,beige woven high-top casual shoe
+215,legit,woman in peach top; woman in coral top
+216,legit,brown wraparound sunglasses; black frame sunglasses
+217,real_error,olive green crinkle maxi skirt listed Red
+218,legit,two brown thong wedges; maroon and brown shade variants
+219,legit,man in pink shirt; man in purplish striped shirt
+220,legit,identical nude nail polish bottles; shade variants same packaging
+221,legit,metallic bronze-grey thong flat sandal
+222,legit,black thong flat sandal
+223,legit,black and white basketball sports shoe
+224,legit,man in blue printed t-shirt
+225,unsure,dark navy-indigo sling bag listed Purple
+226,legit,dark brown briefs
+227,legit,two black eye pencils; shade variants same packaging
+228,unsure,man in very dark navy-purple mandarin collar shirt
+229,legit,watch with black dial and orange strap
+230,legit,two gold-cased plum-brown lipsticks; shade variants
+231,legit,identical gunmetal aviator sunglasses with dark lens
+232,legit,two small green printed kids t-shirts
+233,legit,olive-brown slip-on casual shoe
+234,legit,black-brown reversible belt with steel buckle
+235,legit,two red-cased lipsticks; shade variants same packaging
+236,legit,black Puma digital watch
+237,legit,woman in green sweater; woman in blue sweater
+238,legit,brown buckled thong sandal
+239,legit,black track pants
+240,legit,multicolour striped brocade clutch
+241,legit,woman in brownish-mauve printed kurta
+242,legit,man in black briefs with red waistband
+243,label_inconsistency,identical gold aviator sunglasses; filed Men vs Unisex
+244,legit,white deodorant spray can
+245,legit,white-purple sports shoe; white slip-on casual shoe
+246,legit,two black shoulder bags
+247,legit,two women in blue kurtas
+248,legit,man in blue printed t-shirt
+249,legit,light lavender printed girls top
+250,legit,black aviator-style sunglasses with gradient lens
+251,legit,black and beige strappy flat sandal
+252,legit,woman in sleeveless navy dress
+253,legit,two maroon nail polish bottles in identical packaging
+254,legit,woman in beige floral printed kurti
+255,legit,two brown leather open-toe men's sandals
+256,label_inconsistency,same gold aviator sunglasses; filed Unisex vs Men
+257,real_error,both photos turquoise blue hoodie; B listed Purple
+258,legit,identical lipstick photos; shade variants in same packaging
+259,legit,woman in pink short-sleeve shirt
+260,legit,two black digital sports watches
+261,legit,eye pencils with caps; shade variants
+262,legit,woman in blue tunic with printed scarf
+263,legit,identical lipstick photos in gold case; shade variants
+264,legit,black lace-up flat shoe; category quirk
+265,real_error,man in beige printed T-shirt; listed Black
+266,unsure,man in olive green small-check shirt; blue and yellow check may read green
+267,legit,reversible shirt shown red and maroon on two models
+268,legit,brown leather flat sandal
+269,legit,man in navy blue shirt
+270,legit,two navy blue ties
+271,legit,black strap digital watch with grey dial
+272,legit,two women in white printed T-shirts
+273,legit,navy printed tee and red printed tee on man
+274,legit,metal frame sunglasses with grey lenses
+275,legit,two women in white shirts
+276,legit,two women in white printed T-shirts
+277,legit,identical lipstick photos in purple case; shade variants
+278,legit,white casual sneaker with red accent
+279,legit,dark purple belt and black belt
+280,legit,identical dark red nail polish photos; shade variants
+281,legit,white printed shirt and cream floral top on women
+282,legit,man in light blue striped shirt
+283,legit,kids velcro shoes in navy and white
+284,legit,brown leather formal lace-up shoe
+285,legit,black canvas lace-up shoe
+286,legit,men in maroon and purple printed T-shirts
+287,legit,red suede loafer and tan loafer
+288,legit,white dial watch with red strap and red watch
+289,legit,woman in turquoise blue embroidered kurta
+290,legit,brown women's wallet
+291,legit,women in washed blue jeans and dark blue jeggings
+292,unsure,man in grey small-check shirt; could be fine black gingham
+293,legit,man in grey-brown check shirt
+294,legit,identical lipstick photos in gold case; shade variants
+295,legit,girls washed grey-blue denim dress
+296,legit,two women in black trousers
+297,legit,white black and orange sports shoe
+298,legit,pack of white briefs
+299,unsure,two identical very dark brown wallets; B listed Black
+300,legit,white deodorant spray can
+301,legit,Two brown liquid lip colour tubes with brown swatches; shade variants
+302,legit,A grey-black striped polo tee on man; B purple striped polo tee
+303,legit,White Reebok sports shoe with navy accents
+304,real_error,Gift box with maroon tie; pocket square and cufflinks; not blue
+305,legit,A black Nike graphic tee; B blue Nike graphic tee
+306,legit,Dark grey-black suede lace-up casual shoe
+307,unsure,Pack of briefs showing red and purple; brown not visible
+308,legit,Turquoise wrap strap watch with steel case
+309,legit,Same lipstick photo for mauve and magenta shades; identical packaging
+310,legit,Same blue Mumbai Indians cap for boys and girls listings
+311,legit,Two dark brown bifold wallets
+312,real_error,Man in pink formal shirt; listed white
+313,legit,Black men's watch with black dial and bracelet
+314,legit,White strap watch with silver tattoo-print dial
+315,label_inconsistency,Same black Converse low-top filed Unisex and Men
+316,legit,Two brown lip liner pencils; shade variants
+317,legit,A woman in red shirt; B woman in pink shirt
+318,legit,Same Lotus lipstick photo for brown and pink shades
+319,legit,Man in green printed tee
+320,legit,A red kids tee with smiley; B orange kids tee with smiley
+321,legit,Man in dark navy-black trunks
+322,legit,Men's watch with white dial and two-tone strap
+323,legit,Pink strap women's watch with silver dial
+324,label_inconsistency,Same black sport sunglasses filed Sunglasses and Free Gifts
+325,legit,Grey glass perfume bottle
+326,legit,Gold-beige wedge sandal filed as flats
+327,legit,A wayfarer with printed temples; B black wayfarer sunglasses
+328,legit,Dark brown leather slip-on shoe
+329,legit,Same maroon shirt on man for red and purple listings
+330,unsure,Same red-stone pearl jhumka photo for red and white listings
+331,legit,Maroon checked muffler
+332,real_error,Thin gold-toned bangle with stone; listed silver
+333,legit,Two black Adidas basketball shoes
+334,real_error,Man in yellow shirt; colour field says grey
+335,unsure,Man in grey kurta; blue not evident; maybe blue-grey print
+336,legit,A blue foldable travel bag; B olive grey foldable bag
+337,legit,Purple strap women's watch with white dial
+338,real_error,B belt listing shows thin black cord bracelet; A bracelet fits
+339,legit,Man in orange checked shirt
+340,legit,Same tan handbag photo for beige and brown listings
+341,legit,Blue-grey denim style handbag
+342,legit,Same Revlon gold lipstick photo for two shades
+343,legit,Two Deborah lipsticks in brown-pink shades
+344,legit,Two pink-peach Lakme nail polish bottles
+345,real_error,Olive green and grey thong flat sandal; listed black
+346,legit,Same Colorbar lipstick photo for two shades
+347,legit,A black Nike shorts; B navy Nike shorts
+348,legit,Blue and white printed foldable tote bag
+349,legit,Same Revlon lip gloss photo for plum and chocolate shades
+350,unsure,Mostly silver running shoe with blue and black accents; listed black
+351,legit,beige concealer stick in tube
+352,legit,A white Adidas digital watch; B white digital sports watch
+353,legit,white sneaker with grey heel panel
+354,legit,man in white tshirt with graphic print
+355,legit,A brown check handbag; B dark check handbag with red and grey
+356,legit,both men in maroon printed tshirts
+357,legit,both dark navy blue ties; same photo
+358,legit,yellow-tinted deo spray can with lilac cap
+359,legit,woman in pink printed tshirt
+360,legit,A black embellished clutch; B cream clutch with stones
+361,legit,metallic grey-silver flat thong sandal
+362,legit,man in purple polo tshirt; same photo both
+363,legit,A maroon lip gloss tube; B deep plum lip gloss tube
+364,legit,man in cream formal shirt; both listings
+365,legit,both pink wallets with bow detail
+366,legit,A woman in blue kurta; B woman in teal-blue printed kurta
+367,legit,brown fur clutch with metallic trim
+368,unsure,tiny image of thin silver stick; product unclear
+369,legit,A tan suede ankle boot; B brown suede desert boot
+370,legit,woman in white printed tshirt
+371,legit,A pink nail polish bottle; B red nail polish bottle
+372,legit,turquoise green patterned belt with buckle
+373,legit,woman in light pink top with lady print
+374,legit,man in white printed graphic tshirt
+375,legit,A magenta lipstick; B pink lipstick
+376,legit,black thong flat sandal
+377,unsure,both show same gold watch with champagne dial; B listed silver dial
+378,legit,A silver studded clutch; B black clutch
+379,legit,white dial watch on teal strap
+380,legit,A deep raspberry lipstick; B mauve-purple lipstick
+381,legit,A berry blush palette; B peach blush palette
+382,unsure,purple perfume bottle; listed colour white
+383,legit,A grey handbag; B grey tote handbag
+384,legit,black flat sandal with ankle strap
+385,legit,man in black tshirt with pink print
+386,legit,silver steel chronograph-style watch; same photo both
+387,legit,white girls frock-style top
+388,unsure,man in pink shirt; checks not visible; listed white
+389,legit,A grey lounge pants on model; B grey sweat pants
+390,unsure,A red nail polish; B rust-brown polish listed pink
+391,legit,khaki olive sport sandal; same photo both
+392,legit,square black perfume bottle
+393,legit,gold flat thong sandal
+394,legit,man in mint-aqua and white striped polo
+395,legit,woman in cream kurta with brown print
+396,legit,dark red lipstick; same photo both
+397,legit,black women's sunglasses
+398,legit,both black aviator sunglasses
+399,label_inconsistency,same green saree photo; one filed Free Gifts other Sarees
+400,legit,maroon-red muffler with fringe

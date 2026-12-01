@@ -157,3 +157,13 @@ def test_stage0_skips_colour_check():
     chk = check_items(df.assign(id=[1, 2]), X, {"colours": ["Red", "Blue", "Green", "Black"], "types": {}},
                       TextBank(_fake_encoder), skip_colour=np.array([True, False]))
     assert list(chk.id) == [2]
+
+
+def test_usability_local_split_keeps_rare_classes_in_train():
+    import pandas as pd
+    from catalog_lens.integrity.usability_local import split_labels
+    lab = pd.DataFrame({"id": range(42), "label": ["product_only"] * 20 + ["on_model"] * 20 + ["unusable"] * 2,
+                        "labeler": "ai:test"})
+    s = split_labels(lab)
+    assert len(s) == 42 and set(s.split) == {"train", "valid", "test"}
+    assert set(s[s.label == "unusable"].split) == {"train"}

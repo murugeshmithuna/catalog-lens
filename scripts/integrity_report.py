@@ -34,7 +34,10 @@ def measured_box(scores: dict | None) -> str:
     def a(d):
         x = d["affected_estimate"]
         return f"{x['share_of_split']:.1%} [{x['share_interval'][0]:.1%}, {x['share_interval'][1]:.1%}]"
-    return (f"<b>Measured on {scores['n_reviewed']} hand-checked items</b> (blind review, 95% intervals): "
+    ai = scores.get("reviewer", "human").startswith("ai")
+    who = ("items reviewed blind by AI (Claude vision)</b>, not yet by a human (95% intervals): " if ai
+           else "hand-checked items</b> (blind review, 95% intervals): ")
+    return (f"<b>Measured on {scores['n_reviewed']} {who}"
             f"reused-photo precision {p(scores['reused_photo'])}; photo-vs-description precision {p(scores['contradiction'])}. "
             f"Estimated share of listings affected: {a(scores['contradiction'])} (photo vs description, test split).")
 

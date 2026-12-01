@@ -33,6 +33,23 @@ use = j("usability_eval.json")
 PAGES = "https://murugeshmithuna.github.io/catalog-lens/report/"
 
 
+def stage0_md(use):
+    if use.get("backend", "").startswith("local"):
+        return ("A 5-class usability classifier (product only, on model, detail/text, multi/collage, unusable). The 602 sampled images "
+                f"were labelled by AI (Claude vision): {', '.join(f'{k} {v}' for k, v in use['label_counts'].items())}; no size charts, "
+                "close-ups or broken images turned up, so in this catalog stage 0 mostly separates product-only from on-model photos. "
+                "A logistic-regression probe on the CLIP image embeddings, 5-fold cross-validated over all "
+                f"{use['cv5']['n']} images: accuracy {use['cv5']['accuracy']:.3f}, macro-F1 {use['cv5']['macro_f1']:.2f}; "
+                f"multi/collage recall only {use['cv5']['per_class']['multi_or_collage']['recall']:.2f} "
+                f"({use['cv5']['per_class']['multi_or_collage']['support']:.0f} examples). These are agreement with AI labels "
+                "(`results/usability_eval.json`). Stage 0 runs with this local model now. The same labelled set "
+                "is exported in Roboflow's folder format (`data/roboflow_labeled/`) for training in Roboflow; "
+                "`catalog_lens.integrity.usability` already calls a Roboflow model through the Inference SDK once one is trained.")
+    return ("A 5-class usability classifier (product only, on model, detail/text, multi/collage, unusable), hand-labelled and trained in Roboflow, "
+            f"called through the Roboflow Inference SDK: accuracy {use['accuracy']:.2f}, macro-F1 {use['macro_f1']:.2f} on "
+            f"{use['n_test_images']} hand-labelled test images (`results/usability_eval.json`).")
+
+
 def integrity_md(h="##"):
     """Listing-integrity section, from results JSON only. Precision appears only once the human review is scored."""
     if not (ip and rp and ct_):
@@ -45,9 +62,21 @@ def integrity_md(h="##"):
         def est(d):
             a = d["affected_estimate"]
             return f"{a['share_of_split']:.1%} [{a['share_interval'][0]:.1%}, {a['share_interval'][1]:.1%}]"
-        measured = (f"Measured on {isc['n_reviewed']} hand-checked items (blind review): detector 1 precision {pr(isc['reused_photo'])}; "
+        who = isc.get("reviewer", "human")
+        how = ("blind **AI** review (Claude vision; it never saw which items were flagged). Human verification pending: "
+               "re-score after `artifacts/integrity_review.html` is completed by hand"
+               if who.startswith("ai") else "blind hand review")
+        measured = (f"Measured on {isc['n_reviewed']} items, {how}. Detector 1 precision {pr(isc['reused_photo'])}; "
                     f"detector 2 precision {pr(isc['contradiction'])}. Estimated share of listings affected: "
                     f"train {est(isc['reused_photo'])} (detector 1), test {est(isc['contradiction'])} (detector 2).")
+        sev = isc["reused_photo"]["precision_by_severity"]
+        li = sum(v["label_inconsistency"] for v in sev.values())
+        measured += ("\n\n**What the review found.** Precision is low overall because most flags are colour-only pairs, and those are "
+                     f"mostly legitimate shade variants ({sev['low']['real_error']} real errors in {sev['low']['n_decided']} decided). "
+                     f"High-severity pairs (different kind of product) are where the signal is: {sev['high']['real_error']} of "
+                     f"{sev['high']['n_decided']} decided were real errors ({sev['high']['rate']:.0%}), and {li} reviewed pairs were the same product "
+                     "filed under conflicting categories or genders, a separate catalog problem the precision number doesn't count. "
+                     "Thumbnails are 60×80 px, so colour calls are the least certain.")
     else:
         measured = ("**Not yet measured.** Every flag below is *suspected*. Precision and the share of the catalog affected "
                     "will come from a blind hand review of 400 items (`results/review_sheet.csv`), scored by `scripts/score_review.py`.")
@@ -75,7 +104,7 @@ catalog CSV + images
    └─ ranked report (HTML / JSON) → blind human review → precision with confidence intervals
 ```
 
-**How Roboflow is used (stage 0).** {("A 5-class usability classifier (product only, on model, detail/text, multi/collage, unusable), hand-labelled and trained in Roboflow, called through the Roboflow Inference SDK: " + f"accuracy {use['accuracy']:.2f}, macro-F1 {use['macro_f1']:.2f} on {use['n_test_images']} hand-labelled test images (`results/usability_eval.json`).") if use else "A 5-class usability classifier (product only, on model, detail/text, multi/collage, unusable) is being hand-labelled and trained in Roboflow on 602 sampled images (`results/roboflow_sample.csv`); `catalog_lens.integrity.usability` calls it through the Roboflow Inference SDK (separate venv, `requirements-roboflow.txt`). **Not yet trained, so stage 0 hasn't run.**"}
+**How Roboflow is used (stage 0).** {(stage0_md(use)) if use else "A 5-class usability classifier (product only, on model, detail/text, multi/collage, unusable) is being hand-labelled and trained in Roboflow on 602 sampled images (`results/roboflow_sample.csv`); `catalog_lens.integrity.usability` calls it through the Roboflow Inference SDK (separate venv, `requirements-roboflow.txt`). **Not yet trained, so stage 0 hasn't run.**"}
 
 Run it: `python scripts/integrity_report.py --split test` (or `--catalog my.csv`), or `POST /integrity` with a catalog CSV + images zip (≤200 rows).
 """

@@ -1,6 +1,6 @@
 # The photo was selling the wrong product
 
-> **DRAFT for Mithuna to rewrite in her own voice.** Numbers in `[brackets]` don't exist yet: they come from the blind hand review (P16) and the Roboflow classifier (P17). Don't publish until they're filled in from `results/integrity_scores.json` and `results/usability_eval.json`.
+> **DRAFT for Mithuna to rewrite in her own voice.** The review and the image labels below were done by AI (Claude vision) on her behalf, blind, and are labelled that way everywhere. Before publishing: do the hand review (`artifacts/integrity_review.html`), re-score, and replace the AI numbers, or keep them and say plainly that they are AI-judged.
 
 I spent a few years working on product catalogs: taxonomies, attribute classifiers, and a lot of error analysis on why a model tagged a dress as a kurta. When I rebuilt that work as a portfolio project, Catalog Lens, I expected the interesting part to be the models. It turned out to be one CSV file I almost ignored.
 
@@ -24,23 +24,24 @@ Of the 403 pairs, 192 differ in at least one product field. One photo is listed 
 
 **Detector 2: the photo contradicts its own description.** For each listing I score the photo against text prompts like "a photo of a black t-shirt" for every common colour, and do the same for article type and (on photos with a person) gender. A listing is flagged only when its stated value falls outside CLIP's top three *and* loses by a clear margin. CLIP misses all the time on correct listings, so "not the top pick" alone would flag thousands. I chose the threshold on the validation set to flag about 2%, froze it, and only then ran it on test: 1.99%. Some of the top flags: a "Puma Men Black T-shirt" whose photo shows briefs; a "Nike Men Printed Black T-shirt" whose photo shows a woman in a salwar suit.
 
-**Stage 0, with Roboflow.** Some photos aren't product photos at all: size charts, label close-ups, collages, blanks. They cause false alarms in the colour check, because a size chart has no garment colour. I hand-labelled [602] images into five classes in Roboflow, trained a classifier there, and call it through the Roboflow Inference SDK before the detectors run. On my own labelled test split it reached [accuracy / per-class recall]. [One sentence on what it confused.]
+**Stage 0, with Roboflow.** Some photos aren't product photos at all: size charts, label close-ups, collages, blanks. They cause false alarms in the colour check, because a size chart has no garment colour. I labelled 602 sampled images into five classes (with AI help), trained a small classifier on the CLIP embeddings, and exported the same set in Roboflow's format; the pipeline already calls a Roboflow model through the Inference SDK once one is trained. The surprise: the sample had no size charts, close-ups or broken images at all. It was 344 product-only, 251 on-model and 7 multi-item photos. Cross-validated accuracy was 98.8%, but recall on the rare multi-item class was 29% on 7 examples. Its single test-split example happened to be right, giving a 100% test score I didn't trust. In this catalog stage 0 changed nothing; it is a guard for messier ones.
 
 ## What I measured, and how
 
-Every flag starts as "suspected". I reviewed [400] items blind: for each detector, 100 flagged and 100 random unflagged listings, shuffled together, with nothing on screen saying which was which. The random ones estimate what the detectors miss.
+Every flag starts as "suspected". 400 items were reviewed blind (by AI, on my behalf; a hand pass is next): for each detector, 100 flagged and 100 random unflagged listings, shuffled together, with nothing on screen saying which was which. The random ones estimate what the detectors miss.
 
-- Detector 1 precision: [x% (95% CI a–b)], weighted by severity because I reviewed every high-severity flag but only some of the low ones.
-- Detector 2 precision: [x% (a–b)].
-- Estimated share of test listings with a photo that can't be the listed product: [x% (a–b)].
-- [Three examples of real errors, three convincing false alarms.]
+- Detector 1 precision: 6% (95% CI 1–10%), weighted by severity. That sounds bad, and it hides the real result: colour-only pairs were almost all legitimate shade variants (2 real errors in 71), while **4 of 10 high-severity pairs were real errors**, and 11 pairs were the same product filed under conflicting categories or genders.
+- Detector 2 precision: 19% (12–28%). 19 of 100 flags were too ambiguous to call on 60×80 px thumbnails.
+- Estimated share of test listings with a photo that can't be the listed product: 1.4% (0.4–6.0%).
+- Real errors: a "Puma Men Black T-shirt" showing pink women's briefs; a "Fossil Men Brown Wallet" whose photo is a pair of black shoes; a "Tonga Women Purple Dress" showing a woman in a blue saree.
+- Convincing false alarms: lipsticks in mauve and grape shades sharing identical purple cases; a "Silver Dial Watch" with a loud magenta strap; a "White Checked Shirt" CLIP didn't call white.
 
 ## What didn't work
 
 - **The colour check is weakest exactly where you'd expect:** light colours on white backgrounds, multi-colour items, and perfume, where "colour" describes the bottle.
 - **The catalog's own taxonomy fights the detector.** Many sandals are filed under "Flats", so CLIP "disagrees" while actually being right. Some reused-photo pairs are the same product filed under two categories. That's a real catalog problem, just a different one, so my review had a separate verdict for it.
 - **CLIP reads adult women as "girls".** About half the gender flags were this. It's a CLIP bias worth knowing about before using it on people.
-- [Anything the review overturned.]
+- **The review overturned my severity bet on gender.** Medium-severity (gender-only) pairs were almost never wrong photos; 5 of 6 were the same product filed as Men in one listing and Unisex in another.
 
 ## What I'd do with real returns data
 

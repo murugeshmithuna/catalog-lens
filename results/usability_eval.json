@@ -1,0 +1,122 @@
+{
+  "backend": "local: logistic-regression probe on CLIP ViT-B/32 image embeddings (Roboflow model pending)",
+  "labeler": [
+    "ai:claude-vision"
+  ],
+  "label_counts": {
+    "product_only": 344,
+    "on_model": 251,
+    "multi_or_collage": 7
+  },
+  "split_counts": {
+    "test": 91,
+    "train": 421,
+    "valid": 90
+  },
+  "C_selected_on_valid": 10.0,
+  "valid_macro_f1_by_C": {
+    "0.1": 0.6514529914529915,
+    "0.3": 0.659037332304659,
+    "1.0": 0.659037332304659,
+    "3.0": 0.659037332304659,
+    "10.0": 0.6623376623376623
+  },
+  "n_test_images": 91,
+  "accuracy": 1.0,
+  "macro_f1": 1.0,
+  "macro_f1_note": "macro over classes present in the test split",
+  "per_class": {
+    "product_only": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 52.0
+    },
+    "on_model": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 38.0
+    },
+    "multi_or_collage": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 1.0
+    }
+  },
+  "confusion_matrix": {
+    "labels": [
+      "product_only",
+      "on_model",
+      "multi_or_collage"
+    ],
+    "matrix": [
+      [
+        52,
+        0,
+        0
+      ],
+      [
+        0,
+        38,
+        0
+      ],
+      [
+        0,
+        0,
+        1
+      ]
+    ]
+  },
+  "caveat": "labels are AI (Claude vision) labels, not human; metrics are agreement with those labels",
+  "cv5": {
+    "n": 602,
+    "accuracy": 0.9883720930232558,
+    "macro_f1": 0.795778697952611,
+    "per_class": {
+      "product_only": {
+        "precision": 0.9884393063583815,
+        "recall": 0.9941860465116279,
+        "f1-score": 0.991304347826087,
+        "support": 344.0
+      },
+      "on_model": {
+        "precision": 0.9920948616600791,
+        "recall": 1.0,
+        "f1-score": 0.996031746031746,
+        "support": 251.0
+      },
+      "multi_or_collage": {
+        "precision": 0.6666666666666666,
+        "recall": 0.2857142857142857,
+        "f1-score": 0.4,
+        "support": 7.0
+      }
+    },
+    "confusion_matrix": {
+      "labels": [
+        "product_only",
+        "on_model",
+        "multi_or_collage"
+      ],
+      "matrix": [
+        [
+          342,
+          1,
+          1
+        ],
+        [
+          0,
+          251,
+          0
+        ],
+        [
+          4,
+          1,
+          2
+        ]
+      ]
+    }
+  }
+}

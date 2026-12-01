@@ -1,401 +1,401 @@
 review_id,id_a,title_a,image_a,gender_a,articleType_a,baseColour_a,usage_a,id_b,title_b,image_b,gender_b,articleType_b,baseColour_b,usage_b,human_verdict,note
-1,53802,Puma Men Black T-shirt,data/images/53802.jpg,Men,Tshirts,Black,Casual,53804.0,Puma Men Black T-shirt,data/images/53804.jpg,Men,Tshirts,Black,Casual,,
-2,4885,Levis Kids Girl's Darcy Purple Kidswear,data/images/4885.jpg,Women,Tops,Purple,Casual,,,,,,,,,
-3,43679,French Connection Women Orange Playsuit,data/images/43679.jpg,Women,Jumpsuit,Orange,Casual,,,,,,,,,
-4,28589,Peter England Men Leather Brown Belt,data/images/28589.jpg,Men,Belts,Brown,Casual,,,,,,,,,
-5,5567,Nike Men's Back Board White Navy Blue Shoe,data/images/5567.jpg,Men,Sports Shoes,White,Sports,12717.0,Nike Men Backboard White Casual Shoes,data/images/12717.jpg,Men,Casual Shoes,White,Casual,,
-6,24299,Converse Unisex Grey CT Oxford Ox Casual Shoes,data/images/24299.jpg,Unisex,Casual Shoes,Grey,Casual,23091.0,Converse Men Oxford Black Casual Shoes,data/images/23091.jpg,Men,Casual Shoes,Black,Casual,,
-7,56531,Streetwear Satin Smooth Mauve Mania Lipcolor 19,data/images/56531.jpg,Women,Lipstick,Mauve,Casual,56532.0,Streetwear Satin Smooth Go Grape Lipcolor 03,data/images/56532.jpg,Women,Lipstick,Purple,Casual,,
-8,34907,Fabindia Red Hand Printed Kota Dupatta,data/images/34907.jpg,Women,Dupatta,Red,Ethnic,,,,,,,,,
-9,55643,Catwalk Women Beige Heels,data/images/55643.jpg,Women,Heels,Beige,Casual,,,,,,,,,
-10,4423,Wrangler Men's Rover Med Stripe Polo Navy T-shirt,data/images/4423.jpg,Men,Tshirts,Navy Blue,Casual,6021.0,UCB Men's Johny Collar With Two Tone Dark Blue T-shirt,data/images/6021.jpg,Men,Tshirts,Blue,Casual,,
-11,44174,Nike Fragrances Women Sensual Touch Perfume and Deo Set,data/images/44174.jpg,Women,Fragrance Gift Set,White,Casual,44175.0,Nike Fragrances Women Paradise Perfume and Deo Set,data/images/44175.jpg,Women,Fragrance Gift Set,White,Casual,,
-12,11110,Indigo Nation Men Check White Shirts,data/images/11110.jpg,Men,Shirts,White,Formal,11059.0,John Miller Men Green Check Shirt,data/images/11059.jpg,Men,Shirts,Green,Casual,,
-13,2895,Catwalk Women Heeled Black Silver Strap Heels,data/images/2895.jpg,Women,Heels,Blue,Casual,,,,,,,,,
-14,17682,Catwalk Women Closed Blue Casual Shoe,data/images/17682.jpg,Women,Casual Shoes,Blue,Casual,,,,,,,,,
-15,46657,Rasasi Women Pearl Deo,data/images/46657.jpg,Women,Deodorant,Yellow,Casual,46649.0,Rasasi Women Confidence Deo,data/images/46649.jpg,Women,Deodorant,Green,Casual,,
-16,56018,Colorbar Soft Touch Show Pink Charm Lipstick 038,data/images/56018.jpg,Women,Lipstick,Pink,Casual,56028.0,Colorbar Soft Touch Spring Fling Lipstick 023,data/images/56028.jpg,Women,Lipstick,Maroon,Casual,,
-17,20026,United Colors of Benetton Men Striped White Shirt,data/images/20026.jpg,Men,Shirts,White,Casual,,,,,,,,,
-18,37471,Esprit Women Silver Dial Watch,data/images/37471.jpg,Women,Watches,Silver,Casual,,,,,,,,,
-19,26721,Puma Men Fine Striped Black T-shirt,data/images/26721.jpg,Men,Tshirts,Black,Casual,26723.0,Puma Men Fine Striped Blue T-shirt,data/images/26723.jpg,Men,Tshirts,Blue,Casual,,
-20,16548,Basics Men White Slim Fit Checked Shirt,data/images/16548.jpg,Men,Shirts,White,Casual,,,,,,,,,
-21,16998,Rocia Women Beige Flats,data/images/16998.jpg,Women,Flats,Beige,Casual,,,,,,,,,
-22,57599,Lotus Herbals Moistpetals Berry Punch Lipstick 121,data/images/57599.jpg,Women,Lipstick,Burgundy,Casual,57600.0,Lotus Herbals Moistpetals Royal Plum Lipstick 116,data/images/57600.jpg,Women,Free Gifts,Purple,Casual,,
-23,8722,Indigo Nation Men Stripes Green Shirts,data/images/8722.jpg,Men,Shirts,Green,Casual,,,,,,,,,
-24,34084,Clarks Men Manor Hall Natural Leather Tan Shoes,data/images/34084.jpg,Men,Casual Shoes,Tan,Casual,,,,,,,,,
-25,41741,Catwalk Women Brown Flats,data/images/41741.jpg,Women,Flats,Brown,Casual,,,,,,,,,
-26,29672,Indigo Nation Men Teal Shirt,data/images/29672.jpg,Men,Shirts,Teal,Casual,31662.0,Indigo Nation Men Printed Teal Shirt,data/images/31662.jpg,Men,Shirts,Green,Casual,,
-27,32545,Playboy Women Play It Sexy Perfume,data/images/32545.jpg,Women,Perfume and Body Mist,Pink,Casual,32546.0,Playboy Women Play It Spicy Perfume,data/images/32546.jpg,Women,Perfume and Body Mist,Black,Casual,,
-28,42549,Mother Earth Women Mustard Kurta,data/images/42549.jpg,Women,Kurtas,Mustard,Ethnic,,,,,,,,,
-29,55432,Revlon Soft Rose Colorburst Lipstick 040,data/images/55432.jpg,Women,Lipstick,Pink,Casual,55434.0,Revlon Ruby Colorburst Lipstick 85,data/images/55434.jpg,Women,Lipstick,Red,Casual,,
-30,3294,Asics Women Sport GEL Cushioning White Shoe,data/images/3294.jpg,Women,Sports Shoes,White,Sports,3293.0,Asics Women White GEL Strike 2 Blue Shoe,data/images/3293.jpg,Women,Sports Shoes,White,Sports,,
-31,26310,Proline Black Sports Shorts,data/images/26310.jpg,Men,Shorts,Black,Sports,,,,,,,,,
-32,38436,Baggit Women Black Handbag,data/images/38436.jpg,Women,Handbags,Black,Casual,,,,,,,,,
-33,11013,Wrangler Women Frill Check Multi Tops,data/images/11013.jpg,Women,Tops,Multi,Casual,,,,,,,,,
-34,16526,Locomotive Men Check Navy Blue Shirt,data/images/16526.jpg,Men,Shirts,Blue,Casual,,,,,,,,,
-35,16230,Puma Men Tricot Graphic Grey Tracksuit,data/images/16230.jpg,Men,Tracksuits,Grey,Sports,,,,,,,,,
-36,43402,Lino Perros Men Monday to Friday Socks,data/images/43402.jpg,Men,Socks,Black,Casual,,,,,,,,,
-37,51931,Nyk Women Grey Vespa Handbag,data/images/51931.jpg,Women,Handbags,Grey,Casual,21958.0,Murcia Women Casual Off White Handbag,data/images/21958.jpg,Women,Handbags,Off White,Casual,,
-38,8736,Indigo Nation Men Checks Blue Shirts,data/images/8736.jpg,Men,Shirts,Blue,Casual,,,,,,,,,
-39,55845,Colorbar Pro Love Her Madly Nail Lacquer 050,data/images/55845.jpg,Women,Nail Polish,Pink,Casual,55853.0,Colorbar Pro Berry Nice Nail Lacquer 029,data/images/55853.jpg,Women,Nail Polish,Red,Casual,,
-40,13440,United Colors of Benetton Men Printed Grey Tshirts,data/images/13440.jpg,Men,Tshirts,Grey,Casual,,,,,,,,,
-41,28174,Ray-Ban Men Aviator Bronze Sunglasses,data/images/28174.jpg,Men,Sunglasses,Bronze,Casual,28182.0,Ray-Ban Men Aviator Copper Sunglasses,data/images/28182.jpg,Men,Sunglasses,Copper,Casual,,
-42,36072,OTLS Unisex Olive Green Duffle Bag,data/images/36072.jpg,Unisex,Duffel Bag,Olive,Casual,36073.0,OTLS Unisex Khaki Gym Bag,data/images/36073.jpg,Unisex,Duffel Bag,Khaki,Casual,,
-43,23968,Peter England Men Purple Casual T-shirt,data/images/23968.jpg,Men,Tshirts,Purple,Casual,16325.0,Peter England Men Printed Purple TShirt,data/images/16325.jpg,Men,Tshirts,Purple,Casual,,
-44,5373,Quechua Women Forclaz 50 Jr 10 Pink Shoes,data/images/5373.jpg,Women,Sports Shoes,Pink,Sports,5379.0,Quechua Arpenaz 50 Man 10 Beige,data/images/5379.jpg,Men,Sports Shoes,Beige,Sports,,
-45,5127,Wrangler Women Holly Checks Shirt,data/images/5127.jpg,Women,Shirts,Red,Casual,,,,,,,,,
-46,50547,Chromozome Men Pack of Two Briefs,data/images/50547.jpg,Men,Briefs,Grey,Casual,50548.0,Chromozome Men Pack of Two Briefs,data/images/50548.jpg,Men,Briefs,Navy Blue,Casual,,
-47,57593,Lotus Herbals Moistpetals Coral Cove Lipstick 145,data/images/57593.jpg,Women,Lipstick,Brown,Casual,57594.0,Lotus Herbals Pink Mink Lipstick 143,data/images/57594.jpg,Women,Lipstick,Pink,Casual,,
-48,5289,Lee Cooper Men's Semi Formal Black Shoe,data/images/5289.jpg,Men,Casual Shoes,Black,Casual,5560.0,Reebok Men Sport Revesable Black Green Jacket,data/images/5560.jpg,Men,Jackets,Green,Sports,,
-49,50030,Hanes Men Black Relaxed Sports Pants,data/images/50030.jpg,Men,Lounge Pants,Black,Casual,,,,,,,,,
-50,23186,Black Coffee Men Grey and Black Shirt,data/images/23186.jpg,Men,Shirts,Black,Formal,,,,,,,,,
-51,24594,Little Miss Women Grey Printed T-shirt,data/images/24594.jpg,Women,Tshirts,Grey,Casual,24597.0,Little Miss Women Charcoal Printed T-shirt,data/images/24597.jpg,Women,Tshirts,Charcoal,Casual,,
-52,56615,Streetwear Stay On Mineral Rose Swirl Blusher,data/images/56615.jpg,Women,Highlighter and Blush,Rose,Casual,56616.0,Streetwear Stay On Mineral Peppy Apricot Blusher,data/images/56616.jpg,Women,Highlighter and Blush,Peach,Casual,,
-53,31284,Puma Men Fass Black T-shirt,data/images/31284.jpg,Men,Tshirts,Black,Casual,,,,,,,,,
-54,56521,Streetwear Satin Smooth Pink Rush Lipcolor 65,data/images/56521.jpg,Women,Lipstick,Pink,Casual,56531.0,Streetwear Satin Smooth Mauve Mania Lipcolor 19,data/images/56531.jpg,Women,Lipstick,Mauve,Casual,,
-55,56531,Streetwear Satin Smooth Mauve Mania Lipcolor 19,data/images/56531.jpg,Women,Lipstick,Mauve,Casual,56541.0,Streetwear Satin Smooth Brides Mate Lipcolor 05,data/images/56541.jpg,Women,Lipstick,Maroon,Casual,,
-56,34768,Be For Bag Women Zoli White & Pink Bag,data/images/34768.jpg,Women,Handbags,Pink,Casual,47132.0,Be For Bag Women White And Pink Striped Tote Bag,data/images/47132.jpg,Women,Handbags,White,Casual,,
-57,48523,French Connection Women Magenta Playsuit,data/images/48523.jpg,Women,Jumpsuit,Magenta,Casual,,,,,,,,,
-58,16992,Puma Women Dizzy Black Belt,data/images/16992.jpg,Women,Belts,Black,Casual,,,,,,,,,
-59,4925,Gini and Jony Girl's Valencia Green Blue Kidswear,data/images/4925.jpg,Women,Tops,Green,Casual,,,,,,,,,
-60,7656,Wrangler Men's Navy Ankle Length Socks,data/images/7656.jpg,Men,Socks,Navy Blue,Casual,,,,,,,,,
-61,50939,Parx Men Navy Blue Vest,data/images/50939.jpg,Men,Innerwear Vests,Navy Blue,Casual,50497.0,Chromozome Men Black Fashion Vest,data/images/50497.jpg,Men,Innerwear Vests,Black,Casual,,
-62,56007,Colorbar Velvet Matte Wine Blush Lipstick 04 M,data/images/56007.jpg,Women,Lipstick,Purple,Casual,56031.0,Colorbar Soft Touch Rougemarie Lipstick 016,data/images/56031.jpg,Women,Lipstick,Brown,Casual,,
-63,58074,Rreverie Silver Earrings,data/images/58074.jpg,Women,Earrings,Silver,Casual,58076.0,Rreverie Multi Coloured Earrings,data/images/58076.jpg,Women,Earrings,Multi,Casual,,
-64,1994,Puma Women's Powergirls T-shirt,data/images/1994.jpg,Women,Tshirts,Yellow,Sports,,,,,,,,,
-65,25276,Lino Perros Women Leatherite Red Handbag,data/images/25276.jpg,Women,Handbags,Red,Casual,25254.0,Lino Perros Women Orange Handbag,data/images/25254.jpg,Women,Handbags,Orange,Casual,,
-66,55042,Lakme Absolute Matte Satin Ruby Lipstick 42,data/images/55042.jpg,Women,Lipstick,Pink,Casual,,,,,,,,,
-67,23455,Deni Yo Men Blue Washed Slim Fit Jeans,data/images/23455.jpg,Men,Jeans,Blue,Casual,24996.0,United Colors of Benetton Men Blue Washed Jeans,data/images/24996.jpg,Men,Jeans,Blue,Casual,,
-68,55434,Revlon Ruby Colorburst Lipstick 85,data/images/55434.jpg,Women,Lipstick,Red,Casual,55436.0,Revlon Raspberry Colorburst Lipstick 045,data/images/55436.jpg,Women,Lipstick,Pink,Casual,,
-69,58991,Cavallini Men Deo,data/images/58991.jpg,Men,Deodorant,Green,Casual,,,,,,,,,
-70,58233,Baggit Women Olive Wallet,data/images/58233.jpg,Women,Wallets,Olive,Casual,19514.0,Wrangler Leather Men Black Wallets,data/images/19514.jpg,Men,Wallets,Black,Casual,,
-71,42399,Flying Machine Women Pink T-shirt,data/images/42399.jpg,Women,Tshirts,Pink,Casual,,,,,,,,,
-72,7135,Urban Yoga Women's White T-shirt,data/images/7135.jpg,Women,Tshirts,White,Casual,,,,,,,,,
-73,42818,Little Miss Intimates Women Grey Brief,data/images/42818.jpg,Women,Briefs,Grey,Casual,,,,,,,,,
-74,57600,Lotus Herbals Moistpetals Royal Plum Lipstick 116,data/images/57600.jpg,Women,Free Gifts,Purple,Casual,57601.0,Lotus Herbals Moistpetals Rose Glide Lipstick 115,data/images/57601.jpg,Women,Lipstick,Rose,Casual,,
-75,9205,Puma Men SL Tech Lo NM Basic Black Casual Shoes,data/images/9205.jpg,Men,Casual Shoes,Black,Casual,26635.0,Puma Men Future Cat Black Casual Shoes,data/images/26635.jpg,Men,Casual Shoes,Black,Casual,,
-76,1165,Nike Mean Team India Cricket Jersey,data/images/1165.jpg,Men,Tshirts,Blue,Sports,5062.0,Being Human Men Black Dial Steel Plated Strap Watch,data/images/5062.jpg,Men,Watches,Black,Casual,,
-77,39931,Tortoise Unisex Brown Laptop Bag,data/images/39931.jpg,Unisex,Laptop Bag,Brown,Casual,39938.0,Tortoise Men Brown Leather Laptop Bag,data/images/39938.jpg,Men,Laptop Bag,Brown,Casual,,
-78,55027,Lakme Absolute Matte Pink Princess Lipstick 204,data/images/55027.jpg,Women,Lipstick,Pink,Casual,55030.0,Lakme Absolute Matte Milan Red Lipstick 48,data/images/55030.jpg,Women,Lipstick,Red,Casual,,
-79,55920,Colorbar Icy Pink Nail Lacquer 55,data/images/55920.jpg,Women,Nail Polish,Metallic,Casual,55926.0,Colorbar Mystic Mauve Nail Lacquer 47,data/images/55926.jpg,Women,Nail Polish,Mauve,Casual,,
-80,47584,Portia Women Silver Flats,data/images/47584.jpg,Women,Flats,Brown,Casual,,,,,,,,,
-81,47153,Gini and Jony Girls Pink Capris,data/images/47153.jpg,Girls,Capris,Pink,Casual,47154.0,Gini and Jony Girls Black Capris,data/images/47154.jpg,Girls,Capris,Black,Casual,,
-82,26489,Puma Men Graphic Black T-shirt,data/images/26489.jpg,Men,Tshirts,Black,Casual,,,,,,,,,
-83,5975,Locomotive Men Black Maroon Purple Stripe Shirt,data/images/5975.jpg,Men,Shirts,Black,Casual,,,,,,,,,
-84,57587,Lotus Herbals Moistpetals Natural Haze Lipstick 180,data/images/57587.jpg,Women,Lipstick,Brown,Casual,57601.0,Lotus Herbals Moistpetals Rose Glide Lipstick 115,data/images/57601.jpg,Women,Lipstick,Rose,Casual,,
-85,55476,Revlon Colorstay Nudes Lip Liner,data/images/55476.jpg,Women,Lip Liner,Pink,Casual,55479.0,Revlon Colorstay Coffee Lip Liner,data/images/55479.jpg,Women,Lip Liner,Brown,Casual,,
-86,55504,Revlon Super Lustrous Pink Crystals Lip Gloss 59,data/images/55504.jpg,Women,Lip Gloss,Peach,Casual,55508.0,Revlon Coffee Sparkles Super Lustrous Lip Gloss 63,data/images/55508.jpg,Women,Lip Gloss,Brown,Casual,,
-87,5114,Wrangler Women Engineered Stripe Rust T-shirt,data/images/5114.jpg,Women,Tshirts,Grey,Casual,,,,,,,,,
-88,55407,Revlon ColorStay Overtime Relentless Raisin Lip Gloss 270,data/images/55407.jpg,Women,Lip Gloss,Purple,Casual,55587.0,Revlon ColorStay Overtime Boundless Brandy Lip Gloss 250,data/images/55587.jpg,Women,Lip Gloss,Burgundy,Casual,,
-89,59858,Olay Women Natural White Healthy Fairness Day Lotion SPF 24,data/images/59858.jpg,Women,Face Moisturisers,White,Casual,,,,,,,,,
-90,44716,Lotto Men Green Flip Flops,data/images/44716.jpg,Men,Flip Flops,Green,Casual,40776.0,Quiksilver Men Black Flip Flops,data/images/40776.jpg,Men,Flip Flops,Black,Casual,,
-91,43160,Fastrack Women Black Dial Watch,data/images/43160.jpg,Women,Watches,Black,Casual,,,,,,,,,
-92,18455,Nautica Voyage Men Fragrance Gift Set,data/images/18455.jpg,Men,Fragrance Gift Set,White,Casual,,,,,,,,,
-93,55922,Colorbar Vibrant Nail Lacquer 53,data/images/55922.jpg,Women,Nail Polish,Red,Casual,,,,,,,,,
-94,6187,ADIDAS Women's Young Lives Green Flip Flop,data/images/6187.jpg,Women,Flip Flops,Green,Casual,19875.0,ADIDAS Men Plugged IN Black Flip Flops,data/images/19875.jpg,Men,Flip Flops,Black,Casual,,
-95,8165,Highlander Men Purple Checked Hale Slim Fit Shirt,data/images/8165.jpg,Men,Shirts,Purple,Casual,,,,,,,,,
-96,56532,Streetwear Satin Smooth Go Grape Lipcolor 03,data/images/56532.jpg,Women,Lipstick,Purple,Casual,56533.0,Streetwear Satin Smooth Fuschia Pink Lipcolor 27,data/images/56533.jpg,Women,Lipstick,Pink,Casual,,
-97,46947,York Women Veronica Perfume,data/images/46947.jpg,Women,Perfume and Body Mist,Purple,Casual,,,,,,,,,
-98,8594,Scullers Men Navy Blue Polo T-Shirts,data/images/8594.jpg,Men,Tshirts,Navy Blue,Casual,,,,,,,,,
-99,56532,Streetwear Satin Smooth Go Grape Lipcolor 03,data/images/56532.jpg,Women,Lipstick,Purple,Casual,56534.0,Streetwear Satin Smooth Fruity Fawn Lipcolor 25,data/images/56534.jpg,Women,Lipstick,Brown,Casual,,
-100,56026,Colorbar Soft Touch Mousse Lipstick 025,data/images/56026.jpg,Women,Lipstick,Brown,Casual,56028.0,Colorbar Soft Touch Spring Fling Lipstick 023,data/images/56028.jpg,Women,Lipstick,Maroon,Casual,,
-101,10018,Nike Men Black Three Quarter Track Pants,data/images/10018.jpg,Men,Shorts,Black,Sports,,,,,,,,,
-102,56523,Streetwear Satin Smooth Mauve Alert Lipstick 63,data/images/56523.jpg,Women,Lipstick,Pink,Casual,56539.0,Streetwear Satin Smooth Cherry Crush Lipstick 09,data/images/56539.jpg,Women,Lipstick,Red,Casual,,
-103,17812,Chhota Bheem Kids Boy Krishna Balram Multi Tshirt,data/images/17812.jpg,Men,Tshirts,Multi,Casual,,,,,,,,,
-104,10284,Clarks Women Leather White Flats,data/images/10284.jpg,Women,Flats,White,Casual,,,,,,,,,
-105,55476,Revlon Colorstay Nudes Lip Liner,data/images/55476.jpg,Women,Lip Liner,Pink,Casual,55477.0,Revlon Colorstay Mulberry Lip Liner,data/images/55477.jpg,Women,Lip Liner,Brown,Casual,,
-106,59254,Titan Men White Dial Watch,data/images/59254.jpg,Men,Watches,White,Casual,32342.0,Q&Q Men White Dial Watch,data/images/32342.jpg,Men,Watches,White,Casual,,
-107,58494,Tonga Women Purple Dress,data/images/58494.jpg,Women,Dresses,Purple,Casual,,,,,,,,,
-108,13732,Belmonte Men Check Red Shirts,data/images/13732.jpg,Men,Shirts,Red,Casual,,,,,,,,,
-109,2985,Puma Men's Football Smash Graphic Black T-shirt,data/images/2985.jpg,Men,Tshirts,Black,Sports,,,,,,,,,
-110,8729,Indigo Nation Men Checks Blue Shirt,data/images/8729.jpg,Men,Shirts,Green,Casual,9621.0,Indigo Nation Men Checks Blue Shirts,data/images/9621.jpg,Men,Shirts,Blue,Casual,,
-111,57583,Lotus Herbals Moistpetals Orchid Star Lipstick 184,data/images/57583.jpg,Women,Lipstick,Maroon,Casual,57600.0,Lotus Herbals Moistpetals Royal Plum Lipstick 116,data/images/57600.jpg,Women,Free Gifts,Purple,Casual,,
-112,47602,Portia Women Yellow Flats,data/images/47602.jpg,Women,Flats,Brown,Casual,,,,,,,,,
-113,24921,United Colors of Benetton Women Black Top,data/images/24921.jpg,Women,Tops,Black,Casual,10511.0,Flying Machine Women RN Black Tshirts,data/images/10511.jpg,Women,Tops,Black,Casual,,
-114,40203,Mumbai Slang Women Green Kurta,data/images/40203.jpg,Women,Kurtas,Green,Ethnic,,,,,,,,,
-115,4254,Inkfruit Men's Rastra Black T-shirt,data/images/4254.jpg,Men,Tshirts,Black,Casual,18986.0,ADIDAS Originals Men St Tee Grp Black Tshirt,data/images/18986.jpg,Men,Tshirts,Black,Casual,,
-116,55361,Revlon Opulent Pink Nail Polish 376,data/images/55361.jpg,Women,Nail Polish,Pink,Casual,55390.0,Revlon Really Rosy Nail Polish 308,data/images/55390.jpg,Women,Nail Polish,Rose,Casual,,
-117,57372,Amante Women Pink Seamless Briefs PCSN02,data/images/57372.jpg,Women,Briefs,Pink,Casual,,,,,,,,,
-118,56405,Rocia Women Black Sandals,data/images/56405.jpg,Women,Flats,Black,Casual,,,,,,,,,
-119,11767,Lee Men Printed Grey Tshirts,data/images/11767.jpg,Men,Tshirts,Grey,Casual,10871.0,Wrangler Men Dirtcross Grey T-Shirts,data/images/10871.jpg,Men,Tshirts,Grey,Casual,,
-120,57654,Lotus Herbals Cosy Mulberry Nail Polish 94,data/images/57654.jpg,Women,Nail Polish,Pink,Casual,,,,,,,,,
-121,56520,Streetwear Satin Smooth Brazen Brown Lipcolor 66,data/images/56520.jpg,Women,Lipstick,Brown,Casual,56532.0,Streetwear Satin Smooth Go Grape Lipcolor 03,data/images/56532.jpg,Women,Lipstick,Purple,Casual,,
-122,18263,Aneri Women Nancy Yellow Kurta,data/images/18263.jpg,Women,Kurtas,Yellow,Ethnic,11796.0,Vishudh Women Pigment Print Green Kurtas,data/images/11796.jpg,Women,Kurtas,Green,Ethnic,,
-123,55113,Lakme Absolute White Intense Beige Honey Wet & Dry Compact 05,data/images/55113.jpg,Women,Compact,Beige,Casual,55114.0,Lakme Absolute White Intense Golden Medium Wet & Dry Compact 03,data/images/55114.jpg,Women,Compact,Skin,Casual,,
-124,2572,Domyos Women Navy Blue Track Pants,data/images/2572.jpg,Women,Track Pants,Navy Blue,Casual,,,,,,,,,
-125,35187,Wildcraft Unisex Blue & Grey Backpack,data/images/35187.jpg,Unisex,Backpacks,Blue,Casual,35184.0,Wildcraft Unisex Blue Backpack,data/images/35184.jpg,Unisex,Backpacks,Blue,Casual,,
-126,54477,Hanes Men Grey Premium String Bikini Briefs,data/images/54477.jpg,Men,Briefs,Grey,Casual,54478.0,Hanes Men Grey Premium String Bikini Briefs,data/images/54478.jpg,Men,Briefs,Grey Melange,Casual,,
-127,21810,Fossil Men Hood Traveller Brown Wallet,data/images/21810.jpg,Men,Wallets,Brown,Casual,23810.0,Clarks Men Black Supa Step Casual Shoes,data/images/23810.jpg,Men,Casual Shoes,Black,Casual,,
-128,55152,Lakme True Wear Freespirit Nail Polish N236,data/images/55152.jpg,Women,Nail Polish,Purple,Casual,55154.0,Lakme True Wear Classics Nail Polish 1,data/images/55154.jpg,Women,Nail Polish,Brown,Casual,,
-129,8242,Nike Men's Mercurial Victory II Red Shoe,data/images/8242.jpg,Men,Sports Shoes,Red,Sports,,,,,,,,,
-130,49861,Q&Q Kids Unisex Yellow Digital Watch,data/images/49861.jpg,Unisex,Watches,Yellow,Casual,,,,,,,,,
-131,20068,United Colors of Benetton Men Solid Green Muffler,data/images/20068.jpg,Men,Mufflers,Green,Casual,,,,,,,,,
-132,49832,iPanema Women Pink Flip Flops,data/images/49832.jpg,Women,Flip Flops,Pink,Casual,44214.0,iPanema Women Purple Flip Flops,data/images/44214.jpg,Women,Flip Flops,Purple,Casual,,
-133,55151,Lakme True Wear Freespirit Nail Polish N237,data/images/55151.jpg,Women,Nail Polish,Pink,Casual,55158.0,Lakme True Wear Classics Siren Red Nail Polish 404,data/images/55158.jpg,Women,Nail Polish,Red,Casual,,
-134,34066,Palm Tree Girls White Dress,data/images/34066.jpg,Girls,Dresses,White,Casual,,,,,,,,,
-135,55113,Lakme Absolute White Intense Beige Honey Wet & Dry Compact 05,data/images/55113.jpg,Women,Compact,Beige,Casual,55115.0,Lakme Absolute White Intense Ivory Fair Wet & Dry Compact 01,data/images/55115.jpg,Women,Compact,Skin,Casual,,
-136,55459,Revlon Raspberry Super Lustrous Lipstick 485,data/images/55459.jpg,Women,Lipstick,Pink,Casual,55471.0,Revlon Cha Cha Cherry Super Lustrous Lipstick 626,data/images/55471.jpg,Women,Lipstick,Red,Casual,,
-137,13465,United Colors of Benetton Men Stripes Purple Polo T-shirts,data/images/13465.jpg,Men,Tshirts,Purple,Casual,13425.0,United Colors of Benetton Men Stripes Pink Tshirts,data/images/13425.jpg,Men,Tshirts,Pink,Casual,,
-138,56154,Colorbar I-Glide Coal Mine Eye Pencil 09,data/images/56154.jpg,Women,Kajal and Eyeliner,Black,Casual,56157.0,Colorbar Blackout I-Glide Eye Liner 06,data/images/56157.jpg,Women,Kajal and Eyeliner,Black,Casual,,
-139,47668,Femella Women Blue & White Scarf,data/images/47668.jpg,Women,Scarves,Blue,Casual,33987.0,Femella Women Check Purple Scarf,data/images/33987.jpg,Women,Scarves,Purple,Casual,,
-140,8731,Indigo Nation Men Plain Shirt Green Shirts,data/images/8731.jpg,Men,Shirts,Green,Casual,9624.0,Indigo Nation Men Plain Light Blue Shirts,data/images/9624.jpg,Men,Shirts,Blue,Casual,,
-141,42703,Rocia Women Black & White Sandals,data/images/42703.jpg,Women,Flats,Black,Casual,,,,,,,,,
-142,15784,Facit Men Brown Comfort Briefs,data/images/15784.jpg,Men,Briefs,Brown,Casual,,,,,,,,,
-143,58488,Senorita Women Black Heels,data/images/58488.jpg,Women,Flats,Black,Casual,,,,,,,,,
-144,57878,Biotique Bio Peach Clarifying & Refining Peel-Off Mask,data/images/57878.jpg,Women,Mask and Peel,Beige,Casual,,,,,,,,,
-145,18713,Arrow Woman Solid Grey Skirt,data/images/18713.jpg,Women,Skirts,Grey,Formal,18712.0,Arrow Women Solid Black Skirt,data/images/18712.jpg,Women,Skirts,Black,Formal,,
-146,55124,Lakme Truewear Color Crush Nail Polish 16,data/images/55124.jpg,Women,Nail Polish,Peach,Casual,55125.0,Lakme Truewear Color Crush Nail Polish 15,data/images/55125.jpg,Women,Nail Polish,Pink,Casual,,
-147,27982,Jockey ZONE Men Zone Charcoal Brief US14,data/images/27982.jpg,Men,Briefs,Charcoal,Casual,,,,,,,,,
-148,7209,Jealous 21 Women Purple Printed White T-shirt,data/images/7209.jpg,Women,Tshirts,White,Casual,,,,,,,,,
-149,8535,Crocs Kids Cayman black Sandals,data/images/8535.jpg,Unisex,Sandals,Black,Casual,16246.0,Crocs Kids cayman Kids-Unisex Black Sandal,data/images/16246.jpg,Unisex,Sandals,Black,Casual,,
-150,24240,La-Emotio Women Purple Kurti,data/images/24240.jpg,Women,Kurtis,Purple,Ethnic,,,,,,,,,
-151,41774,Remanika Women Navy Blue Dress,data/images/41774.jpg,Women,Dresses,Navy Blue,Casual,,,,,,,,,
-152,11089,Scullers Men Blue Check Shirt,data/images/11089.jpg,Men,Shirts,Blue,Casual,11674.0,Lee Men Check Purple Shirts,data/images/11674.jpg,Men,Shirts,Purple,Casual,,
-153,17436,CASIO ENTICER Men Black Dial Analogue Watch A390,data/images/17436.jpg,Men,Watches,Black,Casual,,,,,,,,,
-154,18829,Peter England Men Formal Tan Belt,data/images/18829.jpg,Men,Belts,Tan,Formal,18831.0,Peter England Men Formal Brown Belt,data/images/18831.jpg,Men,Belts,Brown,Formal,,
-155,15803,Facit Men Trophy BKN Brown Briefs,data/images/15803.jpg,Men,Briefs,Brown,Casual,15783.0,Facit Men Brown Briefs,data/images/15783.jpg,Men,Briefs,Brown,Casual,,
-156,5603,Nike Men's Chroma Thong White Red Flip Flop,data/images/5603.jpg,Men,Flip Flops,Black,Casual,,,,,,,,,
-157,28396,Idee Women Brown Sunglasses,data/images/28396.jpg,Women,Sunglasses,Brown,Casual,,,,,,,,,
-158,2714,Disney Kids Boy's Red Goofy Surf Kidswear,data/images/2714.jpg,Boys,Tshirts,Red,Casual,2746.0,Disney Kids Boy's Yellow Polo Tshirt,data/images/2746.jpg,Boys,Tshirts,Yellow,Casual,,
-159,57587,Lotus Herbals Moistpetals Natural Haze Lipstick 180,data/images/57587.jpg,Women,Lipstick,Brown,Casual,57600.0,Lotus Herbals Moistpetals Royal Plum Lipstick 116,data/images/57600.jpg,Women,Free Gifts,Purple,Casual,,
-160,19925,ADIDAS Unisex Bio Str Black Casual Shoes,data/images/19925.jpg,Unisex,Casual Shoes,Black,Casual,54066.0,ADIDAS Men Olive Shoes,data/images/54066.jpg,Men,Casual Shoes,Olive,Casual,,
-161,17829,Nike Men Dual Fusion ST 2 White Sports Shoe,data/images/17829.jpg,Men,Sports Shoes,White,Sports,,,,,,,,,
-162,50543,Chromozome Men White Briefs,data/images/50543.jpg,Men,Briefs,White,Casual,,,,,,,,,
-163,32310,Q&Q Men Black Dial Watch,data/images/32310.jpg,Men,Watches,Black,Casual,,,,,,,,,
-164,13158,Puma Women Festival Fuchsia Pink Tshirts,data/images/13158.jpg,Women,Tshirts,Pink,Casual,,,,,,,,,
-165,16115,Numero Uno Men Casual Navy Blue Slipper,data/images/16115.jpg,Men,Sandals,Navy Blue,Casual,,,,,,,,,
-166,6712,Locomotive Men's Round Neck Blue T-shirt,data/images/6712.jpg,Men,Tshirts,Blue,Casual,,,,,,,,,
-167,57365,Amante Women Blue Lace Briefs PCFR11,data/images/57365.jpg,Women,Briefs,Blue,Casual,,,,,,,,,
-168,53134,Catwalk Women Brown & Olive Green Flats,data/images/53134.jpg,Women,Flats,Brown,Casual,,,,,,,,,
-169,56906,HM Women Black Flats,data/images/56906.jpg,Women,Heels,Black,Casual,,,,,,,,,
-170,51245,Clarks Women Purple & Brown Surf Legend Sandals,data/images/51245.jpg,Women,Flats,Purple,Casual,,,,,,,,,
-171,24347,ADIDAS Women Green T-shirt,data/images/24347.jpg,Women,Tshirts,Green,Casual,24950.0,United Colors of Benetton Women Blue T-shirt,data/images/24950.jpg,Women,Tshirts,Blue,Casual,,
-172,7254,Rockport Men's Bindu India Medium Brown Shoe,data/images/7254.jpg,Men,Formal Shoes,Brown,Formal,57946.0,Clarks Men Brown Casual Shoes,data/images/57946.jpg,Men,Casual Shoes,Brown,Casual,,
-173,18856,Puma Men Generation White Polo Tshirt,data/images/18856.jpg,Men,Tshirts,White,Casual,,,,,,,,,
-174,31252,Puma Men Dizzy Graphic Green T-shirt,data/images/31252.jpg,Men,Tshirts,Green,Casual,,,,,,,,,
-175,46627,Rasasi Women Chastity Deo and Perfume Set,data/images/46627.jpg,Women,Deodorant,Orange,Casual,,,,,,,,,
-176,18517,C Vox Men Ribstop 1348 Black Jacket,data/images/18517.jpg,Men,Jackets,Black,Casual,,,,,,,,,
-177,23307,W Women Green Printed Tunic,data/images/23307.jpg,Women,Tunics,Green,Casual,,,,,,,,,
-178,33146,Gini and Jony Boys Blue Shorts,data/images/33146.jpg,Boys,Shorts,Blue,Casual,,,,,,,,,
-179,5890,Puma Men's Graphics Story Green T-shirt,data/images/5890.jpg,Men,Tshirts,Green,Casual,,,,,,,,,
-180,16395,Levis Men Check Black Shirts,data/images/16395.jpg,Men,Shirts,Black,Casual,,,,,,,,,
-181,24536,Mother Earth Women Black Printed Kurti,data/images/24536.jpg,Women,Kurtis,Black,Ethnic,24550.0,Mother Earth Women Black Printed Top,data/images/24550.jpg,Women,Tops,Black,Ethnic,,
-182,7169,Scullers Men Scul Navy Blue Shirt,data/images/7169.jpg,Men,Shirts,Blue,Casual,8801.0,Scullers Men Navy Blue Shirt,data/images/8801.jpg,Men,Shirts,Navy Blue,Casual,,
-183,34999,Fabindia Women Black & Mustard Stole,data/images/34999.jpg,Women,Stoles,Black,Casual,,,,,,,,,
-184,15755,Facit Men Fitness Grey Innerwear Vest,data/images/15755.jpg,Men,Innerwear Vests,Grey,Casual,,,,,,,,,
-185,21813,Fossil Men Evans Zippass case Black Wallet,data/images/21813.jpg,Men,Wallets,Black,Casual,36917.0,Fossil Men Black Wallet,data/images/36917.jpg,Men,Wallets,Black,Casual,,
-186,55465,Revlon Super Lusterous Lipstick 304,data/images/55465.jpg,Women,Lipstick,Red,Casual,55469.0,Revlon Super Lusterous Frost Bronze Lipstick 310,data/images/55469.jpg,Women,Lipstick,Bronze,Casual,,
-187,56520,Streetwear Satin Smooth Brazen Brown Lipcolor 66,data/images/56520.jpg,Women,Lipstick,Brown,Casual,56523.0,Streetwear Satin Smooth Mauve Alert Lipstick 63,data/images/56523.jpg,Women,Lipstick,Pink,Casual,,
-188,55257,Lakme Absolute Forever Silk Grey Matter Eyeliner,data/images/55257.jpg,Women,Kajal and Eyeliner,Grey,Casual,55260.0,Lakme Forever Silk Jaded Mint Eye Liner,data/images/55260.jpg,Women,Kajal and Eyeliner,Green,Casual,,
-189,17737,Puma Women Body Train Black Slipper,data/images/17737.jpg,Women,Flats,Black,Casual,,,,,,,,,
-190,34863,Vans Men Zapato Del Barco Blue Shoes,data/images/34863.jpg,Men,Casual Shoes,Blue,Casual,34862.0,Vans Men Zapato Del Barco Grey Shoes,data/images/34862.jpg,Men,Casual Shoes,Grey,Casual,,
-191,22483,Global Desi Women Yellow Printed Kurti,data/images/22483.jpg,Women,Kurtis,Yellow,Ethnic,11547.0,W Women Printed Green Kurtas,data/images/11547.jpg,Women,Kurtas,Green,Ethnic,,
-192,57906,Fruit of the Loom Women White Pack of Three Socks,data/images/57906.jpg,Women,Socks,White,Casual,57917.0,Fruit of the Loom Men White Pack of Three Socks,data/images/57917.jpg,Men,Socks,White,Casual,,
-193,49092,Deborah 24 Ore Lip Liner 219,data/images/49092.jpg,Women,Lip Liner,Coffee Brown,Casual,49093.0,Deborah 24 Ore Lip Liner 220,data/images/49093.jpg,Women,Lip Liner,Mauve,Casual,,
-194,4898,Levis Kids Girl's Desiree Green Teens Kidswear,data/images/4898.jpg,Women,Tops,Green,Casual,4899.0,Levis Kids Girl's Desiree Green Kidswear,data/images/4899.jpg,Women,Tshirts,Green,Casual,,
-195,12345,Xoxo Women Maroon Pure Georgette Solid Ready-to-wear Saree,data/images/12345.jpg,Women,Sarees,Maroon,Ethnic,12346.0,Reebok Women Grey Solid V-Neck T-shirt,data/images/12346.jpg,Women,Tshirts,Grey,Formal,,
-196,17805,Chhota Bheem Kids Boy Dholakpur Meri Jaan Blue Tshirt,data/images/17805.jpg,Men,Tshirts,Blue,Casual,,,,,,,,,
-197,33765,ADIDAS Neo Women Renewal White Shoes,data/images/33765.jpg,Women,Casual Shoes,White,Casual,34823.0,ADIDAS Women Trainer White Sports Shoes,data/images/34823.jpg,Women,Sports Shoes,White,Sports,,
-198,48200,United Colors of Benetton Men Black Sunglasses,data/images/48200.jpg,Men,Sunglasses,Black,Casual,,,,,,,,,
-199,45811,Senorita Women Yellow Flats,data/images/45811.jpg,Women,Heels,Yellow,Casual,53142.0,Catwalk Women Golden Sandals,data/images/53142.jpg,Women,Heels,Gold,Casual,,
-200,36497,Folklore Women White Kurta,data/images/36497.jpg,Women,Kurtas,White,Ethnic,,,,,,,,,
-201,57583,Lotus Herbals Moistpetals Orchid Star Lipstick 184,data/images/57583.jpg,Women,Lipstick,Maroon,Casual,57601.0,Lotus Herbals Moistpetals Rose Glide Lipstick 115,data/images/57601.jpg,Women,Lipstick,Rose,Casual,,
-202,52360,Red Rose Women Off White Nightdress,data/images/52360.jpg,Women,Nightdress,Off White,Casual,,,,,,,,,
-203,28166,Ray-Ban Men Aviator Gold Sunglasses,data/images/28166.jpg,Men,Sunglasses,Gold,Casual,28186.0,Ray-Ban Unisex Aviator Gold Sunglasses,data/images/28186.jpg,Unisex,Sunglasses,Gold,Casual,,
-204,56243,SDL by Sweet Dreams Men White & Black Pyjama Set,data/images/56243.jpg,Men,Night suits,White,Casual,,,,,,,,,
-205,49061,Flying Machine Men Brown Shoes,data/images/49061.jpg,Men,Casual Shoes,Brown,Casual,14482.0,Flying Machine Men Black Shoes,data/images/14482.jpg,Men,Casual Shoes,Black,Casual,,
-206,16737,Lotto Men DI Mare Black Slipper,data/images/16737.jpg,Men,Flip Flops,Black,Casual,16738.0,Lotto Men DI Mare Green Slipper,data/images/16738.jpg,Men,Flip Flops,Green,Casual,,
-207,49115,Deborah Atomic Red 19 Lipstick,data/images/49115.jpg,Women,Lipstick,Pink,Casual,49114.0,Deborah Beige Couture 18 Atomic Red Lipstick,data/images/49114.jpg,Women,Lipstick,Beige,Casual,,
-208,12809,Nike Men Hood Black Jacket,data/images/12809.jpg,Men,Jackets,Black,Sports,,,,,,,,,
-209,29237,Puma Women Black Mabel Flats,data/images/29237.jpg,Women,Flats,Black,Casual,,,,,,,,,
-210,37742,John Players Men Stripes Yellow Shirt,data/images/37742.jpg,Men,Shirts,Yellow,Casual,36853.0,Spykar Men Everybody White Shirt,data/images/36853.jpg,Men,Shirts,White,Casual,,
-211,48562,Revv Men Steel Bracelet,data/images/48562.jpg,Men,Bracelet,Steel,Casual,33725.0,Pieces Women Orange Belt,data/images/33725.jpg,Women,Belts,Orange,Casual,,
-212,54984,Femella Women Printed Blue Lounge Pants,data/images/54984.jpg,Women,Lounge Pants,Blue,Casual,,,,,,,,,
-213,45656,Park Avenue Men Black Trunks,data/images/45656.jpg,Men,Trunk,Black,Casual,45657.0,Park Avenue Men Navy Blue Boxer Briefs,data/images/45657.jpg,Men,Briefs,Navy Blue,Casual,,
-214,11840,Playboy Men Casual Beige Casual Shoes,data/images/11840.jpg,Men,Casual Shoes,Beige,Casual,,,,,,,,,
-215,32566,ONLY Women Smock Peach Top,data/images/32566.jpg,Women,Tops,Peach,Casual,37925.0,Mineral Women Coral Top,data/images/37925.jpg,Women,Tops,Orange,Casual,,
-216,16101,M tv Women My Fab Eyewear Brown Sunglasses,data/images/16101.jpg,Women,Sunglasses,Brown,Casual,16107.0,M tv Women My Fab Eyewear Black Sunglasses,data/images/16107.jpg,Women,Sunglasses,Black,Casual,,
-217,30927,Fabindia Women Red Ghera Crinkle Skirt,data/images/30927.jpg,Women,Skirts,Red,Ethnic,,,,,,,,,
-218,47577,Portia Women Maroon Wedges,data/images/47577.jpg,Women,Heels,Maroon,Casual,47572.0,Portia Women Brown Women Wedges,data/images/47572.jpg,Women,Heels,Brown,Casual,,
-219,16326,Peter England Men Stripes Pink Shirt,data/images/16326.jpg,Men,Shirts,Pink,Casual,15150.0,Arrow Sport Men Stripes Blue Shirts,data/images/15150.jpg,Men,Shirts,Red,Casual,,
-220,55858,Colorbar Pro Flirt Nail Lacquer 013,data/images/55858.jpg,Women,Nail Polish,Brown,Casual,55859.0,Colorbar Pro Baby Nail Lacquer 011,data/images/55859.jpg,Women,Nail Polish,Pink,Casual,,
-221,42690,Rocia Women Bronze Sandals,data/images/42690.jpg,Women,Flats,Bronze,Casual,,,,,,,,,
-222,45406,Rocia Women Black Sandals,data/images/45406.jpg,Women,Flats,Black,Casual,,,,,,,,,
-223,34629,Lotto Men Black Basketball Mid II Sports Shoes,data/images/34629.jpg,Men,Sports Shoes,Black,Sports,,,,,,,,,
-224,38804,Joker Men Blue T-shirt,data/images/38804.jpg,Men,Tshirts,Blue,Casual,,,,,,,,,
-225,42891,French Connection Women Purple Sling Bag,data/images/42891.jpg,Women,Handbags,Purple,Casual,,,,,,,,,
-226,28119,Jockey MC Men Pack Of Two Brown Briefs 8003,data/images/28119.jpg,Men,Briefs,Brown,Casual,,,,,,,,,
-227,55253,Lakme Glide On Aqua Marine Eye Color,data/images/55253.jpg,Women,Kajal and Eyeliner,Blue,Casual,55255.0,Lakme Glide On Deep Teal Eye Color,data/images/55255.jpg,Women,Kajal and Eyeliner,Teal,Casual,,
-228,58395,Locomotive Men Purple Shirt,data/images/58395.jpg,Men,Shirts,Purple,Casual,,,,,,,,,
-229,22945,Fastrack Unisex Black Dial Watch 9915PP03,data/images/22945.jpg,Unisex,Watches,Black,Casual,,,,,,,,,
-230,55444,Revlon Plum Sexxxy Sassy Lipstick 09,data/images/55444.jpg,Women,Lipstick,Purple,Casual,55446.0,Revlon Plum Sexxxy Mystic Mauve Lipstick 51,data/images/55446.jpg,Women,Lipstick,Mauve,Casual,,
-231,28415,Idee Men Black Sunglasses,data/images/28415.jpg,Men,Sunglasses,Black,Casual,28416.0,Idee Men Metallic Sunglasses,data/images/28416.jpg,Men,Sunglasses,Metallic,Casual,,
-232,10691,Doodle Boy Little Boy Green Tshirts,data/images/10691.jpg,Men,Tshirts,Green,Casual,34097.0,Doodle Boys Printed Green T-shirt,data/images/34097.jpg,Boys,Tshirts,Green,Casual,,
-233,18551,Catwalk Women Brown Casual Shoe,data/images/18551.jpg,Women,Flats,Brown,Casual,,,,,,,,,
-234,50832,New Hide Men Black & Brown Reversible Belt,data/images/50832.jpg,Men,Belts,Black,Formal,,,,,,,,,
-235,57587,Lotus Herbals Moistpetals Natural Haze Lipstick 180,data/images/57587.jpg,Women,Lipstick,Brown,Casual,57594.0,Lotus Herbals Pink Mink Lipstick 143,data/images/57594.jpg,Women,Lipstick,Pink,Casual,,
-236,10398,Puma Men Cardiac II Black Watches,data/images/10398.jpg,Men,Watches,Black,Sports,,,,,,,,,
-237,20227,Wrangler Women Solid Green Sweater,data/images/20227.jpg,Women,Sweaters,Green,Casual,20229.0,Wrangler Women Cable Blue Sweater,data/images/20229.jpg,Women,Sweaters,Blue,Casual,,
-238,13542,Carlton London Women Casual Brown Sandals,data/images/13542.jpg,Women,Flats,Brown,Casual,,,,,,,,,
-239,7767,Nike Men's As Vapor Wove Black Track Pants,data/images/7767.jpg,Men,Track Pants,Black,Sports,,,,,,,,,
-240,9093,Murcia Women Brocade Clutch,data/images/9093.jpg,Women,Handbags,Multi,Casual,,,,,,,,,
-241,23321,W Women Brown Printed Kurta,data/images/23321.jpg,Women,Kurtas,Brown,Ethnic,,,,,,,,,
-242,50611,Chromozome Men Black Briefs,data/images/50611.jpg,Men,Briefs,Black,Casual,,,,,,,,,
-243,28168,Ray-Ban Men Aviator Gold Sunglasses,data/images/28168.jpg,Men,Sunglasses,Gold,Casual,28186.0,Ray-Ban Unisex Aviator Gold Sunglasses,data/images/28186.jpg,Unisex,Sunglasses,Gold,Casual,,
-244,46658,Rasasi Women Deo,data/images/46658.jpg,Women,Deodorant,White,Casual,,,,,,,,,
-245,17739,Puma Women Body Train White Sports Shoe,data/images/17739.jpg,Women,Sports Shoes,White,Sports,5921.0,ADIDAS Women's Piona White Shoe,data/images/5921.jpg,Women,Casual Shoes,White,Casual,,
-246,57239,Murcia Women Black Slingbag,data/images/57239.jpg,Women,Handbags,Black,Casual,47361.0,Baggit Women Black Voodoo Gang Handbag,data/images/47361.jpg,Women,Handbags,Black,Casual,,
-247,52109,Myntra Women Blue Kurta,data/images/52109.jpg,Women,Kurtas,Blue,Ethnic,49767.0,Alma Women Blue Printed Kurta,data/images/49767.jpg,Women,Kurtas,Blue,Ethnic,,
-248,31582,Mark Taylor Men Printed Blue T-shirt,data/images/31582.jpg,Men,Tshirts,Blue,Casual,,,,,,,,,
-249,4884,Levis Kids Girl's Darcy Purple Teens Kidswear,data/images/4884.jpg,Women,Tops,Purple,Casual,,,,,,,,,
-250,17320,Pepe Jeans Men Casual Sunglasses,data/images/17320.jpg,Men,Sunglasses,Black,Casual,,,,,,,,,
-251,42717,Rocia Women Black Sandals,data/images/42717.jpg,Women,Flats,Black,Casual,,,,,,,,,
-252,57048,Elle Women Blue & Black Dress,data/images/57048.jpg,Women,Dresses,Black,Casual,,,,,,,,,
-253,55147,Lakme True Wear Freespirit Nail Polish D417,data/images/55147.jpg,Women,Nail Polish,Maroon,Casual,55148.0,Lakme True Wear Freespirit Nail Polish D416,data/images/55148.jpg,Women,Nail Polish,Red,Casual,,
-254,39461,Diva Women Printed Beige Kurta,data/images/39461.jpg,Women,Kurtis,Beige,Ethnic,,,,,,,,,
-255,47222,Franco Leone Men Brown Sandals,data/images/47222.jpg,Men,Sandals,Brown,Casual,47224.0,Franco Leone Men Brown Slippers,data/images/47224.jpg,Men,Sandals,Brown,Casual,,
-256,28186,Ray-Ban Unisex Aviator Gold Sunglasses,data/images/28186.jpg,Unisex,Sunglasses,Gold,Casual,28188.0,Ray-Ban Men Aviator Gold Sunglasses,data/images/28188.jpg,Men,Sunglasses,Gold,Casual,,
-257,14985,ADIDAS Men Printed Blue Sweatshirts,data/images/14985.jpg,Men,Sweatshirts,Blue,Casual,15040.0,ADIDAS Men Printed Purple Sweatshirts,data/images/15040.jpg,Men,Sweatshirts,Purple,Casual,,
-258,55432,Revlon Soft Rose Colorburst Lipstick 040,data/images/55432.jpg,Women,Lipstick,Pink,Casual,55440.0,Revlon Hazelnut Colorburst Lipstick 050,data/images/55440.jpg,Women,Lipstick,Brown,Casual,,
-259,44668,Wills Lifestyle Women Pink Shirt,data/images/44668.jpg,Women,Shirts,Pink,Casual,,,,,,,,,
-260,45262,CASIO G-Shock Men Black Digital Watch G-7700-1DR G222,data/images/45262.jpg,Men,Watches,Black,Casual,32330.0,Q&Q Men Black Dial Watch M012-001,data/images/32330.jpg,Men,Watches,Black,Casual,,
-261,49087,Deborah 24 Ore Eye Pencil 253,data/images/49087.jpg,Women,Kajal and Eyeliner,Blue,Casual,49088.0,Deborah 24 Ore Eye Pencil 261,data/images/49088.jpg,Women,Kajal and Eyeliner,Green,Casual,,
-262,57179,Elle Women Blue Tunic,data/images/57179.jpg,Women,Tunics,Blue,Casual,,,,,,,,,
-263,57568,Lotus Herbals Pure Colors Sheer Fuschia Lipstick 642,data/images/57568.jpg,Women,Lipstick,Red,Casual,57574.0,Lotus Herbals Pure Colors Moisturising Sassy Mocha Lipstick 665,data/images/57574.jpg,Women,Lipstick,Maroon,Casual,,
-264,19030,Catwalk Women Black Shoes,data/images/19030.jpg,Women,Flats,Black,Casual,,,,,,,,,
-265,4227,Probase Men's On Stage Black T-shirt,data/images/4227.jpg,Men,Tshirts,Black,Casual,,,,,,,,,
-266,37737,John Players Men Blue & Yellow Check Shirt,data/images/37737.jpg,Men,Shirts,Blue,Casual,,,,,,,,,
-267,8940,Indigo Nation Men Reversible Bling Red Shirts,data/images/8940.jpg,Men,Shirts,Red,Casual,9658.0,Indigo Nation Men Reversible Bling Maroon Shirt,data/images/9658.jpg,Men,Shirts,Maroon,Casual,,
-268,47464,Tiptopp Women Brown Flats,data/images/47464.jpg,Women,Flats,Brown,Casual,,,,,,,,,
-269,8192,Locomotive Men Solid Poplin Laman Navy Blue Shirts,data/images/8192.jpg,Men,Shirts,Navy Blue,Casual,,,,,,,,,
-270,49696,Park Avenue Blue Patterned Tie,data/images/49696.jpg,Men,Ties,Blue,Formal,49709.0,Park Avenue Men Blue Tie,data/images/49709.jpg,Men,Ties,Blue,Casual,,
-271,43207,Fastrack Women Grey Dial Watch,data/images/43207.jpg,Women,Watches,Grey,Casual,,,,,,,,,
-272,27353,Tantra Women Jimmo White T-shirt,data/images/27353.jpg,Women,Tshirts,White,Casual,19675.0,United Colors of Benetton Women Printed White T-shirt,data/images/19675.jpg,Women,Tshirts,White,Casual,,
-273,12572,Tantra Men Navy Blue Printed T-shirt,data/images/12572.jpg,Men,Tshirts,Navy Blue,Casual,12557.0,Tantra Men Red Printed T-shirt,data/images/12557.jpg,Men,Tshirts,Red,Casual,,
-274,38191,Polaroid Unisex Sunglasses,data/images/38191.jpg,Unisex,Sunglasses,Grey,Casual,,,,,,,,,
-275,23049,Arrow Woman White Shirt,data/images/23049.jpg,Women,Shirts,White,Casual,13457.0,United Colors of Benetton Women Solid White Shirts,data/images/13457.jpg,Women,Shirts,White,Casual,,
-276,3945,Jealous 21 Women's White Little Mousie T-shirt,data/images/3945.jpg,Women,Tshirts,White,Casual,9929.0,Jealous 21 Women Jace White T-shirt,data/images/9929.jpg,Women,Tshirts,White,Casual,,
-277,56537,Streetwear Women Satin Smooth Cherry Crush Lipstick o9,data/images/56537.jpg,Women,Lipstick,Pink,Casual,56541.0,Streetwear Satin Smooth Brides Mate Lipcolor 05,data/images/56541.jpg,Women,Lipstick,Maroon,Casual,,
-278,36430,Spinn Men Brash White Shoes,data/images/36430.jpg,Men,Casual Shoes,White,Casual,,,,,,,,,
-279,33480,Baggit Women Purple Belt,data/images/33480.jpg,Women,Belts,Purple,Casual,41254.0,Arrow Men Black Belt,data/images/41254.jpg,Men,Belts,Black,Casual,,
-280,55358,Revlon Brazil Nut Brown Nail Polish 385,data/images/55358.jpg,Women,Nail Polish,Brown,Casual,55381.0,Revlon Red Spark Nail Polish 318,data/images/55381.jpg,Women,Nail Polish,Red,Casual,,
-281,27880,Scullers For Her Women White Printed Shirt,data/images/27880.jpg,Women,Shirts,White,Casual,32398.0,Arrow Woman Printed Cream & Brown Top,data/images/32398.jpg,Women,Tops,Cream,Casual,,
-282,8854,Mark Taylor Men Blue Striped Shirt,data/images/8854.jpg,Men,Shirts,Blue,Casual,,,,,,,,,
-283,15885,Warner Bros Kids Unisex TJ Chase Casual Navy Blue Casual Shoes,data/images/15885.jpg,Unisex,Casual Shoes,Navy Blue,Casual,15886.0,Warner Bros Kids Unisex TJ Chase Casual White Casual Shoes,data/images/15886.jpg,Unisex,Casual Shoes,White,Casual,,
-284,20836,Hush Puppies Men Formal Brown Shoes,data/images/20836.jpg,Men,Formal Shoes,Brown,Formal,,,,,,,,,
-285,49369,Vans Men Black Casual Shoes,data/images/49369.jpg,Men,Casual Shoes,Black,Casual,,,,,,,,,
-286,2837,Mr.Men Maroon T-shirt,data/images/2837.jpg,Men,Tshirts,Maroon,Casual,20331.0,Mr.Men Little Miss Men Purple Tshirt,data/images/20331.jpg,Men,Tshirts,Purple,Casual,,
-287,40970,Buckaroo Men Red Casual Shoes,data/images/40970.jpg,Men,Casual Shoes,Red,Casual,22184.0,Timberland Men Tan Casual Shoes,data/images/22184.jpg,Men,Casual Shoes,Tan,Casual,,
-288,53564,Q&Q Men White Dial Watch,data/images/53564.jpg,Men,Watches,White,Casual,5075.0,Being Human Women Silicon Strap Red Watch,data/images/5075.jpg,Women,Watches,Red,Casual,,
-289,24359,Folklore Women Blue Kurta,data/images/24359.jpg,Women,Kurtas,Blue,Ethnic,,,,,,,,,
-290,48152,Fossil Women Brown Wallet,data/images/48152.jpg,Women,Wallets,Brown,Casual,,,,,,,,,
-291,27024,Jealous 21 Women Washed Blue Jeans,data/images/27024.jpg,Women,Jeans,Blue,Casual,27007.0,Jealous 21 Women Dark Blue Jeggings,data/images/27007.jpg,Women,Jeggings,Blue,Casual,,
-292,26059,John Miller Men Gingham Black Shirt,data/images/26059.jpg,Men,Shirts,Black,Formal,,,,,,,,,
-293,55595,Peter England Men Brown Check Shirt,data/images/55595.jpg,Men,Shirts,White,Casual,,,,,,,,,
-294,55463,Revlon Super Lusterous Perfectly Plum Lipstick 325,data/images/55463.jpg,Women,Lipstick,Maroon,Casual,55469.0,Revlon Super Lusterous Frost Bronze Lipstick 310,data/images/55469.jpg,Women,Lipstick,Bronze,Casual,,
-295,50724,Doodle Girls Blue Washed Dress,data/images/50724.jpg,Girls,Dresses,Blue,Casual,,,,,,,,,
-296,51607,Kraus Jeans Women Black Trousers,data/images/51607.jpg,Women,Trousers,Black,Casual,51605.0,Kraus Jeans Women Black Trousers,data/images/51605.jpg,Women,Trousers,Black,Casual,,
-297,24427,ADIDAS Men Opticourt Ligra Black Sports Shoes,data/images/24427.jpg,Men,Sports Shoes,Black,Sports,,,,,,,,,
-298,28024,Jockey ELANCE Men Pack Of 2 Briefs 1004,data/images/28024.jpg,Men,Briefs,White,Casual,,,,,,,,,
-299,36097,OTLS Men Laurel Venet Brown Wallet,data/images/36097.jpg,Men,Wallets,Brown,Casual,36121.0,OTLS Men Laurel Black Wallet,data/images/36121.jpg,Men,Wallets,Black,Casual,,
-300,23610,Nike Fragrances Women Sensual Touch Deo,data/images/23610.jpg,Women,Deodorant,White,Casual,,,,,,,,,
-301,56052,Colorbar Extra Durable Lava Lip Color 020,data/images/56052.jpg,Women,Lip Gloss,Brown,Casual,56057.0,Colorbar Extra Durable Snob Lip Color 12,data/images/56057.jpg,Women,Lip Gloss,Brown,Casual,,
-302,19594,United Colors of Benetton Men Striped Black TShirt,data/images/19594.jpg,Men,Tshirts,Black,Casual,14950.0,Status Quo Men Stripes Purple Tshirts,data/images/14950.jpg,Men,Tshirts,Purple,Casual,,
-303,5734,Reebok Men's Dhoni Trainer White Shoe,data/images/5734.jpg,Men,Sports Shoes,White,Sports,,,,,,,,,
-304,19934,Reid & Taylor Men Formal Blue Tie+Cufflink+Pocket square - Combo Pack,data/images/19934.jpg,Men,Accessory Gift Set,Blue,Formal,,,,,,,,,
-305,28564,Nike Men Air Bags Black T-shirt,data/images/28564.jpg,Men,Tshirts,Black,Casual,28565.0,Nike Men Air Bags Blue T-shirt,data/images/28565.jpg,Men,Tshirts,Blue,Casual,,
-306,14485,Flying Machine Men Casual Black Casual Shoes,data/images/14485.jpg,Men,Casual Shoes,Black,Casual,,,,,,,,,
-307,28831,Enamor Women Pack of 3 Mid-Rise Bikini Brief,data/images/28831.jpg,Women,Briefs,Brown,Casual,,,,,,,,,
-308,11213,Esprit Women Snake Turqouise Steel Watches,data/images/11213.jpg,Women,Watches,Steel,Casual,,,,,,,,,
-309,55983,Colorbar Velvet Matte Forever Mauve Lipstick 50MA,data/images/55983.jpg,Women,Lipstick,Burgundy,Casual,55986.0,ColorBar Velvet Matte Addictive Magenta Lipstick 46 P,data/images/55986.jpg,Women,Lipstick,Magenta,Casual,,
-310,39107,ADIDAS Mumbai Indians Boys Blue Match Cap,data/images/39107.jpg,Boys,Caps,Blue,Sports,39108.0,ADIDAS Mumbai Indians Girls Blue Match Cap,data/images/39108.jpg,Girls,Caps,Blue,Sports,,
-311,27753,Bulchee Men Dark Brown Wallet,data/images/27753.jpg,Men,Wallets,Brown,Casual,29083.0,Fastrack Men Leather Brown Wallet,data/images/29083.jpg,Men,Wallets,Brown,Casual,,
-312,9074,Mark Taylor Men Solid White Shirts,data/images/9074.jpg,Men,Shirts,White,Formal,,,,,,,,,
-313,45040,Maxima Men Black Attivo Watch,data/images/45040.jpg,Men,Watches,Black,Casual,,,,,,,,,
-314,30082,Ed Hardy Men Silver Dial Watch,data/images/30082.jpg,Men,Watches,White,Casual,,,,,,,,,
-315,23793,Converse Unisex Tongue Triple Color Black Casual Shoes,data/images/23793.jpg,Unisex,Casual Shoes,Black,Casual,24301.0,Converse Men Black Tongue Triple Colour Shoes,data/images/24301.jpg,Men,Casual Shoes,Black,Casual,,
-316,49090,Deborah 24 Ore Lip Liner 203,data/images/49090.jpg,Women,Lip Liner,Brown,Casual,49092.0,Deborah 24 Ore Lip Liner 219,data/images/49092.jpg,Women,Lip Liner,Coffee Brown,Casual,,
-317,26368,Arrow Woman Red Shirt,data/images/26368.jpg,Women,Shirts,Red,Casual,13448.0,United Colors of Benetton Women Solid Pink Shirts,data/images/13448.jpg,Women,Shirts,Pink,Casual,,
-318,57587,Lotus Herbals Moistpetals Natural Haze Lipstick 180,data/images/57587.jpg,Women,Lipstick,Brown,Casual,57597.0,Lotus Herbals Moistpetals Rudy Pink Lipstick 140,data/images/57597.jpg,Women,Lipstick,Pink,Casual,,
-319,2986,Puma Men's Splatter Green T-shirt,data/images/2986.jpg,Men,Tshirts,Green,Casual,,,,,,,,,
-320,4317,Tantra Kid's Unisex Kya Boss Red Kidswear,data/images/4317.jpg,Unisex,Tshirts,Red,Casual,4318.0,Tantra Kid's Men Kya Boss Orange Kidswear,data/images/4318.jpg,Men,Tshirts,Orange,Casual,,
-321,50470,Chromozome Men Navy Blue Trunks,data/images/50470.jpg,Men,Trunk,Navy Blue,Casual,,,,,,,,,
-322,45913,Maxima Men White Dial Watch,data/images/45913.jpg,Men,Watches,White,Casual,,,,,,,,,
-323,44990,Maxima Women Silver Dial Watch,data/images/44990.jpg,Women,Watches,Silver,Casual,,,,,,,,,
-324,28345,Idee Men Black Sunglasses,data/images/28345.jpg,Men,Sunglasses,Black,Casual,28347.0,IDEE Men Black Sunglasses,data/images/28347.jpg,Men,Free Gifts,Black,Casual,,
-325,44009,Police Men Titanium Wings Perfume,data/images/44009.jpg,Men,Perfume and Body Mist,Grey,Casual,,,,,,,,,
-326,42738,Rocia Women Gold Toned Wedges,data/images/42738.jpg,Women,Flats,Gold,Casual,,,,,,,,,
-327,23711,Ray-Ban Men Wayfarer Sunglasses,data/images/23711.jpg,Men,Sunglasses,Black,Casual,23703.0,Ray-Ban Men Shiny Hawana Black Sunglasses,data/images/23703.jpg,Men,Sunglasses,Black,Casual,,
-328,44411,Red Tape Men Brown Shoes,data/images/44411.jpg,Men,Casual Shoes,Brown,Casual,,,,,,,,,
-329,8783,Indigo Nation Men Bling PC Red Shirt,data/images/8783.jpg,Men,Shirts,Red,Casual,9667.0,Indigo Nation Men Bling Red Black Shirts,data/images/9667.jpg,Men,Shirts,Purple,Casual,,
-330,43817,Royal Diadem Women Red Earrings,data/images/43817.jpg,Women,Earrings,Red,Ethnic,43822.0,Royal Diadem White Earrings,data/images/43822.jpg,Women,Earrings,White,Ethnic,,
-331,13811,Proline Maroon Checked Muffler,data/images/13811.jpg,Men,Mufflers,Maroon,Casual,,,,,,,,,
-332,48747,Lucera Women Silver Bangle,data/images/48747.jpg,Women,Bangle,Silver,Casual,,,,,,,,,
-333,4043,ADIDAS Men's Tipoff Black Shoe,data/images/4043.jpg,Men,Sports Shoes,Black,Sports,13651.0,ADIDAS Black Tip Off 2 Sports Shoe,data/images/13651.jpg,Men,Sports Shoes,Black,Sports,,
-334,6320,UCB Men Small Checks Yellow Shirt,data/images/6320.jpg,Men,Shirts,Grey,Casual,,,,,,,,,
-335,30785,Fabindia Men Printed Blue Kurta,data/images/30785.jpg,Men,Kurtas,Blue,Ethnic,,,,,,,,,
-336,14893,United Colors of Benetton Women Solid Blue Bags,data/images/14893.jpg,Women,Travel Accessory,Blue,Casual,14889.0,United Colors of Benetton Women Solid Olive Bags,data/images/14889.jpg,Women,Travel Accessory,Olive,Casual,,
-337,29503,Giordano Women White Dial Watch,data/images/29503.jpg,Women,Watches,White,Casual,,,,,,,,,
-338,48573,Lucera Women Black & Silver Bracelet,data/images/48573.jpg,Women,Bracelet,Black,Casual,36526.0,United Colors of Benetton Women Black Belt,data/images/36526.jpg,Women,Belts,Black,Casual,,
-339,51423,Myntra Men Orange Check Shirt,data/images/51423.jpg,Men,Shirts,Orange,Casual,,,,,,,,,
-340,25193,Lino Perros Women Leatherite Beige Handbag,data/images/25193.jpg,Women,Handbags,Beige,Casual,25246.0,Lino Perros Women Leatherette Brown Handbag,data/images/25246.jpg,Women,Handbags,Brown,Casual,,
-341,54804,Ivory Tag Checkered Out Blue Handbag,data/images/54804.jpg,Women,Handbags,Blue,Casual,,,,,,,,,
-342,55419,Revlon Toffee Moisture Stay Lipstick 06,data/images/55419.jpg,Women,Lipstick,Pink,Casual,55423.0,Revlon MoistureStay Plummy Lipcolor 07,data/images/55423.jpg,Women,Lipstick,Purple,Casual,,
-343,49119,Deborah Chocolate Light Creator Shine Volume 1 Lipstick,data/images/49119.jpg,Women,Lipstick,Brown,Casual,49120.0,Deborah Brown Light Creator Shine Volume 3 Lipstick,data/images/49120.jpg,Women,Lipstick,Pink,Casual,,
-344,55124,Lakme Truewear Color Crush Nail Polish 16,data/images/55124.jpg,Women,Nail Polish,Peach,Casual,55126.0,Lakme Truewear Color Crush Nail Polish 14,data/images/55126.jpg,Women,Nail Polish,Pink,Casual,,
-345,49594,Catwalk Women Black Flats,data/images/49594.jpg,Women,Flats,Black,Casual,,,,,,,,,
-346,56013,Colorbar Soft Touch Rose Quartz Lipstick 043,data/images/56013.jpg,Women,Lipstick,Brown,Casual,56018.0,Colorbar Soft Touch Show Pink Charm Lipstick 038,data/images/56018.jpg,Women,Lipstick,Pink,Casual,,
-347,38582,Nike Men Black Breakline Med Shorts,data/images/38582.jpg,Men,Shorts,Black,Casual,38569.0,Nike Men Navy Blue Shorts,data/images/38569.jpg,Men,Shorts,Navy Blue,Casual,,
-348,34880,Envirosax Women Blue Bag,data/images/34880.jpg,Women,Handbags,Blue,Casual,,,,,,,,,
-349,55506,Revlon Pearl Plum Lustrous Lip Gloss 18,data/images/55506.jpg,Women,Lip Gloss,Purple,Casual,55510.0,Revlon Chocolate Frost Super Lustrous Lip Gloss 60,data/images/55510.jpg,Women,Lip Gloss,Brown,Casual,,
-350,22983,FILA Men Black Temptation Sports Shoes,data/images/22983.jpg,Men,Sports Shoes,Black,Sports,,,,,,,,,
-351,55274,Lakme Absolute White Intense Light to Medium Concealer,data/images/55274.jpg,Women,Concealer,Skin,Casual,,,,,,,,,
-352,4664,ADIDAS Unisex Originals White Watch,data/images/4664.jpg,Unisex,Watches,White,Sports,53871.0,Q&Q Men White Digital Watch,data/images/53871.jpg,Men,Watches,White,Casual,,
-353,39990,Gas Men Skate White Shoes,data/images/39990.jpg,Men,Casual Shoes,White,Casual,,,,,,,,,
-354,2321,Reebok Men Dragon Yao White T-shirt,data/images/2321.jpg,Men,Tshirts,White,Casual,,,,,,,,,
-355,25283,Lino Perros Women Check Brown Handbag,data/images/25283.jpg,Women,Handbags,Brown,Casual,25268.0,Lino Perros Women Red & Grey Checks Handbag,data/images/25268.jpg,Women,Handbags,Red,Casual,,
-356,14646,Probase Men Funky Music Maroon Tshirts,data/images/14646.jpg,Men,Tshirts,Maroon,Casual,27365.0,Tantra Men Digi Skull Maroon T-shirt,data/images/27365.jpg,Men,Tshirts,Maroon,Casual,,
-357,36357,Reid & Taylor Men Navy Blue Tie,data/images/36357.jpg,Men,Ties,Navy Blue,Formal,49696.0,Park Avenue Blue Patterned Tie,data/images/49696.jpg,Men,Ties,Blue,Formal,,
-358,46651,Rasasi Women Adorable Deo,data/images/46651.jpg,Women,Deodorant,Yellow,Casual,,,,,,,,,
-359,16832,Little Miss Women Printed Pink Tshirt,data/images/16832.jpg,Women,Tshirts,Pink,Casual,,,,,,,,,
-360,26445,Spice Art Women Antique Design Black Clutch,data/images/26445.jpg,Women,Clutches,Black,Casual,16746.0,Spice Art Women Zircons Cream Clutch,data/images/16746.jpg,Women,Clutches,Cream,Casual,,
-361,26172,Rocia Women Metallic Casual Sandals,data/images/26172.jpg,Women,Flats,Silver,Casual,,,,,,,,,
-362,29783,Basics Men Purple T-shirt,data/images/29783.jpg,Men,Tshirts,Purple,Casual,12198.0,Basics Men Solid Purple Tshirts,data/images/12198.jpg,Men,Tshirts,Purple,Casual,,
-363,56058,Colorbar Extra Durable Frenzy Lip Color 011,data/images/56058.jpg,Women,Lip Gloss,Maroon,Casual,56061.0,Colorbar Extra Durable Chic Lip Color 006,data/images/56061.jpg,Women,Lip Gloss,Purple,Casual,,
-364,16350,Peter England Men Stripes Cream Shirt,data/images/16350.jpg,Men,Shirts,Cream,Formal,16351.0,Peter England Men Stripes Cream Shirt,data/images/16351.jpg,Men,Shirts,Cream,Formal,,
-365,54410,Baggit Women Pink Wallet,data/images/54410.jpg,Women,Wallets,Pink,Casual,20484.0,Baggit Women Quick Cobra Pink Wallet,data/images/20484.jpg,Women,Wallets,Pink,Casual,,
-366,42551,Mother Earth Women Blue Kurta,data/images/42551.jpg,Women,Kurtas,Blue,Ethnic,42540.0,Mother Earth Women Blue Kurta,data/images/42540.jpg,Women,Kurtas,Blue,Ethnic,,
-367,54838,Ivory Tag Brown Fur Clutch,data/images/54838.jpg,Women,Clutches,Brown,Casual,,,,,,,,,
-368,55833,Colorbar Glamour Radiant Glow 001,data/images/55833.jpg,Women,Highlighter and Blush,Skin,Casual,,,,,,,,,
-369,10266,Clarks Men Goto Hi Cola Suede Brown Shoes,data/images/10266.jpg,Men,Casual Shoes,Brown,Casual,11959.0,Ganuchi Men Casual Brown Casual Shoes,data/images/11959.jpg,Men,Casual Shoes,Brown,Casual,,
-370,5175,Inkfruit Women's Face Book White T-shirt,data/images/5175.jpg,Women,Tshirts,White,Casual,,,,,,,,,
-371,57632,Lotus Herbals Women Pink Lustre Nail Polish 954,data/images/57632.jpg,Women,Nail Polish,Pink,Casual,57668.0,Lotus Herbals Crimson Red Nail Polish 912,data/images/57668.jpg,Women,Nail Polish,Red,Casual,,
-372,17063,Lino Perros Women Floral Design Green Belt,data/images/17063.jpg,Women,Belts,Green,Casual,,,,,,,,,
-373,7201,Jealous 21 Women White Pink Lady With The Hat Top,data/images/7201.jpg,Women,Tops,Pink,Casual,,,,,,,,,
-374,27653,Music Men Printed White T-shirt,data/images/27653.jpg,Men,Tshirts,White,Casual,,,,,,,,,
-375,49122,Deborah Purple Light Creator Shine Volume 5 Lipstick,data/images/49122.jpg,Women,Lipstick,Magenta,Casual,49123.0,Deborah Pink Light Creator Shine Volume 6 Lipstick,data/images/49123.jpg,Women,Lipstick,Pink,Casual,,
-376,10282,Clarks Women Spice Pat Black Flats,data/images/10282.jpg,Women,Flats,Black,Casual,,,,,,,,,
-377,40542,Titan Women Gold Watch,data/images/40542.jpg,Women,Watches,Gold,Casual,40543.0,Titan Women Silver Dial Watch,data/images/40543.jpg,Women,Watches,Silver,Casual,,
-378,25113,Lino Perros Women Gems Silver Clutch,data/images/25113.jpg,Women,Clutches,Silver,Casual,25114.0,Lino Perros Women Gems Black Clutch,data/images/25114.jpg,Women,Clutches,Black,Casual,,
-379,25635,Fastrack Women White Casual Watch,data/images/25635.jpg,Women,Watches,White,Casual,,,,,,,,,
-380,56526,Streetwear Satin Smooth Raspberry Lipcolor 07,data/images/56526.jpg,Women,Lipstick,Pink,Casual,56531.0,Streetwear Satin Smooth Mauve Mania Lipcolor 19,data/images/56531.jpg,Women,Lipstick,Mauve,Casual,,
-381,55584,Revlon Photo Ready Berry Sculpting Blush Palette 03,data/images/55584.jpg,Women,Highlighter and Blush,Mauve,Casual,55585.0,Revlon Photo Ready Peach Sculpting Blush Palette 02,data/images/55585.jpg,Women,Highlighter and Blush,Peach,Casual,,
-382,43107,Paris Hilton Women Tease Woman Eau De Parfum 100Ml,data/images/43107.jpg,Women,Perfume and Body Mist,White,Casual,,,,,,,,,
-383,58273,Baggit Women Grey Handbag,data/images/58273.jpg,Women,Handbags,Grey,Casual,53719.0,Kiara Women Grey Handbag,data/images/53719.jpg,Women,Handbags,Grey,Casual,,
-384,42698,Rocia Women Black Sandals,data/images/42698.jpg,Women,Flats,Black,Casual,,,,,,,,,
-385,7598,Nike Men's Tennis Mas Black T-shirt,data/images/7598.jpg,Men,Tshirts,Black,Sports,,,,,,,,,
-386,19249,Guess Women Chronograph Silver-Toned Dial Watch I14503L1,data/images/19249.jpg,Women,Watches,Silver,Casual,19270.0,Guess Women Mini Prism Steel Watch,data/images/19270.jpg,Women,Watches,Steel,Casual,,
-387,10658,Doodle Girl Little frock White Tops,data/images/10658.jpg,Women,Tops,White,Casual,,,,,,,,,
-388,15578,Indigo Nation Men Check White Shirts,data/images/15578.jpg,Men,Shirts,White,Formal,,,,,,,,,
-389,50672,Chromozome Men Grey Melange Ranger Lounge Pants S-5429,data/images/50672.jpg,Men,Lounge Pants,Grey Melange,Sports,18866.0,Puma Men Solid Grey Core Sweat Pants,data/images/18866.jpg,Men,Track Pants,Grey,Casual,,
-390,55148,Lakme True Wear Freespirit Nail Polish D416,data/images/55148.jpg,Women,Nail Polish,Red,Casual,55151.0,Lakme True Wear Freespirit Nail Polish N237,data/images/55151.jpg,Women,Nail Polish,Pink,Casual,,
-391,22894,Woodland Men Camel Casual Sandals,data/images/22894.jpg,Men,Sandals,Brown,Casual,22895.0,Woodland Men Khaki Casual Sandals,data/images/22895.jpg,Men,Sandals,Khaki,Casual,,
-392,46920,York Men Black Perfume,data/images/46920.jpg,Men,Perfume and Body Mist,Black,Casual,,,,,,,,,
-393,42730,Rocia Women Golden Sandals,data/images/42730.jpg,Women,Flats,Gold,Casual,,,,,,,,,
-394,6990,s.Oliver Men's Mint Polo Grey Stripes Blue T-shirt,data/images/6990.jpg,Men,Tshirts,Blue,Casual,,,,,,,,,
-395,22032,Vishudh Women Flower Print Brown Kurta,data/images/22032.jpg,Women,Kurtas,Brown,Ethnic,,,,,,,,,
-396,56539,Streetwear Satin Smooth Cherry Crush Lipstick 09,data/images/56539.jpg,Women,Lipstick,Red,Casual,56541.0,Streetwear Satin Smooth Brides Mate Lipcolor 05,data/images/56541.jpg,Women,Lipstick,Maroon,Casual,,
-397,16857,Idee Women Funky Eyewear Black Sunglasses,data/images/16857.jpg,Women,Sunglasses,Black,Casual,,,,,,,,,
-398,29877,Mayhem Men Rectangular Sunglasses 1020-205,data/images/29877.jpg,Men,Sunglasses,Black,Casual,28355.0,Idee Men Black Sunglasses,data/images/28355.jpg,Men,Sunglasses,Black,Casual,,
-399,51073,Satya Paul Olive Saree,data/images/51073.jpg,Women,Free Gifts,Olive,Ethnic,51101.0,Satya Paul Green Printed Saree,data/images/51101.jpg,Women,Sarees,Green,Ethnic,,
-400,19386,Reid & Taylor Men Check Red Muffler,data/images/19386.jpg,Men,Mufflers,Red,Casual,,,,,,,,,
+1,53802,Puma Men Black T-shirt,data/images/53802.jpg,Men,Tshirts,Black,Casual,53804.0,Puma Men Black T-shirt,data/images/53804.jpg,Men,Tshirts,Black,Casual,legit,Man in black Puma graphic T-shirt; both photos fit
+2,4885,Levis Kids Girl's Darcy Purple Kidswear,data/images/4885.jpg,Women,Tops,Purple,Casual,,,,,,,,legit,Pale lavender girls top with photo print
+3,43679,French Connection Women Orange Playsuit,data/images/43679.jpg,Women,Jumpsuit,Orange,Casual,,,,,,,,legit,Woman in orange strappy playsuit
+4,28589,Peter England Men Leather Brown Belt,data/images/28589.jpg,Men,Belts,Brown,Casual,,,,,,,,legit,Dark brown leather belt
+5,5567,Nike Men's Back Board White Navy Blue Shoe,data/images/5567.jpg,Men,Sports Shoes,White,Sports,12717.0,Nike Men Backboard White Casual Shoes,data/images/12717.jpg,Men,Casual Shoes,White,Casual,legit,White Nike low sneakers with navy and blue accents; both fit
+6,24299,Converse Unisex Grey CT Oxford Ox Casual Shoes,data/images/24299.jpg,Unisex,Casual Shoes,Grey,Casual,23091.0,Converse Men Oxford Black Casual Shoes,data/images/23091.jpg,Men,Casual Shoes,Black,Casual,legit,Grey canvas sneaker and black canvas sneaker; each matches its listing
+7,56531,Streetwear Satin Smooth Mauve Mania Lipcolor 19,data/images/56531.jpg,Women,Lipstick,Mauve,Casual,56532.0,Streetwear Satin Smooth Go Grape Lipcolor 03,data/images/56532.jpg,Women,Lipstick,Purple,Casual,legit,Purple-cased lipsticks in mauve and grape shades; identical packaging
+8,34907,Fabindia Red Hand Printed Kota Dupatta,data/images/34907.jpg,Women,Dupatta,Red,Ethnic,,,,,,,,unsure,Woman in peach kurta with brownish printed dupatta; red vs brown unclear
+9,55643,Catwalk Women Beige Heels,data/images/55643.jpg,Women,Heels,Beige,Casual,,,,,,,,legit,Beige and gold strappy high heel sandal
+10,4423,Wrangler Men's Rover Med Stripe Polo Navy T-shirt,data/images/4423.jpg,Men,Tshirts,Navy Blue,Casual,6021.0,UCB Men's Johny Collar With Two Tone Dark Blue T-shirt,data/images/6021.jpg,Men,Tshirts,Blue,Casual,legit,Men in navy and blue polo T-shirts
+11,44174,Nike Fragrances Women Sensual Touch Perfume and Deo Set,data/images/44174.jpg,Women,Fragrance Gift Set,White,Casual,44175.0,Nike Fragrances Women Paradise Perfume and Deo Set,data/images/44175.jpg,Women,Fragrance Gift Set,White,Casual,legit,Fragrance gift sets in white boxes with bottle and deo
+12,11110,Indigo Nation Men Check White Shirts,data/images/11110.jpg,Men,Shirts,White,Formal,11059.0,John Miller Men Green Check Shirt,data/images/11059.jpg,Men,Shirts,Green,Casual,unsure,Pale white-blue shirts; B listed green check but green not visible
+13,2895,Catwalk Women Heeled Black Silver Strap Heels,data/images/2895.jpg,Women,Heels,Blue,Casual,,,,,,,,real_error,Black and silver mule heel; listed colour Blue
+14,17682,Catwalk Women Closed Blue Casual Shoe,data/images/17682.jpg,Women,Casual Shoes,Blue,Casual,,,,,,,,legit,Blue slip-on casual shoe
+15,46657,Rasasi Women Pearl Deo,data/images/46657.jpg,Women,Deodorant,Yellow,Casual,46649.0,Rasasi Women Confidence Deo,data/images/46649.jpg,Women,Deodorant,Green,Casual,legit,Cream-yellow deo can and green deo can
+16,56018,Colorbar Soft Touch Show Pink Charm Lipstick 038,data/images/56018.jpg,Women,Lipstick,Pink,Casual,56028.0,Colorbar Soft Touch Spring Fling Lipstick 023,data/images/56028.jpg,Women,Lipstick,Maroon,Casual,unsure,Lipstick with maroon swatch; A listed Pink
+17,20026,United Colors of Benetton Men Striped White Shirt,data/images/20026.jpg,Men,Shirts,White,Casual,,,,,,,,legit,Man in light white-grey fine striped shirt
+18,37471,Esprit Women Silver Dial Watch,data/images/37471.jpg,Women,Watches,Silver,Casual,,,,,,,,legit,Silver dial watch with magenta strap
+19,26721,Puma Men Fine Striped Black T-shirt,data/images/26721.jpg,Men,Tshirts,Black,Casual,26723.0,Puma Men Fine Striped Blue T-shirt,data/images/26723.jpg,Men,Tshirts,Blue,Casual,legit,Black striped and blue striped Puma T-shirts
+20,16548,Basics Men White Slim Fit Checked Shirt,data/images/16548.jpg,Men,Shirts,White,Casual,,,,,,,,legit,Man in white checked shirt
+21,16998,Rocia Women Beige Flats,data/images/16998.jpg,Women,Flats,Beige,Casual,,,,,,,,legit,Beige strappy flat sandal
+22,57599,Lotus Herbals Moistpetals Berry Punch Lipstick 121,data/images/57599.jpg,Women,Lipstick,Burgundy,Casual,57600.0,Lotus Herbals Moistpetals Royal Plum Lipstick 116,data/images/57600.jpg,Women,Free Gifts,Purple,Casual,legit,Same lipstick photo in red case; B filed Free Gifts quirk
+23,8722,Indigo Nation Men Stripes Green Shirts,data/images/8722.jpg,Men,Shirts,Green,Casual,,,,,,,,legit,Man in grey-green striped half sleeve shirt
+24,34084,Clarks Men Manor Hall Natural Leather Tan Shoes,data/images/34084.jpg,Men,Casual Shoes,Tan,Casual,,,,,,,,legit,Tan leather lace-up casual shoe
+25,41741,Catwalk Women Brown Flats,data/images/41741.jpg,Women,Flats,Brown,Casual,,,,,,,,legit,Beige ankle-strap flat sandal with pink strap
+26,29672,Indigo Nation Men Teal Shirt,data/images/29672.jpg,Men,Shirts,Teal,Casual,31662.0,Indigo Nation Men Printed Teal Shirt,data/images/31662.jpg,Men,Shirts,Green,Casual,label_inconsistency,Identical teal printed shirt photo; listed Teal vs Green
+27,32545,Playboy Women Play It Sexy Perfume,data/images/32545.jpg,Women,Perfume and Body Mist,Pink,Casual,32546.0,Playboy Women Play It Spicy Perfume,data/images/32546.jpg,Women,Perfume and Body Mist,Black,Casual,legit,Same pink Playboy perfume bottle with black cap
+28,42549,Mother Earth Women Mustard Kurta,data/images/42549.jpg,Women,Kurtas,Mustard,Ethnic,,,,,,,,legit,Woman in mustard printed kurta
+29,55432,Revlon Soft Rose Colorburst Lipstick 040,data/images/55432.jpg,Women,Lipstick,Pink,Casual,55434.0,Revlon Ruby Colorburst Lipstick 85,data/images/55434.jpg,Women,Lipstick,Red,Casual,legit,Revlon lipsticks in rose and red shades
+30,3294,Asics Women Sport GEL Cushioning White Shoe,data/images/3294.jpg,Women,Sports Shoes,White,Sports,3293.0,Asics Women White GEL Strike 2 Blue Shoe,data/images/3293.jpg,Women,Sports Shoes,White,Sports,legit,White Asics running shoes with silver and blue
+31,26310,Proline Black Sports Shorts,data/images/26310.jpg,Men,Shorts,Black,Sports,,,,,,,,legit,Man in black sports shorts
+32,38436,Baggit Women Black Handbag,data/images/38436.jpg,Women,Handbags,Black,Casual,,,,,,,,legit,Black quilted handbag
+33,11013,Wrangler Women Frill Check Multi Tops,data/images/11013.jpg,Women,Tops,Multi,Casual,,,,,,,,legit,Woman in purple-pink check frill top
+34,16526,Locomotive Men Check Navy Blue Shirt,data/images/16526.jpg,Men,Shirts,Blue,Casual,,,,,,,,legit,Man in navy and white check shirt
+35,16230,Puma Men Tricot Graphic Grey Tracksuit,data/images/16230.jpg,Men,Tracksuits,Grey,Sports,,,,,,,,legit,Man in grey and black tracksuit
+36,43402,Lino Perros Men Monday to Friday Socks,data/images/43402.jpg,Men,Socks,Black,Casual,,,,,,,,legit,Black argyle socks pack
+37,51931,Nyk Women Grey Vespa Handbag,data/images/51931.jpg,Women,Handbags,Grey,Casual,21958.0,Murcia Women Casual Off White Handbag,data/images/21958.jpg,Women,Handbags,Off White,Casual,legit,Grey quilted handbag and off-white handbag
+38,8736,Indigo Nation Men Checks Blue Shirts,data/images/8736.jpg,Men,Shirts,Blue,Casual,,,,,,,,legit,Man in light blue check half sleeve shirt
+39,55845,Colorbar Pro Love Her Madly Nail Lacquer 050,data/images/55845.jpg,Women,Nail Polish,Pink,Casual,55853.0,Colorbar Pro Berry Nice Nail Lacquer 029,data/images/55853.jpg,Women,Nail Polish,Red,Casual,legit,Berry pink nail polish bottles; shade variants
+40,13440,United Colors of Benetton Men Printed Grey Tshirts,data/images/13440.jpg,Men,Tshirts,Grey,Casual,,,,,,,,legit,Man in grey printed T-shirt
+41,28174,Ray-Ban Men Aviator Bronze Sunglasses,data/images/28174.jpg,Men,Sunglasses,Bronze,Casual,28182.0,Ray-Ban Men Aviator Copper Sunglasses,data/images/28182.jpg,Men,Sunglasses,Copper,Casual,legit,Ray-Ban aviators with gold frame brown lenses; shade variants
+42,36072,OTLS Unisex Olive Green Duffle Bag,data/images/36072.jpg,Unisex,Duffel Bag,Olive,Casual,36073.0,OTLS Unisex Khaki Gym Bag,data/images/36073.jpg,Unisex,Duffel Bag,Khaki,Casual,legit,Olive green and khaki duffle bags
+43,23968,Peter England Men Purple Casual T-shirt,data/images/23968.jpg,Men,Tshirts,Purple,Casual,16325.0,Peter England Men Printed Purple TShirt,data/images/16325.jpg,Men,Tshirts,Purple,Casual,legit,Man in purple Virgin print T-shirt
+44,5373,Quechua Women Forclaz 50 Jr 10 Pink Shoes,data/images/5373.jpg,Women,Sports Shoes,Pink,Sports,5379.0,Quechua Arpenaz 50 Man 10 Beige,data/images/5379.jpg,Men,Sports Shoes,Beige,Sports,legit,Grey-pink hiking boot and olive-grey hiking boot
+45,5127,Wrangler Women Holly Checks Shirt,data/images/5127.jpg,Women,Shirts,Red,Casual,,,,,,,,real_error,Woman in green blue white check shirt; listed Red
+46,50547,Chromozome Men Pack of Two Briefs,data/images/50547.jpg,Men,Briefs,Grey,Casual,50548.0,Chromozome Men Pack of Two Briefs,data/images/50548.jpg,Men,Briefs,Navy Blue,Casual,legit,Two-pack briefs grey and navy
+47,57593,Lotus Herbals Moistpetals Coral Cove Lipstick 145,data/images/57593.jpg,Women,Lipstick,Brown,Casual,57594.0,Lotus Herbals Pink Mink Lipstick 143,data/images/57594.jpg,Women,Lipstick,Pink,Casual,legit,Mauve lipsticks in red case; shade variants
+48,5289,Lee Cooper Men's Semi Formal Black Shoe,data/images/5289.jpg,Men,Casual Shoes,Black,Casual,5560.0,Reebok Men Sport Revesable Black Green Jacket,data/images/5560.jpg,Men,Jackets,Green,Sports,real_error,A shoe listing shows man in black reversible vest jacket
+49,50030,Hanes Men Black Relaxed Sports Pants,data/images/50030.jpg,Men,Lounge Pants,Black,Casual,,,,,,,,legit,Man in black lounge pants with grey side stripe
+50,23186,Black Coffee Men Grey and Black Shirt,data/images/23186.jpg,Men,Shirts,Black,Formal,,,,,,,,unsure,Man in light grey shirt; listed Black
+51,24594,Little Miss Women Grey Printed T-shirt,data/images/24594.jpg,Women,Tshirts,Grey,Casual,24597.0,Little Miss Women Charcoal Printed T-shirt,data/images/24597.jpg,Women,Tshirts,Charcoal,Casual,legit,Same photo; woman in dark grey printed tee; fits grey and charcoal
+52,56615,Streetwear Stay On Mineral Rose Swirl Blusher,data/images/56615.jpg,Women,Highlighter and Blush,Rose,Casual,56616.0,Streetwear Stay On Mineral Peppy Apricot Blusher,data/images/56616.jpg,Women,Highlighter and Blush,Peach,Casual,legit,Identical blush jar packaging; shade variants
+53,31284,Puma Men Fass Black T-shirt,data/images/31284.jpg,Men,Tshirts,Black,Casual,,,,,,,,real_error,Pink women's briefs on model; not a men's black T-shirt
+54,56521,Streetwear Satin Smooth Pink Rush Lipcolor 65,data/images/56521.jpg,Women,Lipstick,Pink,Casual,56531.0,Streetwear Satin Smooth Mauve Mania Lipcolor 19,data/images/56531.jpg,Women,Lipstick,Mauve,Casual,legit,Streetwear purple-case lipsticks; shade variants
+55,56531,Streetwear Satin Smooth Mauve Mania Lipcolor 19,data/images/56531.jpg,Women,Lipstick,Mauve,Casual,56541.0,Streetwear Satin Smooth Brides Mate Lipcolor 05,data/images/56541.jpg,Women,Lipstick,Maroon,Casual,legit,Streetwear purple-case lipsticks; shade variants
+56,34768,Be For Bag Women Zoli White & Pink Bag,data/images/34768.jpg,Women,Handbags,Pink,Casual,47132.0,Be For Bag Women White And Pink Striped Tote Bag,data/images/47132.jpg,Women,Handbags,White,Casual,legit,Same white and pink striped rope-handle bag
+57,48523,French Connection Women Magenta Playsuit,data/images/48523.jpg,Women,Jumpsuit,Magenta,Casual,,,,,,,,legit,Woman in magenta ruffled playsuit
+58,16992,Puma Women Dizzy Black Belt,data/images/16992.jpg,Women,Belts,Black,Casual,,,,,,,,legit,Dark black-grey thin belt with buckle
+59,4925,Gini and Jony Girl's Valencia Green Blue Kidswear,data/images/4925.jpg,Women,Tops,Green,Casual,,,,,,,,legit,Girl's aqua-green top with denim shorts
+60,7656,Wrangler Men's Navy Ankle Length Socks,data/images/7656.jpg,Men,Socks,Navy Blue,Casual,,,,,,,,legit,Dark navy ankle socks with green stripe
+61,50939,Parx Men Navy Blue Vest,data/images/50939.jpg,Men,Innerwear Vests,Navy Blue,Casual,50497.0,Chromozome Men Black Fashion Vest,data/images/50497.jpg,Men,Innerwear Vests,Black,Casual,legit,Men in dark navy vest and black vest
+62,56007,Colorbar Velvet Matte Wine Blush Lipstick 04 M,data/images/56007.jpg,Women,Lipstick,Purple,Casual,56031.0,Colorbar Soft Touch Rougemarie Lipstick 016,data/images/56031.jpg,Women,Lipstick,Brown,Casual,legit,Colorbar lipsticks with swatch; wine shade variants
+63,58074,Rreverie Silver Earrings,data/images/58074.jpg,Women,Earrings,Silver,Casual,58076.0,Rreverie Multi Coloured Earrings,data/images/58076.jpg,Women,Earrings,Multi,Casual,legit,Same silver-gold paisley drop earrings
+64,1994,Puma Women's Powergirls T-shirt,data/images/1994.jpg,Women,Tshirts,Yellow,Sports,,,,,,,,legit,Woman in yellow Puma T-shirt
+65,25276,Lino Perros Women Leatherite Red Handbag,data/images/25276.jpg,Women,Handbags,Red,Casual,25254.0,Lino Perros Women Orange Handbag,data/images/25254.jpg,Women,Handbags,Orange,Casual,legit,Red handbag and orange handbag; same style
+66,55042,Lakme Absolute Matte Satin Ruby Lipstick 42,data/images/55042.jpg,Women,Lipstick,Pink,Casual,,,,,,,,legit,Lakme lipstick in dark ruby-pink shade
+67,23455,Deni Yo Men Blue Washed Slim Fit Jeans,data/images/23455.jpg,Men,Jeans,Blue,Casual,24996.0,United Colors of Benetton Men Blue Washed Jeans,data/images/24996.jpg,Men,Jeans,Blue,Casual,legit,Two men in light blue washed jeans
+68,55434,Revlon Ruby Colorburst Lipstick 85,data/images/55434.jpg,Women,Lipstick,Red,Casual,55436.0,Revlon Raspberry Colorburst Lipstick 045,data/images/55436.jpg,Women,Lipstick,Pink,Casual,legit,Revlon red and raspberry lipsticks
+69,58991,Cavallini Men Deo,data/images/58991.jpg,Men,Deodorant,Green,Casual,,,,,,,,unsure,Black deo can with red graphic; listed green
+70,58233,Baggit Women Olive Wallet,data/images/58233.jpg,Women,Wallets,Olive,Casual,19514.0,Wrangler Leather Men Black Wallets,data/images/19514.jpg,Men,Wallets,Black,Casual,legit,Olive-grey women's wallet; dark textured men's wallet
+71,42399,Flying Machine Women Pink T-shirt,data/images/42399.jpg,Women,Tshirts,Pink,Casual,,,,,,,,legit,Woman in pink printed T-shirt
+72,7135,Urban Yoga Women's White T-shirt,data/images/7135.jpg,Women,Tshirts,White,Casual,,,,,,,,legit,Woman in white printed T-shirt
+73,42818,Little Miss Intimates Women Grey Brief,data/images/42818.jpg,Women,Briefs,Grey,Casual,,,,,,,,legit,Woman in grey brief with orange cami
+74,57600,Lotus Herbals Moistpetals Royal Plum Lipstick 116,data/images/57600.jpg,Women,Free Gifts,Purple,Casual,57601.0,Lotus Herbals Moistpetals Rose Glide Lipstick 115,data/images/57601.jpg,Women,Lipstick,Rose,Casual,legit,Lotus lipstick photo; Free Gifts category quirk; shade variants
+75,9205,Puma Men SL Tech Lo NM Basic Black Casual Shoes,data/images/9205.jpg,Men,Casual Shoes,Black,Casual,26635.0,Puma Men Future Cat Black Casual Shoes,data/images/26635.jpg,Men,Casual Shoes,Black,Casual,legit,Two black Puma casual shoes
+76,1165,Nike Mean Team India Cricket Jersey,data/images/1165.jpg,Men,Tshirts,Blue,Sports,5062.0,Being Human Men Black Dial Steel Plated Strap Watch,data/images/5062.jpg,Men,Watches,Black,Casual,real_error,Woman in black shrug; not cricket jersey nor watch
+77,39931,Tortoise Unisex Brown Laptop Bag,data/images/39931.jpg,Unisex,Laptop Bag,Brown,Casual,39938.0,Tortoise Men Brown Leather Laptop Bag,data/images/39938.jpg,Men,Laptop Bag,Brown,Casual,legit,Two brown leather messenger laptop bags
+78,55027,Lakme Absolute Matte Pink Princess Lipstick 204,data/images/55027.jpg,Women,Lipstick,Pink,Casual,55030.0,Lakme Absolute Matte Milan Red Lipstick 48,data/images/55030.jpg,Women,Lipstick,Red,Casual,legit,Identical Lakme lipstick photo; shade variants
+79,55920,Colorbar Icy Pink Nail Lacquer 55,data/images/55920.jpg,Women,Nail Polish,Metallic,Casual,55926.0,Colorbar Mystic Mauve Nail Lacquer 47,data/images/55926.jpg,Women,Nail Polish,Mauve,Casual,legit,Colorbar shimmer mauve nail polish; shade variants
+80,47584,Portia Women Silver Flats,data/images/47584.jpg,Women,Flats,Brown,Casual,,,,,,,,legit,Silver-strap sandal on brown sole; flats naming quirk
+81,47153,Gini and Jony Girls Pink Capris,data/images/47153.jpg,Girls,Capris,Pink,Casual,47154.0,Gini and Jony Girls Black Capris,data/images/47154.jpg,Girls,Capris,Black,Casual,real_error,Same pink capris photo on black capris listing
+82,26489,Puma Men Graphic Black T-shirt,data/images/26489.jpg,Men,Tshirts,Black,Casual,,,,,,,,legit,Man in black sleeveless Puma graphic tee
+83,5975,Locomotive Men Black Maroon Purple Stripe Shirt,data/images/5975.jpg,Men,Shirts,Black,Casual,,,,,,,,legit,Man in black maroon striped shirt
+84,57587,Lotus Herbals Moistpetals Natural Haze Lipstick 180,data/images/57587.jpg,Women,Lipstick,Brown,Casual,57601.0,Lotus Herbals Moistpetals Rose Glide Lipstick 115,data/images/57601.jpg,Women,Lipstick,Rose,Casual,legit,Lotus lipsticks; brown and rose shade variants
+85,55476,Revlon Colorstay Nudes Lip Liner,data/images/55476.jpg,Women,Lip Liner,Pink,Casual,55479.0,Revlon Colorstay Coffee Lip Liner,data/images/55479.jpg,Women,Lip Liner,Brown,Casual,legit,Revlon lip liner pencils; shade variants
+86,55504,Revlon Super Lustrous Pink Crystals Lip Gloss 59,data/images/55504.jpg,Women,Lip Gloss,Peach,Casual,55508.0,Revlon Coffee Sparkles Super Lustrous Lip Gloss 63,data/images/55508.jpg,Women,Lip Gloss,Brown,Casual,legit,Revlon lip gloss tubes; peach and brown shades
+87,5114,Wrangler Women Engineered Stripe Rust T-shirt,data/images/5114.jpg,Women,Tshirts,Grey,Casual,,,,,,,,unsure,Woman in rust-orange striped tank; title rust but colour Grey
+88,55407,Revlon ColorStay Overtime Relentless Raisin Lip Gloss 270,data/images/55407.jpg,Women,Lip Gloss,Purple,Casual,55587.0,Revlon ColorStay Overtime Boundless Brandy Lip Gloss 250,data/images/55587.jpg,Women,Lip Gloss,Burgundy,Casual,legit,Revlon dual-ended lip gloss; plum shade variants
+89,59858,Olay Women Natural White Healthy Fairness Day Lotion SPF 24,data/images/59858.jpg,Women,Face Moisturisers,White,Casual,,,,,,,,legit,Olay white lotion bottle
+90,44716,Lotto Men Green Flip Flops,data/images/44716.jpg,Men,Flip Flops,Green,Casual,40776.0,Quiksilver Men Black Flip Flops,data/images/40776.jpg,Men,Flip Flops,Black,Casual,legit,Green-navy flip flop and black-green flip flop
+91,43160,Fastrack Women Black Dial Watch,data/images/43160.jpg,Women,Watches,Black,Casual,,,,,,,,legit,Women's watch white strap dark dial
+92,18455,Nautica Voyage Men Fragrance Gift Set,data/images/18455.jpg,Men,Fragrance Gift Set,White,Casual,,,,,,,,legit,Nautica blue fragrance gift set
+93,55922,Colorbar Vibrant Nail Lacquer 53,data/images/55922.jpg,Women,Nail Polish,Red,Casual,,,,,,,,legit,Colorbar red nail polish
+94,6187,ADIDAS Women's Young Lives Green Flip Flop,data/images/6187.jpg,Women,Flip Flops,Green,Casual,19875.0,ADIDAS Men Plugged IN Black Flip Flops,data/images/19875.jpg,Men,Flip Flops,Black,Casual,legit,Lime-navy women's flip flop; grey-lime men's flip flop
+95,8165,Highlander Men Purple Checked Hale Slim Fit Shirt,data/images/8165.jpg,Men,Shirts,Purple,Casual,,,,,,,,legit,Man in purple checked shirt
+96,56532,Streetwear Satin Smooth Go Grape Lipcolor 03,data/images/56532.jpg,Women,Lipstick,Purple,Casual,56533.0,Streetwear Satin Smooth Fuschia Pink Lipcolor 27,data/images/56533.jpg,Women,Lipstick,Pink,Casual,legit,Streetwear lipsticks; grape and fuchsia shades
+97,46947,York Women Veronica Perfume,data/images/46947.jpg,Women,Perfume and Body Mist,Purple,Casual,,,,,,,,unsure,Grey-silver perfume bottle; listed purple
+98,8594,Scullers Men Navy Blue Polo T-Shirts,data/images/8594.jpg,Men,Tshirts,Navy Blue,Casual,,,,,,,,legit,Man in navy and teal striped polo
+99,56532,Streetwear Satin Smooth Go Grape Lipcolor 03,data/images/56532.jpg,Women,Lipstick,Purple,Casual,56534.0,Streetwear Satin Smooth Fruity Fawn Lipcolor 25,data/images/56534.jpg,Women,Lipstick,Brown,Casual,legit,Streetwear lipsticks; grape and brown shades
+100,56026,Colorbar Soft Touch Mousse Lipstick 025,data/images/56026.jpg,Women,Lipstick,Brown,Casual,56028.0,Colorbar Soft Touch Spring Fling Lipstick 023,data/images/56028.jpg,Women,Lipstick,Maroon,Casual,legit,Colorbar lipsticks with swatch; brown and maroon shades
+101,10018,Nike Men Black Three Quarter Track Pants,data/images/10018.jpg,Men,Shorts,Black,Sports,,,,,,,,legit,black three-quarter pants on male model
+102,56523,Streetwear Satin Smooth Mauve Alert Lipstick 63,data/images/56523.jpg,Women,Lipstick,Pink,Casual,56539.0,Streetwear Satin Smooth Cherry Crush Lipstick 09,data/images/56539.jpg,Women,Lipstick,Red,Casual,legit,two lipsticks in identical purple packaging; mauve and red shades
+103,17812,Chhota Bheem Kids Boy Krishna Balram Multi Tshirt,data/images/17812.jpg,Men,Tshirts,Multi,Casual,,,,,,,,legit,kids printed multicolour mythology T-shirt flat shot
+104,10284,Clarks Women Leather White Flats,data/images/10284.jpg,Women,Flats,White,Casual,,,,,,,,legit,white leather slip-on flat sandal
+105,55476,Revlon Colorstay Nudes Lip Liner,data/images/55476.jpg,Women,Lip Liner,Pink,Casual,55477.0,Revlon Colorstay Mulberry Lip Liner,data/images/55477.jpg,Women,Lip Liner,Brown,Casual,legit,two identical lip liner pencils; shade variants
+106,59254,Titan Men White Dial Watch,data/images/59254.jpg,Men,Watches,White,Casual,32342.0,Q&Q Men White Dial Watch,data/images/32342.jpg,Men,Watches,White,Casual,legit,two different men's watches; white dial; brown strap
+107,58494,Tonga Women Purple Dress,data/images/58494.jpg,Women,Dresses,Purple,Casual,,,,,,,,real_error,woman in blue saree; not a purple dress
+108,13732,Belmonte Men Check Red Shirts,data/images/13732.jpg,Men,Shirts,Red,Casual,,,,,,,,legit,man in red-pink check shirt
+109,2985,Puma Men's Football Smash Graphic Black T-shirt,data/images/2985.jpg,Men,Tshirts,Black,Sports,,,,,,,,legit,man in black graphic print T-shirt
+110,8729,Indigo Nation Men Checks Blue Shirt,data/images/8729.jpg,Men,Shirts,Green,Casual,9621.0,Indigo Nation Men Checks Blue Shirts,data/images/9621.jpg,Men,Shirts,Blue,Casual,label_inconsistency,same blue-green check shirt photo; filed Green and Blue
+111,57583,Lotus Herbals Moistpetals Orchid Star Lipstick 184,data/images/57583.jpg,Women,Lipstick,Maroon,Casual,57600.0,Lotus Herbals Moistpetals Royal Plum Lipstick 116,data/images/57600.jpg,Women,Free Gifts,Purple,Casual,legit,two lipsticks in red gold packaging; one filed as free gift
+112,47602,Portia Women Yellow Flats,data/images/47602.jpg,Women,Flats,Brown,Casual,,,,,,,,unsure,yellow strappy flat sandal with dark sole; listed brown
+113,24921,United Colors of Benetton Women Black Top,data/images/24921.jpg,Women,Tops,Black,Casual,10511.0,Flying Machine Women RN Black Tshirts,data/images/10511.jpg,Women,Tops,Black,Casual,legit,two black camisole tops on female models
+114,40203,Mumbai Slang Women Green Kurta,data/images/40203.jpg,Women,Kurtas,Green,Ethnic,,,,,,,,legit,woman in light green short kurta
+115,4254,Inkfruit Men's Rastra Black T-shirt,data/images/4254.jpg,Men,Tshirts,Black,Casual,18986.0,ADIDAS Originals Men St Tee Grp Black Tshirt,data/images/18986.jpg,Men,Tshirts,Black,Casual,legit,two men in black graphic T-shirts
+116,55361,Revlon Opulent Pink Nail Polish 376,data/images/55361.jpg,Women,Nail Polish,Pink,Casual,55390.0,Revlon Really Rosy Nail Polish 308,data/images/55390.jpg,Women,Nail Polish,Rose,Casual,legit,two Revlon nail polish bottles; pink and rosy shades
+117,57372,Amante Women Pink Seamless Briefs PCSN02,data/images/57372.jpg,Women,Briefs,Pink,Casual,,,,,,,,legit,pale pink seamless briefs on female model
+118,56405,Rocia Women Black Sandals,data/images/56405.jpg,Women,Flats,Black,Casual,,,,,,,,legit,black thong flat sandal
+119,11767,Lee Men Printed Grey Tshirts,data/images/11767.jpg,Men,Tshirts,Grey,Casual,10871.0,Wrangler Men Dirtcross Grey T-Shirts,data/images/10871.jpg,Men,Tshirts,Grey,Casual,legit,two men in grey printed T-shirts
+120,57654,Lotus Herbals Cosy Mulberry Nail Polish 94,data/images/57654.jpg,Women,Nail Polish,Pink,Casual,,,,,,,,legit,slim bottle of pinkish-red nail polish
+121,56520,Streetwear Satin Smooth Brazen Brown Lipcolor 66,data/images/56520.jpg,Women,Lipstick,Brown,Casual,56532.0,Streetwear Satin Smooth Go Grape Lipcolor 03,data/images/56532.jpg,Women,Lipstick,Purple,Casual,legit,two lipsticks in identical purple packaging; brownish shades
+122,18263,Aneri Women Nancy Yellow Kurta,data/images/18263.jpg,Women,Kurtas,Yellow,Ethnic,11796.0,Vishudh Women Pigment Print Green Kurtas,data/images/11796.jpg,Women,Kurtas,Green,Ethnic,legit,two women in printed kurtas; yellow yoke and green print
+123,55113,Lakme Absolute White Intense Beige Honey Wet & Dry Compact 05,data/images/55113.jpg,Women,Compact,Beige,Casual,55114.0,Lakme Absolute White Intense Golden Medium Wet & Dry Compact 03,data/images/55114.jpg,Women,Compact,Skin,Casual,legit,two identical beige compact powder cases
+124,2572,Domyos Women Navy Blue Track Pants,data/images/2572.jpg,Women,Track Pants,Navy Blue,Casual,,,,,,,,legit,navy blue track pants
+125,35187,Wildcraft Unisex Blue & Grey Backpack,data/images/35187.jpg,Unisex,Backpacks,Blue,Casual,35184.0,Wildcraft Unisex Blue Backpack,data/images/35184.jpg,Unisex,Backpacks,Blue,Casual,legit,two blue and grey backpacks
+126,54477,Hanes Men Grey Premium String Bikini Briefs,data/images/54477.jpg,Men,Briefs,Grey,Casual,54478.0,Hanes Men Grey Premium String Bikini Briefs,data/images/54478.jpg,Men,Briefs,Grey Melange,Casual,unsure,two photos of dark briefs on male model; look black not grey
+127,21810,Fossil Men Hood Traveller Brown Wallet,data/images/21810.jpg,Men,Wallets,Brown,Casual,23810.0,Clarks Men Black Supa Step Casual Shoes,data/images/23810.jpg,Men,Casual Shoes,Black,Casual,real_error,wallet listing shows black leather casual shoes
+128,55152,Lakme True Wear Freespirit Nail Polish N236,data/images/55152.jpg,Women,Nail Polish,Purple,Casual,55154.0,Lakme True Wear Classics Nail Polish 1,data/images/55154.jpg,Women,Nail Polish,Brown,Casual,legit,two Lakme nail polishes; purple and plum-brown shades
+129,8242,Nike Men's Mercurial Victory II Red Shoe,data/images/8242.jpg,Men,Sports Shoes,Red,Sports,,,,,,,,unsure,Nike football shoe in purple-magenta; listed red
+130,49861,Q&Q Kids Unisex Yellow Digital Watch,data/images/49861.jpg,Unisex,Watches,Yellow,Casual,,,,,,,,legit,yellow kids digital watch
+131,20068,United Colors of Benetton Men Solid Green Muffler,data/images/20068.jpg,Men,Mufflers,Green,Casual,,,,,,,,legit,green and grey knit muffler with pattern
+132,49832,iPanema Women Pink Flip Flops,data/images/49832.jpg,Women,Flip Flops,Pink,Casual,44214.0,iPanema Women Purple Flip Flops,data/images/44214.jpg,Women,Flip Flops,Purple,Casual,legit,two pink flip flops; one with purple strap
+133,55151,Lakme True Wear Freespirit Nail Polish N237,data/images/55151.jpg,Women,Nail Polish,Pink,Casual,55158.0,Lakme True Wear Classics Siren Red Nail Polish 404,data/images/55158.jpg,Women,Nail Polish,Red,Casual,legit,two Lakme nail polishes; rust and red shades
+134,34066,Palm Tree Girls White Dress,data/images/34066.jpg,Girls,Dresses,White,Casual,,,,,,,,legit,white girls frilled dress
+135,55113,Lakme Absolute White Intense Beige Honey Wet & Dry Compact 05,data/images/55113.jpg,Women,Compact,Beige,Casual,55115.0,Lakme Absolute White Intense Ivory Fair Wet & Dry Compact 01,data/images/55115.jpg,Women,Compact,Skin,Casual,legit,two identical beige compact powder cases
+136,55459,Revlon Raspberry Super Lustrous Lipstick 485,data/images/55459.jpg,Women,Lipstick,Pink,Casual,55471.0,Revlon Cha Cha Cherry Super Lustrous Lipstick 626,data/images/55471.jpg,Women,Lipstick,Red,Casual,legit,two Revlon lipsticks; raspberry pink and cherry red
+137,13465,United Colors of Benetton Men Stripes Purple Polo T-shirts,data/images/13465.jpg,Men,Tshirts,Purple,Casual,13425.0,United Colors of Benetton Men Stripes Pink Tshirts,data/images/13425.jpg,Men,Tshirts,Pink,Casual,legit,two men in striped polos; lavender and pink
+138,56154,Colorbar I-Glide Coal Mine Eye Pencil 09,data/images/56154.jpg,Women,Kajal and Eyeliner,Black,Casual,56157.0,Colorbar Blackout I-Glide Eye Liner 06,data/images/56157.jpg,Women,Kajal and Eyeliner,Black,Casual,legit,two identical black eye pencils
+139,47668,Femella Women Blue & White Scarf,data/images/47668.jpg,Women,Scarves,Blue,Casual,33987.0,Femella Women Check Purple Scarf,data/images/33987.jpg,Women,Scarves,Purple,Casual,legit,two women in scarves; blue-white and purple check
+140,8731,Indigo Nation Men Plain Shirt Green Shirts,data/images/8731.jpg,Men,Shirts,Green,Casual,9624.0,Indigo Nation Men Plain Light Blue Shirts,data/images/9624.jpg,Men,Shirts,Blue,Casual,unsure,same pale mint shirt photo listed green and light blue
+141,42703,Rocia Women Black & White Sandals,data/images/42703.jpg,Women,Flats,Black,Casual,,,,,,,,legit,black thong wedge sandal with white trim
+142,15784,Facit Men Brown Comfort Briefs,data/images/15784.jpg,Men,Briefs,Brown,Casual,,,,,,,,legit,brown briefs on male model
+143,58488,Senorita Women Black Heels,data/images/58488.jpg,Women,Flats,Black,Casual,,,,,,,,legit,black heeled sandal filed as flats; title says heels
+144,57878,Biotique Bio Peach Clarifying & Refining Peel-Off Mask,data/images/57878.jpg,Women,Mask and Peel,Beige,Casual,,,,,,,,legit,Biotique peel-off mask jar
+145,18713,Arrow Woman Solid Grey Skirt,data/images/18713.jpg,Women,Skirts,Grey,Formal,18712.0,Arrow Women Solid Black Skirt,data/images/18712.jpg,Women,Skirts,Black,Formal,legit,two dark pencil skirts; grey and black
+146,55124,Lakme Truewear Color Crush Nail Polish 16,data/images/55124.jpg,Women,Nail Polish,Peach,Casual,55125.0,Lakme Truewear Color Crush Nail Polish 15,data/images/55125.jpg,Women,Nail Polish,Pink,Casual,legit,two Lakme nail polishes; pink shades
+147,27982,Jockey ZONE Men Zone Charcoal Brief US14,data/images/27982.jpg,Men,Briefs,Charcoal,Casual,,,,,,,,legit,charcoal brief with red Jockey waistband
+148,7209,Jealous 21 Women Purple Printed White T-shirt,data/images/7209.jpg,Women,Tshirts,White,Casual,,,,,,,,unsure,woman in lavender printed T-shirt; listed white
+149,8535,Crocs Kids Cayman black Sandals,data/images/8535.jpg,Unisex,Sandals,Black,Casual,16246.0,Crocs Kids cayman Kids-Unisex Black Sandal,data/images/16246.jpg,Unisex,Sandals,Black,Casual,legit,two photos of black kids Crocs clogs
+150,24240,La-Emotio Women Purple Kurti,data/images/24240.jpg,Women,Kurtis,Purple,Ethnic,,,,,,,,legit,woman in purple sleeveless kurti
+151,41774,Remanika Women Navy Blue Dress,data/images/41774.jpg,Women,Dresses,Navy Blue,Casual,,,,,,,,legit,Woman in navy strappy dress with orange floral print
+152,11089,Scullers Men Blue Check Shirt,data/images/11089.jpg,Men,Shirts,Blue,Casual,11674.0,Lee Men Check Purple Shirts,data/images/11674.jpg,Men,Shirts,Purple,Casual,legit,Both men in blue/purple check casual shirts
+153,17436,CASIO ENTICER Men Black Dial Analogue Watch A390,data/images/17436.jpg,Men,Watches,Black,Casual,,,,,,,,unsure,Steel chronograph watch; dial looks blue rather than black
+154,18829,Peter England Men Formal Tan Belt,data/images/18829.jpg,Men,Belts,Tan,Formal,18831.0,Peter England Men Formal Brown Belt,data/images/18831.jpg,Men,Belts,Brown,Formal,legit,Same dark brown leather belt in both; tan vs brown shade naming
+155,15803,Facit Men Trophy BKN Brown Briefs,data/images/15803.jpg,Men,Briefs,Brown,Casual,15783.0,Facit Men Brown Briefs,data/images/15783.jpg,Men,Briefs,Brown,Casual,legit,Brown men's briefs in both photos
+156,5603,Nike Men's Chroma Thong White Red Flip Flop,data/images/5603.jpg,Men,Flip Flops,Black,Casual,,,,,,,,real_error,White flip flop with red sole; listing colour says Black
+157,28396,Idee Women Brown Sunglasses,data/images/28396.jpg,Women,Sunglasses,Brown,Casual,,,,,,,,legit,Women's oversized brown gradient sunglasses
+158,2714,Disney Kids Boy's Red Goofy Surf Kidswear,data/images/2714.jpg,Boys,Tshirts,Red,Casual,2746.0,Disney Kids Boy's Yellow Polo Tshirt,data/images/2746.jpg,Boys,Tshirts,Yellow,Casual,legit,Boys red tee and shorts set; yellow polo and denim shorts set
+159,57587,Lotus Herbals Moistpetals Natural Haze Lipstick 180,data/images/57587.jpg,Women,Lipstick,Brown,Casual,57600.0,Lotus Herbals Moistpetals Royal Plum Lipstick 116,data/images/57600.jpg,Women,Free Gifts,Purple,Casual,legit,Same Lotus lipstick packaging; mauve-brown shade variants
+160,19925,ADIDAS Unisex Bio Str Black Casual Shoes,data/images/19925.jpg,Unisex,Casual Shoes,Black,Casual,54066.0,ADIDAS Men Olive Shoes,data/images/54066.jpg,Men,Casual Shoes,Olive,Casual,legit,Black Adidas canvas sneaker; olive Adidas canvas sneaker
+161,17829,Nike Men Dual Fusion ST 2 White Sports Shoe,data/images/17829.jpg,Men,Sports Shoes,White,Sports,,,,,,,,legit,White and blue Nike running shoe
+162,50543,Chromozome Men White Briefs,data/images/50543.jpg,Men,Briefs,White,Casual,,,,,,,,legit,Man wearing white briefs with red waistband
+163,32310,Q&Q Men Black Dial Watch,data/images/32310.jpg,Men,Watches,Black,Casual,,,,,,,,legit,Black dial watch with red rubber strap
+164,13158,Puma Women Festival Fuchsia Pink Tshirts,data/images/13158.jpg,Women,Tshirts,Pink,Casual,,,,,,,,legit,Woman in fuchsia pink Puma T-shirt
+165,16115,Numero Uno Men Casual Navy Blue Slipper,data/images/16115.jpg,Men,Sandals,Navy Blue,Casual,,,,,,,,legit,Navy blue flip flop slipper filed as sandals
+166,6712,Locomotive Men's Round Neck Blue T-shirt,data/images/6712.jpg,Men,Tshirts,Blue,Casual,,,,,,,,real_error,Man in brown graphic T-shirt; listing says blue
+167,57365,Amante Women Blue Lace Briefs PCFR11,data/images/57365.jpg,Women,Briefs,Blue,Casual,,,,,,,,legit,Woman in grey-blue lace briefs
+168,53134,Catwalk Women Brown & Olive Green Flats,data/images/53134.jpg,Women,Flats,Brown,Casual,,,,,,,,legit,Women's brown and olive flat thong sandal
+169,56906,HM Women Black Flats,data/images/56906.jpg,Women,Heels,Black,Casual,,,,,,,,legit,Black flat thong sandal filed as heels; naming quirk
+170,51245,Clarks Women Purple & Brown Surf Legend Sandals,data/images/51245.jpg,Women,Flats,Purple,Casual,,,,,,,,legit,Brown and purple strappy flat sandal
+171,24347,ADIDAS Women Green T-shirt,data/images/24347.jpg,Women,Tshirts,Green,Casual,24950.0,United Colors of Benetton Women Blue T-shirt,data/images/24950.jpg,Women,Tshirts,Blue,Casual,legit,Women in aqua-green Adidas tee; light aqua-blue tee
+172,7254,Rockport Men's Bindu India Medium Brown Shoe,data/images/7254.jpg,Men,Formal Shoes,Brown,Formal,57946.0,Clarks Men Brown Casual Shoes,data/images/57946.jpg,Men,Casual Shoes,Brown,Casual,legit,Brown lace-up leather shoes in both photos
+173,18856,Puma Men Generation White Polo Tshirt,data/images/18856.jpg,Men,Tshirts,White,Casual,,,,,,,,legit,Man in white Puma polo with grey collar
+174,31252,Puma Men Dizzy Graphic Green T-shirt,data/images/31252.jpg,Men,Tshirts,Green,Casual,,,,,,,,real_error,Nude women's briefs photo on men's green T-shirt listing
+175,46627,Rasasi Women Chastity Deo and Perfume Set,data/images/46627.jpg,Women,Deodorant,Orange,Casual,,,,,,,,legit,Perfume bottle and deodorant can set
+176,18517,C Vox Men Ribstop 1348 Black Jacket,data/images/18517.jpg,Men,Jackets,Black,Casual,,,,,,,,real_error,Man in bright green and grey jacket; listed black
+177,23307,W Women Green Printed Tunic,data/images/23307.jpg,Women,Tunics,Green,Casual,,,,,,,,legit,Woman in teal-green printed tunic
+178,33146,Gini and Jony Boys Blue Shorts,data/images/33146.jpg,Boys,Shorts,Blue,Casual,,,,,,,,legit,Kids dark blue denim shorts
+179,5890,Puma Men's Graphics Story Green T-shirt,data/images/5890.jpg,Men,Tshirts,Green,Casual,,,,,,,,legit,Man in green Puma graphic T-shirt
+180,16395,Levis Men Check Black Shirts,data/images/16395.jpg,Men,Shirts,Black,Casual,,,,,,,,legit,Man in black and white check shirt
+181,24536,Mother Earth Women Black Printed Kurti,data/images/24536.jpg,Women,Kurtis,Black,Ethnic,24550.0,Mother Earth Women Black Printed Top,data/images/24550.jpg,Women,Tops,Black,Ethnic,legit,Women in black printed sleeveless tops; necklines differ
+182,7169,Scullers Men Scul Navy Blue Shirt,data/images/7169.jpg,Men,Shirts,Blue,Casual,8801.0,Scullers Men Navy Blue Shirt,data/images/8801.jpg,Men,Shirts,Navy Blue,Casual,legit,Same light blue short-sleeve shirt photo in both
+183,34999,Fabindia Women Black & Mustard Stole,data/images/34999.jpg,Women,Stoles,Black,Casual,,,,,,,,legit,Woman with grey and mustard printed stole
+184,15755,Facit Men Fitness Grey Innerwear Vest,data/images/15755.jpg,Men,Innerwear Vests,Grey,Casual,,,,,,,,legit,Man in grey innerwear vest with green stripe
+185,21813,Fossil Men Evans Zippass case Black Wallet,data/images/21813.jpg,Men,Wallets,Black,Casual,36917.0,Fossil Men Black Wallet,data/images/36917.jpg,Men,Wallets,Black,Casual,legit,Black leather bifold wallets in both
+186,55465,Revlon Super Lusterous Lipstick 304,data/images/55465.jpg,Women,Lipstick,Red,Casual,55469.0,Revlon Super Lusterous Frost Bronze Lipstick 310,data/images/55469.jpg,Women,Lipstick,Bronze,Casual,legit,Same Revlon lipstick packaging; dark red-brown shade variants
+187,56520,Streetwear Satin Smooth Brazen Brown Lipcolor 66,data/images/56520.jpg,Women,Lipstick,Brown,Casual,56523.0,Streetwear Satin Smooth Mauve Alert Lipstick 63,data/images/56523.jpg,Women,Lipstick,Pink,Casual,legit,Same purple-cased lipstick; brown-mauve shade variants
+188,55257,Lakme Absolute Forever Silk Grey Matter Eyeliner,data/images/55257.jpg,Women,Kajal and Eyeliner,Grey,Casual,55260.0,Lakme Forever Silk Jaded Mint Eye Liner,data/images/55260.jpg,Women,Kajal and Eyeliner,Green,Casual,legit,Identical eyeliner pens; shade variants in same packaging
+189,17737,Puma Women Body Train Black Slipper,data/images/17737.jpg,Women,Flats,Black,Casual,,,,,,,,legit,Black and purple sporty flip flop filed as flats
+190,34863,Vans Men Zapato Del Barco Blue Shoes,data/images/34863.jpg,Men,Casual Shoes,Blue,Casual,34862.0,Vans Men Zapato Del Barco Grey Shoes,data/images/34862.jpg,Men,Casual Shoes,Grey,Casual,legit,Vans boat shoes; navy version and grey version
+191,22483,Global Desi Women Yellow Printed Kurti,data/images/22483.jpg,Women,Kurtis,Yellow,Ethnic,11547.0,W Women Printed Green Kurtas,data/images/11547.jpg,Women,Kurtas,Green,Ethnic,legit,Women in yellow-green printed kurtis
+192,57906,Fruit of the Loom Women White Pack of Three Socks,data/images/57906.jpg,Women,Socks,White,Casual,57917.0,Fruit of the Loom Men White Pack of Three Socks,data/images/57917.jpg,Men,Socks,White,Casual,label_inconsistency,Identical white ankle socks photo filed Women and Men
+193,49092,Deborah 24 Ore Lip Liner 219,data/images/49092.jpg,Women,Lip Liner,Coffee Brown,Casual,49093.0,Deborah 24 Ore Lip Liner 220,data/images/49093.jpg,Women,Lip Liner,Mauve,Casual,legit,Lip liner pencils in identical packaging; shade variants
+194,4898,Levis Kids Girl's Desiree Green Teens Kidswear,data/images/4898.jpg,Women,Tops,Green,Casual,4899.0,Levis Kids Girl's Desiree Green Kidswear,data/images/4899.jpg,Women,Tshirts,Green,Casual,label_inconsistency,Identical lime green girls tee filed Tops and Tshirts
+195,12345,Xoxo Women Maroon Pure Georgette Solid Ready-to-wear Saree,data/images/12345.jpg,Women,Sarees,Maroon,Ethnic,12346.0,Reebok Women Grey Solid V-Neck T-shirt,data/images/12346.jpg,Women,Tshirts,Grey,Formal,real_error,Black and white check dress photo on saree and grey T-shirt listings
+196,17805,Chhota Bheem Kids Boy Dholakpur Meri Jaan Blue Tshirt,data/images/17805.jpg,Men,Tshirts,Blue,Casual,,,,,,,,legit,Kids cyan Chhota Bheem tee; Men gender for boys item
+197,33765,ADIDAS Neo Women Renewal White Shoes,data/images/33765.jpg,Women,Casual Shoes,White,Casual,34823.0,ADIDAS Women Trainer White Sports Shoes,data/images/34823.jpg,Women,Sports Shoes,White,Sports,legit,White Adidas shoes with purple stripes; two similar models
+198,48200,United Colors of Benetton Men Black Sunglasses,data/images/48200.jpg,Men,Sunglasses,Black,Casual,,,,,,,,unsure,Silver aviator with brown-grey lenses; listed black
+199,45811,Senorita Women Yellow Flats,data/images/45811.jpg,Women,Heels,Yellow,Casual,53142.0,Catwalk Women Golden Sandals,data/images/53142.jpg,Women,Heels,Gold,Casual,legit,Yellow embellished flat sandal; golden flat thong sandal
+200,36497,Folklore Women White Kurta,data/images/36497.jpg,Women,Kurtas,White,Ethnic,,,,,,,,legit,Woman in off-white kurta with embroidered neckline
+201,57583,Lotus Herbals Moistpetals Orchid Star Lipstick 184,data/images/57583.jpg,Women,Lipstick,Maroon,Casual,57601.0,Lotus Herbals Moistpetals Rose Glide Lipstick 115,data/images/57601.jpg,Women,Lipstick,Rose,Casual,legit,two identical red-cased lipsticks with maroon-rose bullet; shade variants
+202,52360,Red Rose Women Off White Nightdress,data/images/52360.jpg,Women,Nightdress,Off White,Casual,,,,,,,,legit,woman in off-white sleeveless printed nightdress
+203,28166,Ray-Ban Men Aviator Gold Sunglasses,data/images/28166.jpg,Men,Sunglasses,Gold,Casual,28186.0,Ray-Ban Unisex Aviator Gold Sunglasses,data/images/28186.jpg,Unisex,Sunglasses,Gold,Casual,label_inconsistency,identical gold aviator sunglasses; filed Men vs Unisex
+204,56243,SDL by Sweet Dreams Men White & Black Pyjama Set,data/images/56243.jpg,Men,Night suits,White,Casual,,,,,,,,unsure,man in grey and black polo with black trousers; little white visible
+205,49061,Flying Machine Men Brown Shoes,data/images/49061.jpg,Men,Casual Shoes,Brown,Casual,14482.0,Flying Machine Men Black Shoes,data/images/14482.jpg,Men,Casual Shoes,Black,Casual,legit,two dark canvas high-top sneakers; brown and black variants
+206,16737,Lotto Men DI Mare Black Slipper,data/images/16737.jpg,Men,Flip Flops,Black,Casual,16738.0,Lotto Men DI Mare Green Slipper,data/images/16738.jpg,Men,Flip Flops,Green,Casual,legit,striped flip flops; black base multicolour and green-blue variants
+207,49115,Deborah Atomic Red 19 Lipstick,data/images/49115.jpg,Women,Lipstick,Pink,Casual,49114.0,Deborah Beige Couture 18 Atomic Red Lipstick,data/images/49114.jpg,Women,Lipstick,Beige,Casual,legit,black-cased lipsticks; berry pink and brownish beige bullets
+208,12809,Nike Men Hood Black Jacket,data/images/12809.jpg,Men,Jackets,Black,Sports,,,,,,,,real_error,bright green hooded jacket with black yoke listed Black
+209,29237,Puma Women Black Mabel Flats,data/images/29237.jpg,Women,Flats,Black,Casual,,,,,,,,legit,black flat thong sandal with red-white straps
+210,37742,John Players Men Stripes Yellow Shirt,data/images/37742.jpg,Men,Shirts,Yellow,Casual,36853.0,Spykar Men Everybody White Shirt,data/images/36853.jpg,Men,Shirts,White,Casual,legit,man in pale yellow shirt; man in white shirt
+211,48562,Revv Men Steel Bracelet,data/images/48562.jpg,Men,Bracelet,Steel,Casual,33725.0,Pieces Women Orange Belt,data/images/33725.jpg,Women,Belts,Orange,Casual,legit,steel bracelet with orange inlay; thin orange belt
+212,54984,Femella Women Printed Blue Lounge Pants,data/images/54984.jpg,Women,Lounge Pants,Blue,Casual,,,,,,,,legit,woman in blue printed drawstring pants
+213,45656,Park Avenue Men Black Trunks,data/images/45656.jpg,Men,Trunk,Black,Casual,45657.0,Park Avenue Men Navy Blue Boxer Briefs,data/images/45657.jpg,Men,Briefs,Navy Blue,Casual,label_inconsistency,identical dark trunks photo; filed Trunk vs Briefs
+214,11840,Playboy Men Casual Beige Casual Shoes,data/images/11840.jpg,Men,Casual Shoes,Beige,Casual,,,,,,,,legit,beige woven high-top casual shoe
+215,32566,ONLY Women Smock Peach Top,data/images/32566.jpg,Women,Tops,Peach,Casual,37925.0,Mineral Women Coral Top,data/images/37925.jpg,Women,Tops,Orange,Casual,legit,woman in peach top; woman in coral top
+216,16101,M tv Women My Fab Eyewear Brown Sunglasses,data/images/16101.jpg,Women,Sunglasses,Brown,Casual,16107.0,M tv Women My Fab Eyewear Black Sunglasses,data/images/16107.jpg,Women,Sunglasses,Black,Casual,legit,brown wraparound sunglasses; black frame sunglasses
+217,30927,Fabindia Women Red Ghera Crinkle Skirt,data/images/30927.jpg,Women,Skirts,Red,Ethnic,,,,,,,,real_error,olive green crinkle maxi skirt listed Red
+218,47577,Portia Women Maroon Wedges,data/images/47577.jpg,Women,Heels,Maroon,Casual,47572.0,Portia Women Brown Women Wedges,data/images/47572.jpg,Women,Heels,Brown,Casual,legit,two brown thong wedges; maroon and brown shade variants
+219,16326,Peter England Men Stripes Pink Shirt,data/images/16326.jpg,Men,Shirts,Pink,Casual,15150.0,Arrow Sport Men Stripes Blue Shirts,data/images/15150.jpg,Men,Shirts,Red,Casual,legit,man in pink shirt; man in purplish striped shirt
+220,55858,Colorbar Pro Flirt Nail Lacquer 013,data/images/55858.jpg,Women,Nail Polish,Brown,Casual,55859.0,Colorbar Pro Baby Nail Lacquer 011,data/images/55859.jpg,Women,Nail Polish,Pink,Casual,legit,identical nude nail polish bottles; shade variants same packaging
+221,42690,Rocia Women Bronze Sandals,data/images/42690.jpg,Women,Flats,Bronze,Casual,,,,,,,,legit,metallic bronze-grey thong flat sandal
+222,45406,Rocia Women Black Sandals,data/images/45406.jpg,Women,Flats,Black,Casual,,,,,,,,legit,black thong flat sandal
+223,34629,Lotto Men Black Basketball Mid II Sports Shoes,data/images/34629.jpg,Men,Sports Shoes,Black,Sports,,,,,,,,legit,black and white basketball sports shoe
+224,38804,Joker Men Blue T-shirt,data/images/38804.jpg,Men,Tshirts,Blue,Casual,,,,,,,,legit,man in blue printed t-shirt
+225,42891,French Connection Women Purple Sling Bag,data/images/42891.jpg,Women,Handbags,Purple,Casual,,,,,,,,unsure,dark navy-indigo sling bag listed Purple
+226,28119,Jockey MC Men Pack Of Two Brown Briefs 8003,data/images/28119.jpg,Men,Briefs,Brown,Casual,,,,,,,,legit,dark brown briefs
+227,55253,Lakme Glide On Aqua Marine Eye Color,data/images/55253.jpg,Women,Kajal and Eyeliner,Blue,Casual,55255.0,Lakme Glide On Deep Teal Eye Color,data/images/55255.jpg,Women,Kajal and Eyeliner,Teal,Casual,legit,two black eye pencils; shade variants same packaging
+228,58395,Locomotive Men Purple Shirt,data/images/58395.jpg,Men,Shirts,Purple,Casual,,,,,,,,unsure,man in very dark navy-purple mandarin collar shirt
+229,22945,Fastrack Unisex Black Dial Watch 9915PP03,data/images/22945.jpg,Unisex,Watches,Black,Casual,,,,,,,,legit,watch with black dial and orange strap
+230,55444,Revlon Plum Sexxxy Sassy Lipstick 09,data/images/55444.jpg,Women,Lipstick,Purple,Casual,55446.0,Revlon Plum Sexxxy Mystic Mauve Lipstick 51,data/images/55446.jpg,Women,Lipstick,Mauve,Casual,legit,two gold-cased plum-brown lipsticks; shade variants
+231,28415,Idee Men Black Sunglasses,data/images/28415.jpg,Men,Sunglasses,Black,Casual,28416.0,Idee Men Metallic Sunglasses,data/images/28416.jpg,Men,Sunglasses,Metallic,Casual,legit,identical gunmetal aviator sunglasses with dark lens
+232,10691,Doodle Boy Little Boy Green Tshirts,data/images/10691.jpg,Men,Tshirts,Green,Casual,34097.0,Doodle Boys Printed Green T-shirt,data/images/34097.jpg,Boys,Tshirts,Green,Casual,legit,two small green printed kids t-shirts
+233,18551,Catwalk Women Brown Casual Shoe,data/images/18551.jpg,Women,Flats,Brown,Casual,,,,,,,,legit,olive-brown slip-on casual shoe
+234,50832,New Hide Men Black & Brown Reversible Belt,data/images/50832.jpg,Men,Belts,Black,Formal,,,,,,,,legit,black-brown reversible belt with steel buckle
+235,57587,Lotus Herbals Moistpetals Natural Haze Lipstick 180,data/images/57587.jpg,Women,Lipstick,Brown,Casual,57594.0,Lotus Herbals Pink Mink Lipstick 143,data/images/57594.jpg,Women,Lipstick,Pink,Casual,legit,two red-cased lipsticks; shade variants same packaging
+236,10398,Puma Men Cardiac II Black Watches,data/images/10398.jpg,Men,Watches,Black,Sports,,,,,,,,legit,black Puma digital watch
+237,20227,Wrangler Women Solid Green Sweater,data/images/20227.jpg,Women,Sweaters,Green,Casual,20229.0,Wrangler Women Cable Blue Sweater,data/images/20229.jpg,Women,Sweaters,Blue,Casual,legit,woman in green sweater; woman in blue sweater
+238,13542,Carlton London Women Casual Brown Sandals,data/images/13542.jpg,Women,Flats,Brown,Casual,,,,,,,,legit,brown buckled thong sandal
+239,7767,Nike Men's As Vapor Wove Black Track Pants,data/images/7767.jpg,Men,Track Pants,Black,Sports,,,,,,,,legit,black track pants
+240,9093,Murcia Women Brocade Clutch,data/images/9093.jpg,Women,Handbags,Multi,Casual,,,,,,,,legit,multicolour striped brocade clutch
+241,23321,W Women Brown Printed Kurta,data/images/23321.jpg,Women,Kurtas,Brown,Ethnic,,,,,,,,legit,woman in brownish-mauve printed kurta
+242,50611,Chromozome Men Black Briefs,data/images/50611.jpg,Men,Briefs,Black,Casual,,,,,,,,legit,man in black briefs with red waistband
+243,28168,Ray-Ban Men Aviator Gold Sunglasses,data/images/28168.jpg,Men,Sunglasses,Gold,Casual,28186.0,Ray-Ban Unisex Aviator Gold Sunglasses,data/images/28186.jpg,Unisex,Sunglasses,Gold,Casual,label_inconsistency,identical gold aviator sunglasses; filed Men vs Unisex
+244,46658,Rasasi Women Deo,data/images/46658.jpg,Women,Deodorant,White,Casual,,,,,,,,legit,white deodorant spray can
+245,17739,Puma Women Body Train White Sports Shoe,data/images/17739.jpg,Women,Sports Shoes,White,Sports,5921.0,ADIDAS Women's Piona White Shoe,data/images/5921.jpg,Women,Casual Shoes,White,Casual,legit,white-purple sports shoe; white slip-on casual shoe
+246,57239,Murcia Women Black Slingbag,data/images/57239.jpg,Women,Handbags,Black,Casual,47361.0,Baggit Women Black Voodoo Gang Handbag,data/images/47361.jpg,Women,Handbags,Black,Casual,legit,two black shoulder bags
+247,52109,Myntra Women Blue Kurta,data/images/52109.jpg,Women,Kurtas,Blue,Ethnic,49767.0,Alma Women Blue Printed Kurta,data/images/49767.jpg,Women,Kurtas,Blue,Ethnic,legit,two women in blue kurtas
+248,31582,Mark Taylor Men Printed Blue T-shirt,data/images/31582.jpg,Men,Tshirts,Blue,Casual,,,,,,,,legit,man in blue printed t-shirt
+249,4884,Levis Kids Girl's Darcy Purple Teens Kidswear,data/images/4884.jpg,Women,Tops,Purple,Casual,,,,,,,,legit,light lavender printed girls top
+250,17320,Pepe Jeans Men Casual Sunglasses,data/images/17320.jpg,Men,Sunglasses,Black,Casual,,,,,,,,legit,black aviator-style sunglasses with gradient lens
+251,42717,Rocia Women Black Sandals,data/images/42717.jpg,Women,Flats,Black,Casual,,,,,,,,legit,black and beige strappy flat sandal
+252,57048,Elle Women Blue & Black Dress,data/images/57048.jpg,Women,Dresses,Black,Casual,,,,,,,,legit,woman in sleeveless navy dress
+253,55147,Lakme True Wear Freespirit Nail Polish D417,data/images/55147.jpg,Women,Nail Polish,Maroon,Casual,55148.0,Lakme True Wear Freespirit Nail Polish D416,data/images/55148.jpg,Women,Nail Polish,Red,Casual,legit,two maroon nail polish bottles in identical packaging
+254,39461,Diva Women Printed Beige Kurta,data/images/39461.jpg,Women,Kurtis,Beige,Ethnic,,,,,,,,legit,woman in beige floral printed kurti
+255,47222,Franco Leone Men Brown Sandals,data/images/47222.jpg,Men,Sandals,Brown,Casual,47224.0,Franco Leone Men Brown Slippers,data/images/47224.jpg,Men,Sandals,Brown,Casual,legit,two brown leather open-toe men's sandals
+256,28186,Ray-Ban Unisex Aviator Gold Sunglasses,data/images/28186.jpg,Unisex,Sunglasses,Gold,Casual,28188.0,Ray-Ban Men Aviator Gold Sunglasses,data/images/28188.jpg,Men,Sunglasses,Gold,Casual,label_inconsistency,same gold aviator sunglasses; filed Unisex vs Men
+257,14985,ADIDAS Men Printed Blue Sweatshirts,data/images/14985.jpg,Men,Sweatshirts,Blue,Casual,15040.0,ADIDAS Men Printed Purple Sweatshirts,data/images/15040.jpg,Men,Sweatshirts,Purple,Casual,real_error,both photos turquoise blue hoodie; B listed Purple
+258,55432,Revlon Soft Rose Colorburst Lipstick 040,data/images/55432.jpg,Women,Lipstick,Pink,Casual,55440.0,Revlon Hazelnut Colorburst Lipstick 050,data/images/55440.jpg,Women,Lipstick,Brown,Casual,legit,identical lipstick photos; shade variants in same packaging
+259,44668,Wills Lifestyle Women Pink Shirt,data/images/44668.jpg,Women,Shirts,Pink,Casual,,,,,,,,legit,woman in pink short-sleeve shirt
+260,45262,CASIO G-Shock Men Black Digital Watch G-7700-1DR G222,data/images/45262.jpg,Men,Watches,Black,Casual,32330.0,Q&Q Men Black Dial Watch M012-001,data/images/32330.jpg,Men,Watches,Black,Casual,legit,two black digital sports watches
+261,49087,Deborah 24 Ore Eye Pencil 253,data/images/49087.jpg,Women,Kajal and Eyeliner,Blue,Casual,49088.0,Deborah 24 Ore Eye Pencil 261,data/images/49088.jpg,Women,Kajal and Eyeliner,Green,Casual,legit,eye pencils with caps; shade variants
+262,57179,Elle Women Blue Tunic,data/images/57179.jpg,Women,Tunics,Blue,Casual,,,,,,,,legit,woman in blue tunic with printed scarf
+263,57568,Lotus Herbals Pure Colors Sheer Fuschia Lipstick 642,data/images/57568.jpg,Women,Lipstick,Red,Casual,57574.0,Lotus Herbals Pure Colors Moisturising Sassy Mocha Lipstick 665,data/images/57574.jpg,Women,Lipstick,Maroon,Casual,legit,identical lipstick photos in gold case; shade variants
+264,19030,Catwalk Women Black Shoes,data/images/19030.jpg,Women,Flats,Black,Casual,,,,,,,,legit,black lace-up flat shoe; category quirk
+265,4227,Probase Men's On Stage Black T-shirt,data/images/4227.jpg,Men,Tshirts,Black,Casual,,,,,,,,real_error,man in beige printed T-shirt; listed Black
+266,37737,John Players Men Blue & Yellow Check Shirt,data/images/37737.jpg,Men,Shirts,Blue,Casual,,,,,,,,unsure,man in olive green small-check shirt; blue and yellow check may read green
+267,8940,Indigo Nation Men Reversible Bling Red Shirts,data/images/8940.jpg,Men,Shirts,Red,Casual,9658.0,Indigo Nation Men Reversible Bling Maroon Shirt,data/images/9658.jpg,Men,Shirts,Maroon,Casual,legit,reversible shirt shown red and maroon on two models
+268,47464,Tiptopp Women Brown Flats,data/images/47464.jpg,Women,Flats,Brown,Casual,,,,,,,,legit,brown leather flat sandal
+269,8192,Locomotive Men Solid Poplin Laman Navy Blue Shirts,data/images/8192.jpg,Men,Shirts,Navy Blue,Casual,,,,,,,,legit,man in navy blue shirt
+270,49696,Park Avenue Blue Patterned Tie,data/images/49696.jpg,Men,Ties,Blue,Formal,49709.0,Park Avenue Men Blue Tie,data/images/49709.jpg,Men,Ties,Blue,Casual,legit,two navy blue ties
+271,43207,Fastrack Women Grey Dial Watch,data/images/43207.jpg,Women,Watches,Grey,Casual,,,,,,,,legit,black strap digital watch with grey dial
+272,27353,Tantra Women Jimmo White T-shirt,data/images/27353.jpg,Women,Tshirts,White,Casual,19675.0,United Colors of Benetton Women Printed White T-shirt,data/images/19675.jpg,Women,Tshirts,White,Casual,legit,two women in white printed T-shirts
+273,12572,Tantra Men Navy Blue Printed T-shirt,data/images/12572.jpg,Men,Tshirts,Navy Blue,Casual,12557.0,Tantra Men Red Printed T-shirt,data/images/12557.jpg,Men,Tshirts,Red,Casual,legit,navy printed tee and red printed tee on man
+274,38191,Polaroid Unisex Sunglasses,data/images/38191.jpg,Unisex,Sunglasses,Grey,Casual,,,,,,,,legit,metal frame sunglasses with grey lenses
+275,23049,Arrow Woman White Shirt,data/images/23049.jpg,Women,Shirts,White,Casual,13457.0,United Colors of Benetton Women Solid White Shirts,data/images/13457.jpg,Women,Shirts,White,Casual,legit,two women in white shirts
+276,3945,Jealous 21 Women's White Little Mousie T-shirt,data/images/3945.jpg,Women,Tshirts,White,Casual,9929.0,Jealous 21 Women Jace White T-shirt,data/images/9929.jpg,Women,Tshirts,White,Casual,legit,two women in white printed T-shirts
+277,56537,Streetwear Women Satin Smooth Cherry Crush Lipstick o9,data/images/56537.jpg,Women,Lipstick,Pink,Casual,56541.0,Streetwear Satin Smooth Brides Mate Lipcolor 05,data/images/56541.jpg,Women,Lipstick,Maroon,Casual,legit,identical lipstick photos in purple case; shade variants
+278,36430,Spinn Men Brash White Shoes,data/images/36430.jpg,Men,Casual Shoes,White,Casual,,,,,,,,legit,white casual sneaker with red accent
+279,33480,Baggit Women Purple Belt,data/images/33480.jpg,Women,Belts,Purple,Casual,41254.0,Arrow Men Black Belt,data/images/41254.jpg,Men,Belts,Black,Casual,legit,dark purple belt and black belt
+280,55358,Revlon Brazil Nut Brown Nail Polish 385,data/images/55358.jpg,Women,Nail Polish,Brown,Casual,55381.0,Revlon Red Spark Nail Polish 318,data/images/55381.jpg,Women,Nail Polish,Red,Casual,legit,identical dark red nail polish photos; shade variants
+281,27880,Scullers For Her Women White Printed Shirt,data/images/27880.jpg,Women,Shirts,White,Casual,32398.0,Arrow Woman Printed Cream & Brown Top,data/images/32398.jpg,Women,Tops,Cream,Casual,legit,white printed shirt and cream floral top on women
+282,8854,Mark Taylor Men Blue Striped Shirt,data/images/8854.jpg,Men,Shirts,Blue,Casual,,,,,,,,legit,man in light blue striped shirt
+283,15885,Warner Bros Kids Unisex TJ Chase Casual Navy Blue Casual Shoes,data/images/15885.jpg,Unisex,Casual Shoes,Navy Blue,Casual,15886.0,Warner Bros Kids Unisex TJ Chase Casual White Casual Shoes,data/images/15886.jpg,Unisex,Casual Shoes,White,Casual,legit,kids velcro shoes in navy and white
+284,20836,Hush Puppies Men Formal Brown Shoes,data/images/20836.jpg,Men,Formal Shoes,Brown,Formal,,,,,,,,legit,brown leather formal lace-up shoe
+285,49369,Vans Men Black Casual Shoes,data/images/49369.jpg,Men,Casual Shoes,Black,Casual,,,,,,,,legit,black canvas lace-up shoe
+286,2837,Mr.Men Maroon T-shirt,data/images/2837.jpg,Men,Tshirts,Maroon,Casual,20331.0,Mr.Men Little Miss Men Purple Tshirt,data/images/20331.jpg,Men,Tshirts,Purple,Casual,legit,men in maroon and purple printed T-shirts
+287,40970,Buckaroo Men Red Casual Shoes,data/images/40970.jpg,Men,Casual Shoes,Red,Casual,22184.0,Timberland Men Tan Casual Shoes,data/images/22184.jpg,Men,Casual Shoes,Tan,Casual,legit,red suede loafer and tan loafer
+288,53564,Q&Q Men White Dial Watch,data/images/53564.jpg,Men,Watches,White,Casual,5075.0,Being Human Women Silicon Strap Red Watch,data/images/5075.jpg,Women,Watches,Red,Casual,legit,white dial watch with red strap and red watch
+289,24359,Folklore Women Blue Kurta,data/images/24359.jpg,Women,Kurtas,Blue,Ethnic,,,,,,,,legit,woman in turquoise blue embroidered kurta
+290,48152,Fossil Women Brown Wallet,data/images/48152.jpg,Women,Wallets,Brown,Casual,,,,,,,,legit,brown women's wallet
+291,27024,Jealous 21 Women Washed Blue Jeans,data/images/27024.jpg,Women,Jeans,Blue,Casual,27007.0,Jealous 21 Women Dark Blue Jeggings,data/images/27007.jpg,Women,Jeggings,Blue,Casual,legit,women in washed blue jeans and dark blue jeggings
+292,26059,John Miller Men Gingham Black Shirt,data/images/26059.jpg,Men,Shirts,Black,Formal,,,,,,,,unsure,man in grey small-check shirt; could be fine black gingham
+293,55595,Peter England Men Brown Check Shirt,data/images/55595.jpg,Men,Shirts,White,Casual,,,,,,,,legit,man in grey-brown check shirt
+294,55463,Revlon Super Lusterous Perfectly Plum Lipstick 325,data/images/55463.jpg,Women,Lipstick,Maroon,Casual,55469.0,Revlon Super Lusterous Frost Bronze Lipstick 310,data/images/55469.jpg,Women,Lipstick,Bronze,Casual,legit,identical lipstick photos in gold case; shade variants
+295,50724,Doodle Girls Blue Washed Dress,data/images/50724.jpg,Girls,Dresses,Blue,Casual,,,,,,,,legit,girls washed grey-blue denim dress
+296,51607,Kraus Jeans Women Black Trousers,data/images/51607.jpg,Women,Trousers,Black,Casual,51605.0,Kraus Jeans Women Black Trousers,data/images/51605.jpg,Women,Trousers,Black,Casual,legit,two women in black trousers
+297,24427,ADIDAS Men Opticourt Ligra Black Sports Shoes,data/images/24427.jpg,Men,Sports Shoes,Black,Sports,,,,,,,,legit,white black and orange sports shoe
+298,28024,Jockey ELANCE Men Pack Of 2 Briefs 1004,data/images/28024.jpg,Men,Briefs,White,Casual,,,,,,,,legit,pack of white briefs
+299,36097,OTLS Men Laurel Venet Brown Wallet,data/images/36097.jpg,Men,Wallets,Brown,Casual,36121.0,OTLS Men Laurel Black Wallet,data/images/36121.jpg,Men,Wallets,Black,Casual,unsure,two identical very dark brown wallets; B listed Black
+300,23610,Nike Fragrances Women Sensual Touch Deo,data/images/23610.jpg,Women,Deodorant,White,Casual,,,,,,,,legit,white deodorant spray can
+301,56052,Colorbar Extra Durable Lava Lip Color 020,data/images/56052.jpg,Women,Lip Gloss,Brown,Casual,56057.0,Colorbar Extra Durable Snob Lip Color 12,data/images/56057.jpg,Women,Lip Gloss,Brown,Casual,legit,Two brown liquid lip colour tubes with brown swatches; shade variants
+302,19594,United Colors of Benetton Men Striped Black TShirt,data/images/19594.jpg,Men,Tshirts,Black,Casual,14950.0,Status Quo Men Stripes Purple Tshirts,data/images/14950.jpg,Men,Tshirts,Purple,Casual,legit,A grey-black striped polo tee on man; B purple striped polo tee
+303,5734,Reebok Men's Dhoni Trainer White Shoe,data/images/5734.jpg,Men,Sports Shoes,White,Sports,,,,,,,,legit,White Reebok sports shoe with navy accents
+304,19934,Reid & Taylor Men Formal Blue Tie+Cufflink+Pocket square - Combo Pack,data/images/19934.jpg,Men,Accessory Gift Set,Blue,Formal,,,,,,,,real_error,Gift box with maroon tie; pocket square and cufflinks; not blue
+305,28564,Nike Men Air Bags Black T-shirt,data/images/28564.jpg,Men,Tshirts,Black,Casual,28565.0,Nike Men Air Bags Blue T-shirt,data/images/28565.jpg,Men,Tshirts,Blue,Casual,legit,A black Nike graphic tee; B blue Nike graphic tee
+306,14485,Flying Machine Men Casual Black Casual Shoes,data/images/14485.jpg,Men,Casual Shoes,Black,Casual,,,,,,,,legit,Dark grey-black suede lace-up casual shoe
+307,28831,Enamor Women Pack of 3 Mid-Rise Bikini Brief,data/images/28831.jpg,Women,Briefs,Brown,Casual,,,,,,,,unsure,Pack of briefs showing red and purple; brown not visible
+308,11213,Esprit Women Snake Turqouise Steel Watches,data/images/11213.jpg,Women,Watches,Steel,Casual,,,,,,,,legit,Turquoise wrap strap watch with steel case
+309,55983,Colorbar Velvet Matte Forever Mauve Lipstick 50MA,data/images/55983.jpg,Women,Lipstick,Burgundy,Casual,55986.0,ColorBar Velvet Matte Addictive Magenta Lipstick 46 P,data/images/55986.jpg,Women,Lipstick,Magenta,Casual,legit,Same lipstick photo for mauve and magenta shades; identical packaging
+310,39107,ADIDAS Mumbai Indians Boys Blue Match Cap,data/images/39107.jpg,Boys,Caps,Blue,Sports,39108.0,ADIDAS Mumbai Indians Girls Blue Match Cap,data/images/39108.jpg,Girls,Caps,Blue,Sports,legit,Same blue Mumbai Indians cap for boys and girls listings
+311,27753,Bulchee Men Dark Brown Wallet,data/images/27753.jpg,Men,Wallets,Brown,Casual,29083.0,Fastrack Men Leather Brown Wallet,data/images/29083.jpg,Men,Wallets,Brown,Casual,legit,Two dark brown bifold wallets
+312,9074,Mark Taylor Men Solid White Shirts,data/images/9074.jpg,Men,Shirts,White,Formal,,,,,,,,real_error,Man in pink formal shirt; listed white
+313,45040,Maxima Men Black Attivo Watch,data/images/45040.jpg,Men,Watches,Black,Casual,,,,,,,,legit,Black men's watch with black dial and bracelet
+314,30082,Ed Hardy Men Silver Dial Watch,data/images/30082.jpg,Men,Watches,White,Casual,,,,,,,,legit,White strap watch with silver tattoo-print dial
+315,23793,Converse Unisex Tongue Triple Color Black Casual Shoes,data/images/23793.jpg,Unisex,Casual Shoes,Black,Casual,24301.0,Converse Men Black Tongue Triple Colour Shoes,data/images/24301.jpg,Men,Casual Shoes,Black,Casual,label_inconsistency,Same black Converse low-top filed Unisex and Men
+316,49090,Deborah 24 Ore Lip Liner 203,data/images/49090.jpg,Women,Lip Liner,Brown,Casual,49092.0,Deborah 24 Ore Lip Liner 219,data/images/49092.jpg,Women,Lip Liner,Coffee Brown,Casual,legit,Two brown lip liner pencils; shade variants
+317,26368,Arrow Woman Red Shirt,data/images/26368.jpg,Women,Shirts,Red,Casual,13448.0,United Colors of Benetton Women Solid Pink Shirts,data/images/13448.jpg,Women,Shirts,Pink,Casual,legit,A woman in red shirt; B woman in pink shirt
+318,57587,Lotus Herbals Moistpetals Natural Haze Lipstick 180,data/images/57587.jpg,Women,Lipstick,Brown,Casual,57597.0,Lotus Herbals Moistpetals Rudy Pink Lipstick 140,data/images/57597.jpg,Women,Lipstick,Pink,Casual,legit,Same Lotus lipstick photo for brown and pink shades
+319,2986,Puma Men's Splatter Green T-shirt,data/images/2986.jpg,Men,Tshirts,Green,Casual,,,,,,,,legit,Man in green printed tee
+320,4317,Tantra Kid's Unisex Kya Boss Red Kidswear,data/images/4317.jpg,Unisex,Tshirts,Red,Casual,4318.0,Tantra Kid's Men Kya Boss Orange Kidswear,data/images/4318.jpg,Men,Tshirts,Orange,Casual,legit,A red kids tee with smiley; B orange kids tee with smiley
+321,50470,Chromozome Men Navy Blue Trunks,data/images/50470.jpg,Men,Trunk,Navy Blue,Casual,,,,,,,,legit,Man in dark navy-black trunks
+322,45913,Maxima Men White Dial Watch,data/images/45913.jpg,Men,Watches,White,Casual,,,,,,,,legit,Men's watch with white dial and two-tone strap
+323,44990,Maxima Women Silver Dial Watch,data/images/44990.jpg,Women,Watches,Silver,Casual,,,,,,,,legit,Pink strap women's watch with silver dial
+324,28345,Idee Men Black Sunglasses,data/images/28345.jpg,Men,Sunglasses,Black,Casual,28347.0,IDEE Men Black Sunglasses,data/images/28347.jpg,Men,Free Gifts,Black,Casual,label_inconsistency,Same black sport sunglasses filed Sunglasses and Free Gifts
+325,44009,Police Men Titanium Wings Perfume,data/images/44009.jpg,Men,Perfume and Body Mist,Grey,Casual,,,,,,,,legit,Grey glass perfume bottle
+326,42738,Rocia Women Gold Toned Wedges,data/images/42738.jpg,Women,Flats,Gold,Casual,,,,,,,,legit,Gold-beige wedge sandal filed as flats
+327,23711,Ray-Ban Men Wayfarer Sunglasses,data/images/23711.jpg,Men,Sunglasses,Black,Casual,23703.0,Ray-Ban Men Shiny Hawana Black Sunglasses,data/images/23703.jpg,Men,Sunglasses,Black,Casual,legit,A wayfarer with printed temples; B black wayfarer sunglasses
+328,44411,Red Tape Men Brown Shoes,data/images/44411.jpg,Men,Casual Shoes,Brown,Casual,,,,,,,,legit,Dark brown leather slip-on shoe
+329,8783,Indigo Nation Men Bling PC Red Shirt,data/images/8783.jpg,Men,Shirts,Red,Casual,9667.0,Indigo Nation Men Bling Red Black Shirts,data/images/9667.jpg,Men,Shirts,Purple,Casual,legit,Same maroon shirt on man for red and purple listings
+330,43817,Royal Diadem Women Red Earrings,data/images/43817.jpg,Women,Earrings,Red,Ethnic,43822.0,Royal Diadem White Earrings,data/images/43822.jpg,Women,Earrings,White,Ethnic,unsure,Same red-stone pearl jhumka photo for red and white listings
+331,13811,Proline Maroon Checked Muffler,data/images/13811.jpg,Men,Mufflers,Maroon,Casual,,,,,,,,legit,Maroon checked muffler
+332,48747,Lucera Women Silver Bangle,data/images/48747.jpg,Women,Bangle,Silver,Casual,,,,,,,,real_error,Thin gold-toned bangle with stone; listed silver
+333,4043,ADIDAS Men's Tipoff Black Shoe,data/images/4043.jpg,Men,Sports Shoes,Black,Sports,13651.0,ADIDAS Black Tip Off 2 Sports Shoe,data/images/13651.jpg,Men,Sports Shoes,Black,Sports,legit,Two black Adidas basketball shoes
+334,6320,UCB Men Small Checks Yellow Shirt,data/images/6320.jpg,Men,Shirts,Grey,Casual,,,,,,,,real_error,Man in yellow shirt; colour field says grey
+335,30785,Fabindia Men Printed Blue Kurta,data/images/30785.jpg,Men,Kurtas,Blue,Ethnic,,,,,,,,unsure,Man in grey kurta; blue not evident; maybe blue-grey print
+336,14893,United Colors of Benetton Women Solid Blue Bags,data/images/14893.jpg,Women,Travel Accessory,Blue,Casual,14889.0,United Colors of Benetton Women Solid Olive Bags,data/images/14889.jpg,Women,Travel Accessory,Olive,Casual,legit,A blue foldable travel bag; B olive grey foldable bag
+337,29503,Giordano Women White Dial Watch,data/images/29503.jpg,Women,Watches,White,Casual,,,,,,,,legit,Purple strap women's watch with white dial
+338,48573,Lucera Women Black & Silver Bracelet,data/images/48573.jpg,Women,Bracelet,Black,Casual,36526.0,United Colors of Benetton Women Black Belt,data/images/36526.jpg,Women,Belts,Black,Casual,real_error,B belt listing shows thin black cord bracelet; A bracelet fits
+339,51423,Myntra Men Orange Check Shirt,data/images/51423.jpg,Men,Shirts,Orange,Casual,,,,,,,,legit,Man in orange checked shirt
+340,25193,Lino Perros Women Leatherite Beige Handbag,data/images/25193.jpg,Women,Handbags,Beige,Casual,25246.0,Lino Perros Women Leatherette Brown Handbag,data/images/25246.jpg,Women,Handbags,Brown,Casual,legit,Same tan handbag photo for beige and brown listings
+341,54804,Ivory Tag Checkered Out Blue Handbag,data/images/54804.jpg,Women,Handbags,Blue,Casual,,,,,,,,legit,Blue-grey denim style handbag
+342,55419,Revlon Toffee Moisture Stay Lipstick 06,data/images/55419.jpg,Women,Lipstick,Pink,Casual,55423.0,Revlon MoistureStay Plummy Lipcolor 07,data/images/55423.jpg,Women,Lipstick,Purple,Casual,legit,Same Revlon gold lipstick photo for two shades
+343,49119,Deborah Chocolate Light Creator Shine Volume 1 Lipstick,data/images/49119.jpg,Women,Lipstick,Brown,Casual,49120.0,Deborah Brown Light Creator Shine Volume 3 Lipstick,data/images/49120.jpg,Women,Lipstick,Pink,Casual,legit,Two Deborah lipsticks in brown-pink shades
+344,55124,Lakme Truewear Color Crush Nail Polish 16,data/images/55124.jpg,Women,Nail Polish,Peach,Casual,55126.0,Lakme Truewear Color Crush Nail Polish 14,data/images/55126.jpg,Women,Nail Polish,Pink,Casual,legit,Two pink-peach Lakme nail polish bottles
+345,49594,Catwalk Women Black Flats,data/images/49594.jpg,Women,Flats,Black,Casual,,,,,,,,real_error,Olive green and grey thong flat sandal; listed black
+346,56013,Colorbar Soft Touch Rose Quartz Lipstick 043,data/images/56013.jpg,Women,Lipstick,Brown,Casual,56018.0,Colorbar Soft Touch Show Pink Charm Lipstick 038,data/images/56018.jpg,Women,Lipstick,Pink,Casual,legit,Same Colorbar lipstick photo for two shades
+347,38582,Nike Men Black Breakline Med Shorts,data/images/38582.jpg,Men,Shorts,Black,Casual,38569.0,Nike Men Navy Blue Shorts,data/images/38569.jpg,Men,Shorts,Navy Blue,Casual,legit,A black Nike shorts; B navy Nike shorts
+348,34880,Envirosax Women Blue Bag,data/images/34880.jpg,Women,Handbags,Blue,Casual,,,,,,,,legit,Blue and white printed foldable tote bag
+349,55506,Revlon Pearl Plum Lustrous Lip Gloss 18,data/images/55506.jpg,Women,Lip Gloss,Purple,Casual,55510.0,Revlon Chocolate Frost Super Lustrous Lip Gloss 60,data/images/55510.jpg,Women,Lip Gloss,Brown,Casual,legit,Same Revlon lip gloss photo for plum and chocolate shades
+350,22983,FILA Men Black Temptation Sports Shoes,data/images/22983.jpg,Men,Sports Shoes,Black,Sports,,,,,,,,unsure,Mostly silver running shoe with blue and black accents; listed black
+351,55274,Lakme Absolute White Intense Light to Medium Concealer,data/images/55274.jpg,Women,Concealer,Skin,Casual,,,,,,,,legit,beige concealer stick in tube
+352,4664,ADIDAS Unisex Originals White Watch,data/images/4664.jpg,Unisex,Watches,White,Sports,53871.0,Q&Q Men White Digital Watch,data/images/53871.jpg,Men,Watches,White,Casual,legit,A white Adidas digital watch; B white digital sports watch
+353,39990,Gas Men Skate White Shoes,data/images/39990.jpg,Men,Casual Shoes,White,Casual,,,,,,,,legit,white sneaker with grey heel panel
+354,2321,Reebok Men Dragon Yao White T-shirt,data/images/2321.jpg,Men,Tshirts,White,Casual,,,,,,,,legit,man in white tshirt with graphic print
+355,25283,Lino Perros Women Check Brown Handbag,data/images/25283.jpg,Women,Handbags,Brown,Casual,25268.0,Lino Perros Women Red & Grey Checks Handbag,data/images/25268.jpg,Women,Handbags,Red,Casual,legit,A brown check handbag; B dark check handbag with red and grey
+356,14646,Probase Men Funky Music Maroon Tshirts,data/images/14646.jpg,Men,Tshirts,Maroon,Casual,27365.0,Tantra Men Digi Skull Maroon T-shirt,data/images/27365.jpg,Men,Tshirts,Maroon,Casual,legit,both men in maroon printed tshirts
+357,36357,Reid & Taylor Men Navy Blue Tie,data/images/36357.jpg,Men,Ties,Navy Blue,Formal,49696.0,Park Avenue Blue Patterned Tie,data/images/49696.jpg,Men,Ties,Blue,Formal,legit,both dark navy blue ties; same photo
+358,46651,Rasasi Women Adorable Deo,data/images/46651.jpg,Women,Deodorant,Yellow,Casual,,,,,,,,legit,yellow-tinted deo spray can with lilac cap
+359,16832,Little Miss Women Printed Pink Tshirt,data/images/16832.jpg,Women,Tshirts,Pink,Casual,,,,,,,,legit,woman in pink printed tshirt
+360,26445,Spice Art Women Antique Design Black Clutch,data/images/26445.jpg,Women,Clutches,Black,Casual,16746.0,Spice Art Women Zircons Cream Clutch,data/images/16746.jpg,Women,Clutches,Cream,Casual,legit,A black embellished clutch; B cream clutch with stones
+361,26172,Rocia Women Metallic Casual Sandals,data/images/26172.jpg,Women,Flats,Silver,Casual,,,,,,,,legit,metallic grey-silver flat thong sandal
+362,29783,Basics Men Purple T-shirt,data/images/29783.jpg,Men,Tshirts,Purple,Casual,12198.0,Basics Men Solid Purple Tshirts,data/images/12198.jpg,Men,Tshirts,Purple,Casual,legit,man in purple polo tshirt; same photo both
+363,56058,Colorbar Extra Durable Frenzy Lip Color 011,data/images/56058.jpg,Women,Lip Gloss,Maroon,Casual,56061.0,Colorbar Extra Durable Chic Lip Color 006,data/images/56061.jpg,Women,Lip Gloss,Purple,Casual,legit,A maroon lip gloss tube; B deep plum lip gloss tube
+364,16350,Peter England Men Stripes Cream Shirt,data/images/16350.jpg,Men,Shirts,Cream,Formal,16351.0,Peter England Men Stripes Cream Shirt,data/images/16351.jpg,Men,Shirts,Cream,Formal,legit,man in cream formal shirt; both listings
+365,54410,Baggit Women Pink Wallet,data/images/54410.jpg,Women,Wallets,Pink,Casual,20484.0,Baggit Women Quick Cobra Pink Wallet,data/images/20484.jpg,Women,Wallets,Pink,Casual,legit,both pink wallets with bow detail
+366,42551,Mother Earth Women Blue Kurta,data/images/42551.jpg,Women,Kurtas,Blue,Ethnic,42540.0,Mother Earth Women Blue Kurta,data/images/42540.jpg,Women,Kurtas,Blue,Ethnic,legit,A woman in blue kurta; B woman in teal-blue printed kurta
+367,54838,Ivory Tag Brown Fur Clutch,data/images/54838.jpg,Women,Clutches,Brown,Casual,,,,,,,,legit,brown fur clutch with metallic trim
+368,55833,Colorbar Glamour Radiant Glow 001,data/images/55833.jpg,Women,Highlighter and Blush,Skin,Casual,,,,,,,,unsure,tiny image of thin silver stick; product unclear
+369,10266,Clarks Men Goto Hi Cola Suede Brown Shoes,data/images/10266.jpg,Men,Casual Shoes,Brown,Casual,11959.0,Ganuchi Men Casual Brown Casual Shoes,data/images/11959.jpg,Men,Casual Shoes,Brown,Casual,legit,A tan suede ankle boot; B brown suede desert boot
+370,5175,Inkfruit Women's Face Book White T-shirt,data/images/5175.jpg,Women,Tshirts,White,Casual,,,,,,,,legit,woman in white printed tshirt
+371,57632,Lotus Herbals Women Pink Lustre Nail Polish 954,data/images/57632.jpg,Women,Nail Polish,Pink,Casual,57668.0,Lotus Herbals Crimson Red Nail Polish 912,data/images/57668.jpg,Women,Nail Polish,Red,Casual,legit,A pink nail polish bottle; B red nail polish bottle
+372,17063,Lino Perros Women Floral Design Green Belt,data/images/17063.jpg,Women,Belts,Green,Casual,,,,,,,,legit,turquoise green patterned belt with buckle
+373,7201,Jealous 21 Women White Pink Lady With The Hat Top,data/images/7201.jpg,Women,Tops,Pink,Casual,,,,,,,,legit,woman in light pink top with lady print
+374,27653,Music Men Printed White T-shirt,data/images/27653.jpg,Men,Tshirts,White,Casual,,,,,,,,legit,man in white printed graphic tshirt
+375,49122,Deborah Purple Light Creator Shine Volume 5 Lipstick,data/images/49122.jpg,Women,Lipstick,Magenta,Casual,49123.0,Deborah Pink Light Creator Shine Volume 6 Lipstick,data/images/49123.jpg,Women,Lipstick,Pink,Casual,legit,A magenta lipstick; B pink lipstick
+376,10282,Clarks Women Spice Pat Black Flats,data/images/10282.jpg,Women,Flats,Black,Casual,,,,,,,,legit,black thong flat sandal
+377,40542,Titan Women Gold Watch,data/images/40542.jpg,Women,Watches,Gold,Casual,40543.0,Titan Women Silver Dial Watch,data/images/40543.jpg,Women,Watches,Silver,Casual,unsure,both show same gold watch with champagne dial; B listed silver dial
+378,25113,Lino Perros Women Gems Silver Clutch,data/images/25113.jpg,Women,Clutches,Silver,Casual,25114.0,Lino Perros Women Gems Black Clutch,data/images/25114.jpg,Women,Clutches,Black,Casual,legit,A silver studded clutch; B black clutch
+379,25635,Fastrack Women White Casual Watch,data/images/25635.jpg,Women,Watches,White,Casual,,,,,,,,legit,white dial watch on teal strap
+380,56526,Streetwear Satin Smooth Raspberry Lipcolor 07,data/images/56526.jpg,Women,Lipstick,Pink,Casual,56531.0,Streetwear Satin Smooth Mauve Mania Lipcolor 19,data/images/56531.jpg,Women,Lipstick,Mauve,Casual,legit,A deep raspberry lipstick; B mauve-purple lipstick
+381,55584,Revlon Photo Ready Berry Sculpting Blush Palette 03,data/images/55584.jpg,Women,Highlighter and Blush,Mauve,Casual,55585.0,Revlon Photo Ready Peach Sculpting Blush Palette 02,data/images/55585.jpg,Women,Highlighter and Blush,Peach,Casual,legit,A berry blush palette; B peach blush palette
+382,43107,Paris Hilton Women Tease Woman Eau De Parfum 100Ml,data/images/43107.jpg,Women,Perfume and Body Mist,White,Casual,,,,,,,,unsure,purple perfume bottle; listed colour white
+383,58273,Baggit Women Grey Handbag,data/images/58273.jpg,Women,Handbags,Grey,Casual,53719.0,Kiara Women Grey Handbag,data/images/53719.jpg,Women,Handbags,Grey,Casual,legit,A grey handbag; B grey tote handbag
+384,42698,Rocia Women Black Sandals,data/images/42698.jpg,Women,Flats,Black,Casual,,,,,,,,legit,black flat sandal with ankle strap
+385,7598,Nike Men's Tennis Mas Black T-shirt,data/images/7598.jpg,Men,Tshirts,Black,Sports,,,,,,,,legit,man in black tshirt with pink print
+386,19249,Guess Women Chronograph Silver-Toned Dial Watch I14503L1,data/images/19249.jpg,Women,Watches,Silver,Casual,19270.0,Guess Women Mini Prism Steel Watch,data/images/19270.jpg,Women,Watches,Steel,Casual,legit,silver steel chronograph-style watch; same photo both
+387,10658,Doodle Girl Little frock White Tops,data/images/10658.jpg,Women,Tops,White,Casual,,,,,,,,legit,white girls frock-style top
+388,15578,Indigo Nation Men Check White Shirts,data/images/15578.jpg,Men,Shirts,White,Formal,,,,,,,,unsure,man in pink shirt; checks not visible; listed white
+389,50672,Chromozome Men Grey Melange Ranger Lounge Pants S-5429,data/images/50672.jpg,Men,Lounge Pants,Grey Melange,Sports,18866.0,Puma Men Solid Grey Core Sweat Pants,data/images/18866.jpg,Men,Track Pants,Grey,Casual,legit,A grey lounge pants on model; B grey sweat pants
+390,55148,Lakme True Wear Freespirit Nail Polish D416,data/images/55148.jpg,Women,Nail Polish,Red,Casual,55151.0,Lakme True Wear Freespirit Nail Polish N237,data/images/55151.jpg,Women,Nail Polish,Pink,Casual,unsure,A red nail polish; B rust-brown polish listed pink
+391,22894,Woodland Men Camel Casual Sandals,data/images/22894.jpg,Men,Sandals,Brown,Casual,22895.0,Woodland Men Khaki Casual Sandals,data/images/22895.jpg,Men,Sandals,Khaki,Casual,legit,khaki olive sport sandal; same photo both
+392,46920,York Men Black Perfume,data/images/46920.jpg,Men,Perfume and Body Mist,Black,Casual,,,,,,,,legit,square black perfume bottle
+393,42730,Rocia Women Golden Sandals,data/images/42730.jpg,Women,Flats,Gold,Casual,,,,,,,,legit,gold flat thong sandal
+394,6990,s.Oliver Men's Mint Polo Grey Stripes Blue T-shirt,data/images/6990.jpg,Men,Tshirts,Blue,Casual,,,,,,,,legit,man in mint-aqua and white striped polo
+395,22032,Vishudh Women Flower Print Brown Kurta,data/images/22032.jpg,Women,Kurtas,Brown,Ethnic,,,,,,,,legit,woman in cream kurta with brown print
+396,56539,Streetwear Satin Smooth Cherry Crush Lipstick 09,data/images/56539.jpg,Women,Lipstick,Red,Casual,56541.0,Streetwear Satin Smooth Brides Mate Lipcolor 05,data/images/56541.jpg,Women,Lipstick,Maroon,Casual,legit,dark red lipstick; same photo both
+397,16857,Idee Women Funky Eyewear Black Sunglasses,data/images/16857.jpg,Women,Sunglasses,Black,Casual,,,,,,,,legit,black women's sunglasses
+398,29877,Mayhem Men Rectangular Sunglasses 1020-205,data/images/29877.jpg,Men,Sunglasses,Black,Casual,28355.0,Idee Men Black Sunglasses,data/images/28355.jpg,Men,Sunglasses,Black,Casual,legit,both black aviator sunglasses
+399,51073,Satya Paul Olive Saree,data/images/51073.jpg,Women,Free Gifts,Olive,Ethnic,51101.0,Satya Paul Green Printed Saree,data/images/51101.jpg,Women,Sarees,Green,Ethnic,label_inconsistency,same green saree photo; one filed Free Gifts other Sarees
+400,19386,Reid & Taylor Men Check Red Muffler,data/images/19386.jpg,Men,Mufflers,Red,Casual,,,,,,,,legit,maroon-red muffler with fringe

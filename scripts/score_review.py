@@ -1,6 +1,7 @@
 """P16 scoring: precision, miss rate and affected-listing estimates from YOUR blind review. Refuses to run on a partial sheet.
 
 Run: python scripts/score_review.py ~/Downloads/review_labels.csv   (merges your labels, then scores)
+     python scripts/score_review.py labels.csv --reviewer ai:claude-vision   (records who reviewed; default 'human')
      python scripts/score_review.py                                  (scores results/review_sheet.csv as is)
 
 Definitions (per detector):
@@ -89,14 +90,20 @@ def score(sheet: pd.DataFrame, key: pd.DataFrame, pops: dict) -> dict:
 
 
 def main():
-    sheet = merge(sys.argv[1]) if len(sys.argv) > 1 else pd.read_csv(R / "review_sheet.csv")
+    import argparse
+    ap = argparse.ArgumentParser()
+    ap.add_argument("labels", nargs="?")
+    ap.add_argument("--reviewer", default="human", help="who gave the verdicts, e.g. 'human' or 'ai:claude-vision'")
+    a = ap.parse_args()
+    sheet = merge(a.labels) if a.labels else pd.read_csv(R / "review_sheet.csv")
     v = sheet.human_verdict.astype("string").fillna("")
     missing, bad = int((v == "").sum()), sorted(set(v) - VALID - {""})
     if bad:
         sys.exit(f"Unknown verdicts: {bad}")
     if missing:
         sys.exit(f"{missing} of {len(sheet)} rows have no verdict yet. Nothing computed (by design).")
-    out = score(sheet, pd.read_csv(R / "review_key.csv"), json.loads((R / "review_populations.json").read_text()))
+    out = {"reviewer": a.reviewer} | score(sheet, pd.read_csv(R / "review_key.csv"),
+                                          json.loads((R / "review_populations.json").read_text()))
     (R / "integrity_scores.json").write_text(json.dumps(out, indent=2))
     print(json.dumps(out, indent=2))
     print("Now run: python scripts/build_readme.py  (adds these to README / docs/RESULTS_LOG.md)")
