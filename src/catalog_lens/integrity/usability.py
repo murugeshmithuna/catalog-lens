@@ -1,6 +1,6 @@
 """P17 stage 0: image usability from a Roboflow-hosted classifier (trained in Roboflow on hand labels).
 
-Classes (hand-labelled in Roboflow): product_only, on_model, detail_or_text, multi_or_collage, unusable.
+Classes (labels in results/usability_labels.csv; labeler recorded per row): product_only, on_model, detail_or_text, multi_or_collage, unusable.
 Stage-0 routing: `unusable` and `detail_or_text` images are reported separately and skipped by the colour check
 (a size chart or a blank image has no garment colour to compare, so it only produces false alarms).
 
@@ -100,7 +100,7 @@ def evaluate(export_dir: Path, client, model_id: str, out_dir: Path) -> dict:
     rep = classification_report(y, p, labels=labels, output_dict=True, zero_division=0)
     cm = confusion_matrix(y, p, labels=labels)
     _plot_cm(cm, labels, out_dir / "usability_test_cm_roboflow.png")
-    out = {"backend": "roboflow", "model_id": model_id, "n_test_images": len(files), "n_errors": int((pred.error != "").sum()),
+    out = {"backend": "roboflow", "model_id": model_id, "n_test_images": len(files), "n_api_errors": int((pred.error != "").sum()),
            "accuracy": rep["accuracy"], "macro_f1": rep["macro avg"]["f1-score"],
            "per_class": {c: {k: rep[c][k] for k in ("precision", "recall", "f1-score", "support")} for c in labels},
            "confusion_matrix": {"labels": labels, "matrix": cm.tolist()}}

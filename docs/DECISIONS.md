@@ -124,3 +124,14 @@
 - **SDK quirks found:** the project type must be `single-label-classification`, not `classification`. `Version.train()` in roboflow 1.7.4 crashes when `model_type` is None, so the script uses `create_training(speed="fast")`. Training needs a folder export of the version first; the script triggers one, which is free.
 - **Result:** 90/91 correct (accuracy 0.989). It missed the single multi/collage test image, which the local probe got right; with 7 examples neither model can learn that class. Labels are Claude-vision labels, so these are agreement figures (`results/usability_eval_roboflow.json`).
 - **Key handling:** the key lives only in `.env` and is read with python-dotenv. Error output was filtered so no URL containing the key was printed.
+
+## Wording fixes and human-check tooling (2026-12-04)
+
+- **"pixel-identical" → "near-identical by perceptual hash (pHash ≤ 4)".** pHash distance ≤ 4 means the same photo, possibly re-encoded or resized; it doesn't prove identical pixels.
+- **Error-analysis shares (61% ambiguous / 23% label noise) are now stated as AI tags**, with the human check (30 of 100, 87% agreement) beside them, not as facts.
+- **Pipeline diagram** says the review was by Claude vision models, with human review in progress, not "blind human review".
+- **CLIP "girls" pattern** is now an observed pattern (13 of 26 val gender flags), not a claimed bias: the cause wasn't tested.
+- **Roboflow macro-F1 (0.66) is now reported next to accuracy (0.989).** The gap comes from one multi/collage test image scored 0, so in practice the model is 2-class.
+- **`n_errors` → `n_api_errors`** in the Roboflow eval: it counts failed API calls, and sitting next to one misclassification it read as a contradiction.
+- **Partial human review is safe.** `scripts/compare_review.py` compares any number of human verdicts with the Claude verdicts (agreement, kappa, precision on the same items) without touching the AI sheet. `score_review.py` now refuses a file with blanks *before* writing, where it used to overwrite the sheet first. The review page order is a random shuffle, so reviewing items 1..N in order is a random subset.
+- **Usability agreement check.** `scripts/make_usability_label_page.py` builds a blind 100-image page: all 7 AI multi/collage images plus 93 random, so the rare class gets checked. `compare_usability_labels.py` reports agreement and kappa. Steps: `docs/HUMAN_CHECKS.md`.

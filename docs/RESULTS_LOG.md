@@ -63,7 +63,7 @@ Paired bootstrap, best (fusion image+text) vs TF-IDF baseline: +0.020 [-0.017, +
 Claude few-shot on 300 test items: 0.698 vs fusion 0.828 (fusion − Claude +0.130 [+0.012, +0.237]).
 
 ## Serving (P12)
-- p50 / p95 /predict latency (CPU): 30.5 / 32.6 ms | Tests passing: 70 | CI: success https://github.com/murugeshmithuna/catalog-lens/actions/runs/46567059579
+- p50 / p95 /predict latency (CPU): 30.5 / 32.6 ms | Tests passing: 70 | CI: success https://github.com/murugeshmithuna/catalog-lens/actions/runs/46682543237
 
 ## Listing Integrity: is the photo selling the wrong product?
 Catalog checks usually confirm that fields are filled in, not that the photo agrees with them. This module looks for listings where **the photo may be selling the wrong product**: one photo reused across different products, or a photo that contradicts its own description.
@@ -77,9 +77,9 @@ Measured on 400 items, blind review by Claude vision models (they never saw whic
 | 1. Reused photo | train | Near-identical photos (CLIP > 0.98, pHash split) whose listings differ in article type, subcategory, gender or colour | 184 pairs: high 14, medium 6, low (colour only) 164 |
 | 2. Photo vs description | test | Stated colour / article type / gender outside CLIP's top-k with a margin above a threshold frozen on val | 130 listings (2.0%; val 2.0%) |
 
-- 403 near-identical train photo pairs: 377 pixel-identical (pHash distance ≤ 4), 26 similar-looking; 192 pairs differ in at least one product field.
+- 403 near-identical train photo pairs: 377 near-identical by perceptual hash (pHash distance ≤ 4; same photo, possibly re-encoded or resized), 26 similar-looking; 192 pairs differ in at least one product field.
 - The earlier near-duplicate count (222) undercounted: it kept one nearest neighbour per item (275), and pixel-identical twins tied with the item itself (113 self-pairs dropped). See `docs/DECISIONS.md`.
-- Known false-alarm patterns (detector 2): this taxonomy files many sandals under "Flats"; near-synonym colours; perfume "colour" means the bottle; adult women read as "girls" by CLIP. Colour-only reused photos are often legitimate shade variants in near-identical packaging.
+- Known false-alarm patterns (detector 2): this taxonomy files many sandals under "Flats"; near-synonym colours; perfume "colour" means the bottle; CLIP often scored photos of adult women closest to the "girl" prompt (13 of 26 gender flags on val; an observed pattern, cause not tested). Colour-only reused photos are often legitimate shade variants in near-identical packaging.
 - **Live report (test split):** https://murugeshmithuna.github.io/catalog-lens/report/. Galleries for local review: `results/flags_reused_photo_gallery.html`, `results/flags_contradiction_test_gallery.html`.
 - No returns or revenue data: this measures **risk**, not cost.
 
@@ -88,10 +88,10 @@ catalog CSV + images
    └─ stage 0  usability classifier (local CLIP probe; Roboflow-trained ViT alternative): unusable / size-chart images skip the colour check
    └─ detector 1  same photo, different product   (CLIP cosine > 0.98, pHash split, field diff → severity)
    └─ detector 2  photo contradicts description    (CLIP prompts, top-k + margin, thresholds frozen on val)
-   └─ ranked report (HTML / JSON) → blind human review → precision with confidence intervals
+   └─ ranked report (HTML / JSON) → blind review (Claude vision models; human review in progress) → precision with confidence intervals
 ```
 
-**Stage 0 (usability filter).** A 5-class usability classifier (product only, on model, detail/text, multi/collage, unusable). The 602 sampled images were labelled by Claude vision models (human spot-check pending): product_only 344, on_model 251, multi_or_collage 7; no size charts, close-ups or broken images turned up, so in this catalog stage 0 mostly separates product-only from on-model photos. A logistic-regression probe on the CLIP image embeddings, 5-fold cross-validated over all 602 images: accuracy 0.988, macro-F1 0.80; multi/collage recall only 0.29 (7 examples). Measured against those AI labels (`results/usability_eval.json`). Stage 0 runs with this local model. **Trained in Roboflow too:** the same labelled set (folder format, same splits) trained a ViT-base classifier in Roboflow (one fast run), called through the Roboflow Inference SDK (`catalog_lens.integrity.usability`): 90/91 test images correct (accuracy 0.989); like the local probe it can't learn multi/collage from 7 examples (missed the one test example). The local probe stays the catalog-wide stage 0 because it reuses the CLIP embeddings already computed and costs nothing per image (`results/usability_eval_roboflow.json`).
+**Stage 0 (usability filter).** A 5-class usability classifier (product only, on model, detail/text, multi/collage, unusable). The 602 sampled images were labelled by Claude vision models (human spot-check pending): product_only 344, on_model 251, multi_or_collage 7; no size charts, close-ups or broken images turned up, so in this catalog stage 0 mostly separates product-only from on-model photos. A logistic-regression probe on the CLIP image embeddings, 5-fold cross-validated over all 602 images: accuracy 0.988, macro-F1 0.80; multi/collage recall only 0.29 (7 examples). Measured against those AI labels (`results/usability_eval.json`). Stage 0 runs with this local model. **Trained in Roboflow too:** the same labelled set (folder format, same splits) trained a ViT-base classifier in Roboflow (one fast run), called through the Roboflow Inference SDK (`catalog_lens.integrity.usability`): 90/91 test images correct (accuracy 0.989, but macro-F1 only 0.66): like the local probe it can't learn multi/collage from 7 examples (missed the one test example, F1 0 on that class), so in practice both are 2-class product-only vs on-model models. The local probe stays the catalog-wide stage 0 because it reuses the CLIP embeddings already computed and costs nothing per image (`results/usability_eval_roboflow.json`).
 
 Run it: `python scripts/integrity_report.py --split test` (or `--catalog my.csv`), or `POST /integrity` with a catalog CSV + images zip (≤200 rows).
 

@@ -47,14 +47,15 @@ def stage0_md(use):
                 f"**Trained in Roboflow too:** the same labelled set (folder format, same splits) trained a ViT-base classifier in Roboflow "
                 f"(one fast run), called through the Roboflow Inference SDK (`catalog_lens.integrity.usability`): "
                 f"{round(use_rf['accuracy'] * use_rf['n_test_images'])}/{use_rf['n_test_images']} test images correct "
-                f"(accuracy {use_rf['accuracy']:.3f}); like the local probe it can't learn multi/collage from 7 examples "
-                f"(missed the one test example). The local probe stays the catalog-wide stage 0 because it reuses the CLIP embeddings already "
+                f"(accuracy {use_rf['accuracy']:.3f}, but macro-F1 only {use_rf['macro_f1']:.2f}): like the local probe it can't learn multi/collage "
+                f"from 7 examples (missed the one test example, F1 0 on that class), so in practice both are 2-class product-only vs on-model models. The local probe stays the catalog-wide stage 0 because it reuses the CLIP embeddings already "
                 "computed and costs nothing per image (`results/usability_eval_roboflow.json`)." if use_rf else
                 "**No Roboflow model has been trained yet:** the labelled set is exported in Roboflow's folder format "
                 "(`data/roboflow_labeled/`), and `catalog_lens.integrity.usability` is a tested client for the Roboflow Inference SDK."))
-    return ("A 5-class usability classifier (product only, on model, detail/text, multi/collage, unusable), hand-labelled and trained in Roboflow, "
+    return ("A 5-class usability classifier (product only, on model, detail/text, multi/collage, unusable), labelled by "
+            f"{', '.join(use.get('labeler', ['unknown labeler']))} and trained in Roboflow, "
             f"called through the Roboflow Inference SDK: accuracy {use['accuracy']:.2f}, macro-F1 {use['macro_f1']:.2f} on "
-            f"{use['n_test_images']} hand-labelled test images (`results/usability_eval.json`).")
+            f"{use['n_test_images']} labelled test images (`results/usability_eval.json`).")
 
 
 def integrity_md(h="##"):
@@ -96,9 +97,9 @@ Catalog checks usually confirm that fields are filled in, not that the photo agr
 | 1. Reused photo | train | Near-identical photos (CLIP > {ip['threshold_clip_cosine']}, pHash split) whose listings differ in article type, subcategory, gender or colour | {rp['n_flagged']} pairs: high {rp['by_severity'].get('high', 0)}, medium {rp['by_severity'].get('medium', 0)}, low (colour only) {rp['by_severity'].get('low', 0)} |
 | 2. Photo vs description | test | Stated colour / article type / gender outside CLIP's top-k with a margin above a threshold frozen on val | {ct_['n_products_flagged']} listings ({ct_['flag_rate']:.1%}; val {cv_['flag_rate']:.1%}) |
 
-- {ip['n_pairs']} near-identical train photo pairs: {ip['buckets']['identical_photo']['n_pairs']} pixel-identical (pHash distance ≤ {ip['phash_identical_max_distance']}), {ip['buckets']['similar_photo']['n_pairs']} similar-looking; {ip['any_field_differing']} pairs differ in at least one product field.
+- {ip['n_pairs']} near-identical train photo pairs: {ip['buckets']['identical_photo']['n_pairs']} near-identical by perceptual hash (pHash distance ≤ {ip['phash_identical_max_distance']}; same photo, possibly re-encoded or resized), {ip['buckets']['similar_photo']['n_pairs']} similar-looking; {ip['any_field_differing']} pairs differ in at least one product field.
 - The earlier near-duplicate count ({rec['original_code_pairs']}) undercounted: it kept one nearest neighbour per item ({rec['old_method_pairs']}), and pixel-identical twins tied with the item itself ({rec['self_pairs_returned_as_neighbour1']} self-pairs dropped). See `docs/DECISIONS.md`.
-- Known false-alarm patterns (detector 2): this taxonomy files many sandals under "Flats"; near-synonym colours; perfume "colour" means the bottle; adult women read as "girls" by CLIP. Colour-only reused photos are often legitimate shade variants in near-identical packaging.
+- Known false-alarm patterns (detector 2): this taxonomy files many sandals under "Flats"; near-synonym colours; perfume "colour" means the bottle; CLIP often scored photos of adult women closest to the "girl" prompt (13 of 26 gender flags on val; an observed pattern, cause not tested). Colour-only reused photos are often legitimate shade variants in near-identical packaging.
 - **Live report (test split):** {PAGES}. Galleries for local review: `results/flags_reused_photo_gallery.html`, `results/flags_contradiction_test_gallery.html`.
 - No returns or revenue data: this measures **risk**, not cost.
 
@@ -107,10 +108,10 @@ catalog CSV + images
    └─ stage 0  usability classifier (local CLIP probe; Roboflow-trained ViT alternative): unusable / size-chart images skip the colour check
    └─ detector 1  same photo, different product   (CLIP cosine > 0.98, pHash split, field diff → severity)
    └─ detector 2  photo contradicts description    (CLIP prompts, top-k + margin, thresholds frozen on val)
-   └─ ranked report (HTML / JSON) → blind human review → precision with confidence intervals
+   └─ ranked report (HTML / JSON) → blind review (Claude vision models; human review in progress) → precision with confidence intervals
 ```
 
-**Stage 0 (usability filter).** {(stage0_md(use)) if use else "A 5-class usability classifier (product only, on model, detail/text, multi/collage, unusable) is being hand-labelled and trained in Roboflow on 602 sampled images (`results/roboflow_sample.csv`); `catalog_lens.integrity.usability` calls it through the Roboflow Inference SDK (separate venv, `requirements-roboflow.txt`). **Not yet trained, so stage 0 hasn't run.**"}
+**Stage 0 (usability filter).** {(stage0_md(use)) if use else "A 5-class usability classifier (product only, on model, detail/text, multi/collage, unusable) is being labelled and trained in Roboflow on 602 sampled images (`results/roboflow_sample.csv`); `catalog_lens.integrity.usability` calls it through the Roboflow Inference SDK (separate venv, `requirements-roboflow.txt`). **Not yet trained, so stage 0 hasn't run.**"}
 
 Run it: `python scripts/integrity_report.py --split test` (or `--catalog my.csv`), or `POST /integrity` with a catalog CSV + images zip (≤200 rows).
 """
@@ -250,7 +251,7 @@ Per-slice macro-F1 averages over the classes present in that slice; slices with 
 Category and colour slices: `results/slices_fusion_img_txt_test.json` and the charts in `results/`.
 
 ### Error analysis
-{tags['n']} misclassified val items (50 most confident + 50 random) tagged by cause: {', '.join(f'{k} {v}' for k, v in tags['counts'].items())}. {tags['counts']['ambiguous_classes'] / tags['n']:.0%} are genuinely ambiguous (a polo or sneaker is Casual *and* Sports); {tags['counts']['label_noise'] / tags['n']:.0%} are label noise (neckties and "Formal Shoes" labeled Casual). One fix was tried (softer class weights): {diff(fix['runs']['0.5']['minus_before'])} and {diff(fix['runs']['0.0']['minus_before'])} macro-F1, so **no significant effect** and it was not adopted. Full write-up: [`docs/ERROR_ANALYSIS.md`](docs/ERROR_ANALYSIS.md). _Tags are an AI-assisted first pass; human review status: {tags['reviewed_by_human']} of {tags['n']} rows reviewed (AI–human tag agreement {tags.get('ai_human_agreement_on_reviewed') or 0:.0%} on reviewed rows)._
+{tags['n']} misclassified val items (50 most confident + 50 random) tagged by cause: {', '.join(f'{k} {v}' for k, v in tags['counts'].items())}. By those tags, {tags['counts']['ambiguous_classes'] / tags['n']:.0%} look ambiguous (a polo or sneaker is Casual *and* Sports) and {tags['counts']['label_noise'] / tags['n']:.0%} look like label noise (neckties and "Formal Shoes" labeled Casual); both shares are AI tags, not verified counts. One fix was tried (softer class weights): {diff(fix['runs']['0.5']['minus_before'])} and {diff(fix['runs']['0.0']['minus_before'])} macro-F1, so **no significant effect** and it was not adopted. Full write-up: [`docs/ERROR_ANALYSIS.md`](docs/ERROR_ANALYSIS.md). _Tags are an AI-assisted first pass; human review status: {tags['reviewed_by_human']} of {tags['n']} rows reviewed (AI–human tag agreement {tags.get('ai_human_agreement_on_reviewed') or 0:.0%} on reviewed rows)._
 
 ### Serving
 | Endpoint | p50 | p95 | Setup |
@@ -289,7 +290,7 @@ pytest -q                                  # CI runs: pytest -m "not slow"
 
 ## Limitations
 - **Catalog photos, not user photos.** Clean studio shots on white backgrounds; real customer photos would score lower.
-- **Noisy, subjective labels.** {tags['counts']['ambiguous_classes'] / tags['n']:.0%} of analysed errors are defensible either way; {tags['counts']['label_noise'] / tags['n']:.0%} are mislabeled.
+- **Noisy, subjective labels.** AI cause tags (human-checked on {tags['reviewed_by_human']} of {tags['n']}, {tags.get('ai_human_agreement_on_reviewed') or 0:.0%} agreement) put {tags['counts']['ambiguous_classes'] / tags['n']:.0%} of analysed errors as defensible either way and {tags['counts']['label_noise'] / tags['n']:.0%} as mislabeled.
 - **Smart Casual has {cls['Smart Casual']} examples ({ft['models']['fusion_img_txt']['per_class_f1']['Smart Casual']:.2f} test F1)** and dominates macro-F1 variance. Party, Travel and Home were dropped.
 - **No skin-tone or body-type labels, and too little diversity to estimate them.** Image type is human-validated ({it_a['agreement']:.0%}). The apparent-skin-tone proxy failed validation ({deep_pred['human_agreed']}/{deep_pred['human_labeled']} "deeper" confirmed), and the human-labeled sample had {n_deep_human} deeper-skin-tone models. Skin-tone and body-type fairness cannot be evaluated with this dataset; a small, deliberately collected evaluation set could (see `docs/NEXT_inclusive_eval_set.md`).
 - **One dataset, no live traffic.** Near-duplicate listings exist across splits (measured above; negligible effect).

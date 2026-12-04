@@ -20,7 +20,7 @@ Of the 403 pairs, 192 differ in at least one product field. One photo is listed 
 
 ## How I built it
 
-**Detector 1: same photo, different product.** CLIP embeddings find candidate pairs, but CLIP embeds meaning: two lipsticks in the same tube look identical to it even when the shades differ. So I added a perceptual hash, which compares the actual pixel layout. Of the 403 pairs, 377 are the same photo file and 26 are just similar-looking photos. Each flag gets a severity: different kind of product (high), different gender (medium), or colour only (low, because shade variants in identical packaging are often legitimate). That gives 184 suspected pairs.
+**Detector 1: same photo, different product.** CLIP embeddings find candidate pairs, but CLIP embeds meaning: two lipsticks in the same tube look identical to it even when the shades differ. So I added a perceptual hash, which compares the actual pixel layout. Of the 403 pairs, 377 are near-identical by perceptual hash (the same photo, possibly re-encoded) and 26 are just similar-looking photos. Each flag gets a severity: different kind of product (high), different gender (medium), or colour only (low, because shade variants in identical packaging are often legitimate). That gives 184 suspected pairs.
 
 **Detector 2: the photo contradicts its own description.** For each listing I score the photo against text prompts like "a photo of a black t-shirt" for every common colour, and do the same for article type and (on photos with a person) gender. A listing is flagged only when its stated value falls outside CLIP's top three *and* loses by a clear margin. CLIP misses all the time on correct listings, so "not the top pick" alone would flag thousands. I chose the threshold on the validation set to flag about 2%, froze it, and only then ran it on test: 1.99%. Some of the top flags: a "Puma Men Black T-shirt" whose photo shows briefs; a "Nike Men Printed Black T-shirt" whose photo shows a woman in a salwar suit.
 
@@ -30,17 +30,19 @@ Of the 403 pairs, 192 differ in at least one product field. One photo is listed 
 
 Every flag starts as "suspected". 400 items were reviewed blind by Claude vision models (my own review is next): for each detector, 100 flagged and 100 random unflagged listings, shuffled together, with nothing on screen saying which was which. The random ones estimate what the detectors miss.
 
-- Detector 1 precision: 6% (95% CI 1–10%), weighted by severity. That sounds bad, and it hides the real result: colour-only pairs were almost all legitimate shade variants (2 real errors in 71), while **4 of 10 high-severity pairs were real errors**, and 11 pairs were the same product filed under conflicting categories or genders.
+All numbers below are from the Claude review, so treat them as provisional until a human review confirms them.
+
+- Detector 1 precision: 6% (95% CI 1–10%), weighted by severity. That sounds bad, and it hides the real result: colour-only pairs were almost all legitimate shade variants (2 real errors in 71), while **4 of 10 high-severity pairs were judged real errors**, and 11 pairs were the same product filed under conflicting categories or genders.
 - Detector 2 precision: 19% (12–28%). 19 of 100 flags were too ambiguous to call on 60×80 px thumbnails.
-- Estimated share of test listings with a photo that can't be the listed product: 1.4% (0.4–6.0%).
-- Real errors: a "Puma Men Black T-shirt" showing pink women's briefs; a "Fossil Men Brown Wallet" whose photo is a pair of black shoes; a "Tonga Women Purple Dress" showing a woman in a blue saree.
+- Estimated share of test listings with a photo that can't be the listed product: 1.4% (0.4–6.0%), from the same Claude-judged review.
+- Judged real errors: a "Puma Men Black T-shirt" showing pink women's briefs; a "Fossil Men Brown Wallet" whose photo is a pair of black shoes; a "Tonga Women Purple Dress" showing a woman in a blue saree.
 - Convincing false alarms: lipsticks in mauve and grape shades sharing identical purple cases; a "Silver Dial Watch" with a loud magenta strap; a "White Checked Shirt" CLIP didn't call white.
 
 ## What didn't work
 
 - **The colour check is weakest exactly where you'd expect:** light colours on white backgrounds, multi-colour items, and perfume, where "colour" describes the bottle.
 - **The catalog's own taxonomy fights the detector.** Many sandals are filed under "Flats", so CLIP "disagrees" while actually being right. Some reused-photo pairs are the same product filed under two categories. That's a real catalog problem, just a different one, so the review had a separate verdict for it.
-- **CLIP reads adult women as "girls".** About half the gender flags were this. It's a CLIP bias worth knowing about before using it on people.
+- **CLIP often matched adult women to the "girl" prompt.** About half the gender flags on the validation set (13 of 26) were this. I haven't tested why, so I'm calling it an observed pattern, not a proven bias; it's still worth checking before pointing CLIP at photos of people.
 - **The review overturned my severity bet on gender.** Medium-severity (gender-only) pairs were almost never wrong photos; 5 of 6 were the same product filed as Men in one listing and Unisex in another.
 
 ## What I'd do with real returns data

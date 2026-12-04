@@ -2,7 +2,7 @@
   "backend": "roboflow",
   "model_id": "catalog-usability/1",
   "n_test_images": 91,
-  "n_errors": 0,
+  "n_api_errors": 0,
   "accuracy": 0.989010989010989,
   "macro_f1": 0.6634920634920635,
   "per_class": {

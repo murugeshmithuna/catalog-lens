@@ -57,6 +57,8 @@ def merge(labels_path: str) -> pd.DataFrame:
     sheet = pd.read_csv(R / "review_sheet.csv")
     lab = pd.read_csv(labels_path, dtype={"note": str}).fillna("")
     sheet = sheet.drop(columns=["human_verdict", "note"]).merge(lab, on="review_id", how="left")
+    if (sheet.human_verdict.astype("string").fillna("") == "").any():  # never overwrite the sheet with a partial review
+        sys.exit("That file has blank verdicts. For a partial review run: python scripts/compare_review.py <file>")
     sheet.to_csv(R / "review_sheet.csv", index=False)
     return sheet
 
